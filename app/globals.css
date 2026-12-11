@@ -4,6 +4,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
+@theme {
+  /* Core Brand Palette */
+  --color-brand-taupe: #483C32;    /* Primary buttons, titles, headers, ink */
+  --color-brand-gold: #D4AF37;     /* Section signifiers, accents, active rules */
+  --color-brand-paper: #F2F0E9;    /* Main canvas background */
+
+  /* Supporting Blend & Surface Tokens */
+  --color-brand-umber: #2E251E;    /* Deep pressed/hover states */
+  --color-brand-bronze: #9E823B;   /* Muted gold blend for secondary hover/accents */
+  --color-brand-stone: #7A6B5D;    /* Mid-tone blend for subheaders & helper text */
+  --color-brand-sand: #E6E2D6;     /* Subtle borders, dividers & card surfaces */
+}
+
+/* Reusable Blend Gradients */
+@utility bg-wdc-header-blend {
+  background-image: linear-gradient(135deg, #483C32 0%, #6E5844 75%, #9E823B 100%);
+}
+
+@utility bg-wdc-surface-blend {
+  background-image: linear-gradient(180deg, #F2F0E9 0%, #E6E2D6 100%);
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

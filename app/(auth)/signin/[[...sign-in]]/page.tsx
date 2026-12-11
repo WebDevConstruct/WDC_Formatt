@@ -94,7 +94,31 @@ if(isSignedIn) return router?.replace("/dashboard")
       setAlert({variant : "error", title : "Unexpected Error Occured", message : errorMessage })
      }
     } else if (signIn.status === 'needs_second_factor') {
-      await signIn.mfa.sendPhoneCode()
+       try {
+    const emailFactor = signIn.supportedSecondFactors?.find(
+      factor => factor.strategy === "email_code"
+    );
+
+    if (!emailFactor) {
+      throw new Error("Email verification is unavailable.");
+    }
+
+    const result = await signIn.mfa.sendEmailCode();
+
+    console.log("Email challenge response:", result);
+    console.log("Updated sign-in status:", signIn.status);
+
+  } catch (error) {
+    console.error("Failed to send verification email:", error);
+
+    setAlert({
+      variant: "error",
+      title: "Verification Failed",
+      message: error instanceof Error
+        ? error.message
+        : "Unable to send verification email."
+    });
+  }
     } else if (signIn.status === 'needs_client_trust') {
       // See https://clerk.com/docs/guides/development/custom-flows/authentication/client-trust
     }else if(signIn?.status === "needs_identifier"){
@@ -133,10 +157,8 @@ if(errorMessage === "Couldn't find your account."){
 
     if (useBackupCode) {
       await signIn.mfa.verifyBackupCode({ code })
-    } else {
-      await signIn.mfa.verifyPhoneCode({ code })
-      // If you're using the authenticator app strategy, use the following method instead:
-      // await signIn.mfa.verifyTOTP({ code })
+    }else{
+      await signIn.mfa.verifyEmailCode({code})
     }
 
     if (signIn.status === 'complete') {
@@ -164,21 +186,33 @@ if(errorMessage === "Couldn't find your account."){
   // Step 2 UI: Display the MFA verification form
   if (signIn.status === 'needs_second_factor') {
     return (
-      <div>
-        <h1>Verify your account</h1>
-        <form action={handleMFAVerification}>
-          <div>
-            <label htmlFor="code">Code</label>
-            <input id="code" name="code" type="text" />
+      <div className="h-screen w-full p-6 flex flex-col gap-10 justify-center items-center bg-[#F2F0E9]">
+        <h1 className="text-[30px] font-bold text-[#483C32]">
+          Verify your account</h1>
+        <form className="w-[90%] h-1/2 flex flex-col gap-5" action={handleMFAVerification}>
+          <div className="mt-4 w-full flex flex-col  gap-4">
+            <label htmlFor="code" className="text-[24px]
+             text-[#483C32] leading-8 font-bold">
+              Code</label>
+            <input className="h-[60px] px-2 w-full border
+             border-[#483C32] " placeholder='Enter your code'
+            id="code" name="code" type="text" />
             {errors.fields.code && <p>{errors.fields.code.message}</p>}
           </div>
-          <div>
-            <label>
+          <div className="flex w-full gap-3 justify-start ">
+             <input type="checkbox" name="useBackupCode"
+               className="h-7.5 px-2 w-7.5 rounded-full border
+             border-[#483C32] " />
+          
+            <label className="text-[20px] leading-[30px] text-[#483C36] 
+            font-medium">
               Use backup code
-              <input type="checkbox" name="useBackupCode" />
-            </label>
+                </label>
+             
           </div>
-          <button type="submit" disabled={fetchStatus === 'fetching'}>
+          <button type="submit" className="bg-[#483C32]
+           py-6 w-full lg:w-1/3 rounded-md text-white lg:text-lg text-[20px]"
+           disabled={fetchStatus === 'fetching'}>
             Verify
           </button>
         </form>

@@ -18,30 +18,102 @@ enum Status {
   FAILED
 }
 
-//enum TypoGraphy {
-// BOLD
-// UNDERLINE
-//}
+enum TypoGraphy {
+  BOLD
+  UNDERLINE
+}
 
 // 2. LOBBY AREA: Student Profiles
-//The Expired At for now should be removed as the 30 days set is system set, not user customised
-model User {
-  clerkId         String    @id @map("clerk_id")
-  email           String
-  username        String    @unique // <--- Add this "Surgical" anchor
-  university      String?   @default("University")
-  department      String
-  planTier        String?   @default("free") @map("plan_tier")
-  expiresAt       DateTime? @map("access_expires_at")
-  generationsUsed Int       @default(0) @map("generation_used")
-  isWaitlisted    Boolean   @default(true) @map("is_waitlisted")
-  createdAt       DateTime? @default(now()) @map("created_at")
+enum AcademicLevel {
+  L100
+  L200
+  L300
+  L400
+  L500
+  L600
+  POSTGRADUATE
+}
 
-  // Relationships
+enum AgeCategory {
+  MINOR
+  ADULT
+}
+
+enum ConsentDocument {
+  TERMS
+  PRIVACY
+  COOKIES
+}
+
+enum GuardianStatus {
+  PENDING
+  GRANTED
+  DECLINED
+  EXPIRED
+}
+
+model AcademicSession {
+  id        String   @id @default(cuid())
+  label     String   @unique
+  startsOn  DateTime @db.Date
+  endsOn    DateTime @db.Date
+  isCurrent Boolean  @default(false) @map("is_current")
+  users     User[]
+
+  @@map("academic_sessions")
+}
+
+model User {
+  clerkId          String           @id @map("clerk_id")
+  email            String           @unique
+  username         String           @unique
+  university       String?          @default("University")
+  department       String
+  level            AcademicLevel
+  levelSessionId   String?          @map("level_session_id")
+  levelSession     AcademicSession? @relation(fields: [levelSessionId], references: [id])
+  levelConfirmedAt DateTime?        @map("level_confirmed_at")
+  dateOfBirth      DateTime         @map("date_of_birth") @db.Date
+  ageCategory      AgeCategory      @map("age_category")
+  guardianRequired Boolean          @default(false) @map("guardian_required")
+  planTier         String?          @default("free") @map("plan_tier")
+  generationsUsed  Int              @default(0) @map("generation_used")
+  isWaitlisted     Boolean          @default(true) @map("is_waitlisted")
+  createdAt        DateTime?        @default(now()) @map("created_at")
 
   generations Generation[]
+  consents    ConsentRecord[]
+  guardian    GuardianConsent?
 
   @@map("user")
+}
+
+model GuardianConsent {
+  id            String         @id @default(cuid())
+  userId        String         @unique @map("user_id")
+  user          User           @relation(fields: [userId], references: [clerkId])
+  guardianEmail String         @map("guardian_email")
+  status        GuardianStatus @default(PENDING)
+  tokenHash     String         @map("token_hash")
+  requestedAt   DateTime       @default(now()) @map("requested_at")
+  respondedAt   DateTime?      @map("responded_at")
+
+  @@map("guardian_consents")
+}
+
+model ConsentRecord {
+  id         String          @id @default(cuid())
+  userId     String          @map("user_id")
+  user       User            @relation(fields: [userId], references: [clerkId])
+  document   ConsentDocument
+  version    String // e.g. "2026-12-11"
+  accepted   Boolean
+  acceptedAt DateTime        @default(now()) @map("accepted_at")
+  ipHash     String?         @map("ip_hash")
+  userAgent  String?         @map("user_agent")
+
+  @@index([userId, document])
+  @@map("consent_records")
 }
 
 // 3. THE 3-PAGE REPORT: Document Schema

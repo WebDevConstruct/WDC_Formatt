@@ -120,17 +120,51 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.AcademicSessionScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  startsOn: 'startsOn',
+  endsOn: 'endsOn',
+  isCurrent: 'isCurrent'
+};
+
 exports.Prisma.UserScalarFieldEnum = {
   clerkId: 'clerkId',
   email: 'email',
   username: 'username',
   university: 'university',
   department: 'department',
+  level: 'level',
+  levelSessionId: 'levelSessionId',
+  levelConfirmedAt: 'levelConfirmedAt',
+  dateOfBirth: 'dateOfBirth',
+  ageCategory: 'ageCategory',
+  guardianRequired: 'guardianRequired',
   planTier: 'planTier',
-  expiresAt: 'expiresAt',
   generationsUsed: 'generationsUsed',
   isWaitlisted: 'isWaitlisted',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.GuardianConsentScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  guardianEmail: 'guardianEmail',
+  status: 'status',
+  tokenHash: 'tokenHash',
+  requestedAt: 'requestedAt',
+  respondedAt: 'respondedAt'
+};
+
+exports.Prisma.ConsentRecordScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  document: 'document',
+  version: 'version',
+  accepted: 'accepted',
+  acceptedAt: 'acceptedAt',
+  ipHash: 'ipHash',
+  userAgent: 'userAgent'
 };
 
 exports.Prisma.GenerationScalarFieldEnum = {
@@ -190,6 +224,34 @@ exports.Prisma.JsonNullValueFilter = {
   JsonNull: Prisma.JsonNull,
   AnyNull: Prisma.AnyNull
 };
+exports.AcademicLevel = exports.$Enums.AcademicLevel = {
+  L100: 'L100',
+  L200: 'L200',
+  L300: 'L300',
+  L400: 'L400',
+  L500: 'L500',
+  L600: 'L600',
+  POSTGRADUATE: 'POSTGRADUATE'
+};
+
+exports.AgeCategory = exports.$Enums.AgeCategory = {
+  MINOR: 'MINOR',
+  ADULT: 'ADULT'
+};
+
+exports.GuardianStatus = exports.$Enums.GuardianStatus = {
+  PENDING: 'PENDING',
+  GRANTED: 'GRANTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED'
+};
+
+exports.ConsentDocument = exports.$Enums.ConsentDocument = {
+  TERMS: 'TERMS',
+  PRIVACY: 'PRIVACY',
+  COOKIES: 'COOKIES'
+};
+
 exports.Status = exports.$Enums.Status = {
   PROCESSING: 'PROCESSING',
   COMPLETED: 'COMPLETED',
@@ -197,7 +259,10 @@ exports.Status = exports.$Enums.Status = {
 };
 
 exports.Prisma.ModelName = {
+  AcademicSession: 'AcademicSession',
   User: 'User',
+  GuardianConsent: 'GuardianConsent',
+  ConsentRecord: 'ConsentRecord',
   Generation: 'Generation',
   Waitlist: 'Waitlist',
   PDFTemplate: 'PDFTemplate'

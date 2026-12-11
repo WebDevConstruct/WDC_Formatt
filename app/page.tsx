@@ -1,5 +1,5 @@
 import Link from "next/link";
-
+import CookieBanner from "./components/cookie/CookieBanner";
 export default function LandingPage() {
   return (
 // Updated Design
@@ -68,6 +68,7 @@ export default function LandingPage() {
             <p className="text-[#483C32]/80">Built for Research purpose</p>
           </div>
         </div>
+        <CookieBanner/>
       </section>
     </main>
     // Old Design

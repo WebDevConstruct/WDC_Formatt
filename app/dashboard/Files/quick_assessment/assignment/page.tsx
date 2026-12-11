@@ -344,7 +344,7 @@ function parseChunk(rawText: string): studentDataType {
 
   let listCounter = 1;
 
-  // 🔥 FIX: Clear the external segments tracker array completely before re-parsing
+  //  FIX: Clear the external segments tracker array completely before re-parsing
   // This prevents lines 1, 2, and 3 from duplicating when token 4 arrives.
   if (segments) {
     segments.length = 0; 
@@ -567,7 +567,7 @@ const handleGenerate = async () => {
         // 1. Instantly append incoming text fragments to your mutable ref cache
         rawBufferChunk.current += incomingTextChunk;
 
-        // 2. 🔥 PROGRESSIVE RENDER: Execute parser inside a throttled timer block
+        // 2.  PROGRESSIVE RENDER: Execute parser inside a throttled timer block
         // If a parser refresh is already queued up, skip execution to save cycles
         if (!throttleRef.current) {
           throttleRef.current = setTimeout(() => {

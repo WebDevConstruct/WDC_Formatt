@@ -14,10 +14,25 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 
 /**
+ * Model AcademicSession
+ * 
+ */
+export type AcademicSession = $Result.DefaultSelection<Prisma.$AcademicSessionPayload>
+/**
  * Model User
  * 
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
+/**
+ * Model GuardianConsent
+ * 
+ */
+export type GuardianConsent = $Result.DefaultSelection<Prisma.$GuardianConsentPayload>
+/**
+ * Model ConsentRecord
+ * 
+ */
+export type ConsentRecord = $Result.DefaultSelection<Prisma.$ConsentRecordPayload>
 /**
  * Model Generation
  * 
@@ -46,11 +61,79 @@ export namespace $Enums {
 
 export type Status = (typeof Status)[keyof typeof Status]
 
+
+export const TypoGraphy: {
+  BOLD: 'BOLD',
+  UNDERLINE: 'UNDERLINE'
+};
+
+export type TypoGraphy = (typeof TypoGraphy)[keyof typeof TypoGraphy]
+
+
+export const AcademicLevel: {
+  L100: 'L100',
+  L200: 'L200',
+  L300: 'L300',
+  L400: 'L400',
+  L500: 'L500',
+  L600: 'L600',
+  POSTGRADUATE: 'POSTGRADUATE'
+};
+
+export type AcademicLevel = (typeof AcademicLevel)[keyof typeof AcademicLevel]
+
+
+export const AgeCategory: {
+  MINOR: 'MINOR',
+  ADULT: 'ADULT'
+};
+
+export type AgeCategory = (typeof AgeCategory)[keyof typeof AgeCategory]
+
+
+export const ConsentDocument: {
+  TERMS: 'TERMS',
+  PRIVACY: 'PRIVACY',
+  COOKIES: 'COOKIES'
+};
+
+export type ConsentDocument = (typeof ConsentDocument)[keyof typeof ConsentDocument]
+
+
+export const GuardianStatus: {
+  PENDING: 'PENDING',
+  GRANTED: 'GRANTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED'
+};
+
+export type GuardianStatus = (typeof GuardianStatus)[keyof typeof GuardianStatus]
+
 }
 
 export type Status = $Enums.Status
 
 export const Status: typeof $Enums.Status
+
+export type TypoGraphy = $Enums.TypoGraphy
+
+export const TypoGraphy: typeof $Enums.TypoGraphy
+
+export type AcademicLevel = $Enums.AcademicLevel
+
+export const AcademicLevel: typeof $Enums.AcademicLevel
+
+export type AgeCategory = $Enums.AgeCategory
+
+export const AgeCategory: typeof $Enums.AgeCategory
+
+export type ConsentDocument = $Enums.ConsentDocument
+
+export const ConsentDocument: typeof $Enums.ConsentDocument
+
+export type GuardianStatus = $Enums.GuardianStatus
+
+export const GuardianStatus: typeof $Enums.GuardianStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -61,8 +144,8 @@ export const Status: typeof $Enums.Status
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more AcademicSessions
+ * const academicSessions = await prisma.academicSession.findMany()
  * ```
  *
  *
@@ -84,8 +167,8 @@ export class PrismaClient<
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more AcademicSessions
+   * const academicSessions = await prisma.academicSession.findMany()
    * ```
    *
    *
@@ -174,6 +257,16 @@ export class PrismaClient<
   }>>
 
       /**
+   * `prisma.academicSession`: Exposes CRUD operations for the **AcademicSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AcademicSessions
+    * const academicSessions = await prisma.academicSession.findMany()
+    * ```
+    */
+  get academicSession(): Prisma.AcademicSessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.user`: Exposes CRUD operations for the **User** model.
     * Example usage:
     * ```ts
@@ -182,6 +275,26 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.guardianConsent`: Exposes CRUD operations for the **GuardianConsent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GuardianConsents
+    * const guardianConsents = await prisma.guardianConsent.findMany()
+    * ```
+    */
+  get guardianConsent(): Prisma.GuardianConsentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.consentRecord`: Exposes CRUD operations for the **ConsentRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ConsentRecords
+    * const consentRecords = await prisma.consentRecord.findMany()
+    * ```
+    */
+  get consentRecord(): Prisma.ConsentRecordDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.generation`: Exposes CRUD operations for the **Generation** model.
@@ -646,7 +759,10 @@ export namespace Prisma {
 
 
   export const ModelName: {
+    AcademicSession: 'AcademicSession',
     User: 'User',
+    GuardianConsent: 'GuardianConsent',
+    ConsentRecord: 'ConsentRecord',
     Generation: 'Generation',
     Waitlist: 'Waitlist',
     PDFTemplate: 'PDFTemplate'
@@ -665,10 +781,84 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "generation" | "waitlist" | "pDFTemplate"
+      modelProps: "academicSession" | "user" | "guardianConsent" | "consentRecord" | "generation" | "waitlist" | "pDFTemplate"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
+      AcademicSession: {
+        payload: Prisma.$AcademicSessionPayload<ExtArgs>
+        fields: Prisma.AcademicSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AcademicSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AcademicSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.AcademicSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AcademicSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          findMany: {
+            args: Prisma.AcademicSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>[]
+          }
+          create: {
+            args: Prisma.AcademicSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          createMany: {
+            args: Prisma.AcademicSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AcademicSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.AcademicSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          update: {
+            args: Prisma.AcademicSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.AcademicSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AcademicSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AcademicSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.AcademicSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AcademicSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.AcademicSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAcademicSession>
+          }
+          groupBy: {
+            args: Prisma.AcademicSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AcademicSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AcademicSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<AcademicSessionCountAggregateOutputType> | number
+          }
+        }
+      }
       User: {
         payload: Prisma.$UserPayload<ExtArgs>
         fields: Prisma.UserFieldRefs
@@ -740,6 +930,154 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      GuardianConsent: {
+        payload: Prisma.$GuardianConsentPayload<ExtArgs>
+        fields: Prisma.GuardianConsentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GuardianConsentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GuardianConsentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          findFirst: {
+            args: Prisma.GuardianConsentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GuardianConsentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          findMany: {
+            args: Prisma.GuardianConsentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>[]
+          }
+          create: {
+            args: Prisma.GuardianConsentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          createMany: {
+            args: Prisma.GuardianConsentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GuardianConsentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>[]
+          }
+          delete: {
+            args: Prisma.GuardianConsentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          update: {
+            args: Prisma.GuardianConsentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          deleteMany: {
+            args: Prisma.GuardianConsentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GuardianConsentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.GuardianConsentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>[]
+          }
+          upsert: {
+            args: Prisma.GuardianConsentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GuardianConsentPayload>
+          }
+          aggregate: {
+            args: Prisma.GuardianConsentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGuardianConsent>
+          }
+          groupBy: {
+            args: Prisma.GuardianConsentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GuardianConsentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GuardianConsentCountArgs<ExtArgs>
+            result: $Utils.Optional<GuardianConsentCountAggregateOutputType> | number
+          }
+        }
+      }
+      ConsentRecord: {
+        payload: Prisma.$ConsentRecordPayload<ExtArgs>
+        fields: Prisma.ConsentRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConsentRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConsentRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.ConsentRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConsentRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          findMany: {
+            args: Prisma.ConsentRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>[]
+          }
+          create: {
+            args: Prisma.ConsentRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          createMany: {
+            args: Prisma.ConsentRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConsentRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.ConsentRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          update: {
+            args: Prisma.ConsentRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConsentRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConsentRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ConsentRecordUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>[]
+          }
+          upsert: {
+            args: Prisma.ConsentRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConsentRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.ConsentRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConsentRecord>
+          }
+          groupBy: {
+            args: Prisma.ConsentRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConsentRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConsentRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<ConsentRecordCountAggregateOutputType> | number
           }
         }
       }
@@ -1073,7 +1411,10 @@ export namespace Prisma {
     comments?: runtime.SqlCommenterPlugin[]
   }
   export type GlobalOmitConfig = {
+    academicSession?: AcademicSessionOmit
     user?: UserOmit
+    guardianConsent?: GuardianConsentOmit
+    consentRecord?: ConsentRecordOmit
     generation?: GenerationOmit
     waitlist?: WaitlistOmit
     pDFTemplate?: PDFTemplateOmit
@@ -1153,15 +1494,48 @@ export namespace Prisma {
 
 
   /**
+   * Count Type AcademicSessionCountOutputType
+   */
+
+  export type AcademicSessionCountOutputType = {
+    users: number
+  }
+
+  export type AcademicSessionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | AcademicSessionCountOutputTypeCountUsersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AcademicSessionCountOutputType without action
+   */
+  export type AcademicSessionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSessionCountOutputType
+     */
+    select?: AcademicSessionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AcademicSessionCountOutputType without action
+   */
+  export type AcademicSessionCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
+  }
+
+
+  /**
    * Count Type UserCountOutputType
    */
 
   export type UserCountOutputType = {
     generations: number
+    consents: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     generations?: boolean | UserCountOutputTypeCountGenerationsArgs
+    consents?: boolean | UserCountOutputTypeCountConsentsArgs
   }
 
   // Custom InputTypes
@@ -1182,10 +1556,1092 @@ export namespace Prisma {
     where?: GenerationWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountConsentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsentRecordWhereInput
+  }
+
 
   /**
    * Models
    */
+
+  /**
+   * Model AcademicSession
+   */
+
+  export type AggregateAcademicSession = {
+    _count: AcademicSessionCountAggregateOutputType | null
+    _min: AcademicSessionMinAggregateOutputType | null
+    _max: AcademicSessionMaxAggregateOutputType | null
+  }
+
+  export type AcademicSessionMinAggregateOutputType = {
+    id: string | null
+    label: string | null
+    startsOn: Date | null
+    endsOn: Date | null
+    isCurrent: boolean | null
+  }
+
+  export type AcademicSessionMaxAggregateOutputType = {
+    id: string | null
+    label: string | null
+    startsOn: Date | null
+    endsOn: Date | null
+    isCurrent: boolean | null
+  }
+
+  export type AcademicSessionCountAggregateOutputType = {
+    id: number
+    label: number
+    startsOn: number
+    endsOn: number
+    isCurrent: number
+    _all: number
+  }
+
+
+  export type AcademicSessionMinAggregateInputType = {
+    id?: true
+    label?: true
+    startsOn?: true
+    endsOn?: true
+    isCurrent?: true
+  }
+
+  export type AcademicSessionMaxAggregateInputType = {
+    id?: true
+    label?: true
+    startsOn?: true
+    endsOn?: true
+    isCurrent?: true
+  }
+
+  export type AcademicSessionCountAggregateInputType = {
+    id?: true
+    label?: true
+    startsOn?: true
+    endsOn?: true
+    isCurrent?: true
+    _all?: true
+  }
+
+  export type AcademicSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AcademicSession to aggregate.
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcademicSessions to fetch.
+     */
+    orderBy?: AcademicSessionOrderByWithRelationInput | AcademicSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AcademicSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcademicSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcademicSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AcademicSessions
+    **/
+    _count?: true | AcademicSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AcademicSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AcademicSessionMaxAggregateInputType
+  }
+
+  export type GetAcademicSessionAggregateType<T extends AcademicSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateAcademicSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAcademicSession[P]>
+      : GetScalarType<T[P], AggregateAcademicSession[P]>
+  }
+
+
+
+
+  export type AcademicSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AcademicSessionWhereInput
+    orderBy?: AcademicSessionOrderByWithAggregationInput | AcademicSessionOrderByWithAggregationInput[]
+    by: AcademicSessionScalarFieldEnum[] | AcademicSessionScalarFieldEnum
+    having?: AcademicSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AcademicSessionCountAggregateInputType | true
+    _min?: AcademicSessionMinAggregateInputType
+    _max?: AcademicSessionMaxAggregateInputType
+  }
+
+  export type AcademicSessionGroupByOutputType = {
+    id: string
+    label: string
+    startsOn: Date
+    endsOn: Date
+    isCurrent: boolean
+    _count: AcademicSessionCountAggregateOutputType | null
+    _min: AcademicSessionMinAggregateOutputType | null
+    _max: AcademicSessionMaxAggregateOutputType | null
+  }
+
+  type GetAcademicSessionGroupByPayload<T extends AcademicSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AcademicSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AcademicSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AcademicSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], AcademicSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AcademicSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    label?: boolean
+    startsOn?: boolean
+    endsOn?: boolean
+    isCurrent?: boolean
+    users?: boolean | AcademicSession$usersArgs<ExtArgs>
+    _count?: boolean | AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["academicSession"]>
+
+  export type AcademicSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    label?: boolean
+    startsOn?: boolean
+    endsOn?: boolean
+    isCurrent?: boolean
+  }, ExtArgs["result"]["academicSession"]>
+
+  export type AcademicSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    label?: boolean
+    startsOn?: boolean
+    endsOn?: boolean
+    isCurrent?: boolean
+  }, ExtArgs["result"]["academicSession"]>
+
+  export type AcademicSessionSelectScalar = {
+    id?: boolean
+    label?: boolean
+    startsOn?: boolean
+    endsOn?: boolean
+    isCurrent?: boolean
+  }
+
+  export type AcademicSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "label" | "startsOn" | "endsOn" | "isCurrent", ExtArgs["result"]["academicSession"]>
+  export type AcademicSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | AcademicSession$usersArgs<ExtArgs>
+    _count?: boolean | AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AcademicSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AcademicSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $AcademicSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AcademicSession"
+    objects: {
+      users: Prisma.$UserPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      label: string
+      startsOn: Date
+      endsOn: Date
+      isCurrent: boolean
+    }, ExtArgs["result"]["academicSession"]>
+    composites: {}
+  }
+
+  type AcademicSessionGetPayload<S extends boolean | null | undefined | AcademicSessionDefaultArgs> = $Result.GetResult<Prisma.$AcademicSessionPayload, S>
+
+  type AcademicSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AcademicSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AcademicSessionCountAggregateInputType | true
+    }
+
+  export interface AcademicSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AcademicSession'], meta: { name: 'AcademicSession' } }
+    /**
+     * Find zero or one AcademicSession that matches the filter.
+     * @param {AcademicSessionFindUniqueArgs} args - Arguments to find a AcademicSession
+     * @example
+     * // Get one AcademicSession
+     * const academicSession = await prisma.academicSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AcademicSessionFindUniqueArgs>(args: SelectSubset<T, AcademicSessionFindUniqueArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AcademicSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AcademicSessionFindUniqueOrThrowArgs} args - Arguments to find a AcademicSession
+     * @example
+     * // Get one AcademicSession
+     * const academicSession = await prisma.academicSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AcademicSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, AcademicSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AcademicSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionFindFirstArgs} args - Arguments to find a AcademicSession
+     * @example
+     * // Get one AcademicSession
+     * const academicSession = await prisma.academicSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AcademicSessionFindFirstArgs>(args?: SelectSubset<T, AcademicSessionFindFirstArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AcademicSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionFindFirstOrThrowArgs} args - Arguments to find a AcademicSession
+     * @example
+     * // Get one AcademicSession
+     * const academicSession = await prisma.academicSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AcademicSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, AcademicSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AcademicSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AcademicSessions
+     * const academicSessions = await prisma.academicSession.findMany()
+     * 
+     * // Get first 10 AcademicSessions
+     * const academicSessions = await prisma.academicSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const academicSessionWithIdOnly = await prisma.academicSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AcademicSessionFindManyArgs>(args?: SelectSubset<T, AcademicSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AcademicSession.
+     * @param {AcademicSessionCreateArgs} args - Arguments to create a AcademicSession.
+     * @example
+     * // Create one AcademicSession
+     * const AcademicSession = await prisma.academicSession.create({
+     *   data: {
+     *     // ... data to create a AcademicSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends AcademicSessionCreateArgs>(args: SelectSubset<T, AcademicSessionCreateArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AcademicSessions.
+     * @param {AcademicSessionCreateManyArgs} args - Arguments to create many AcademicSessions.
+     * @example
+     * // Create many AcademicSessions
+     * const academicSession = await prisma.academicSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AcademicSessionCreateManyArgs>(args?: SelectSubset<T, AcademicSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AcademicSessions and returns the data saved in the database.
+     * @param {AcademicSessionCreateManyAndReturnArgs} args - Arguments to create many AcademicSessions.
+     * @example
+     * // Create many AcademicSessions
+     * const academicSession = await prisma.academicSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AcademicSessions and only return the `id`
+     * const academicSessionWithIdOnly = await prisma.academicSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AcademicSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, AcademicSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AcademicSession.
+     * @param {AcademicSessionDeleteArgs} args - Arguments to delete one AcademicSession.
+     * @example
+     * // Delete one AcademicSession
+     * const AcademicSession = await prisma.academicSession.delete({
+     *   where: {
+     *     // ... filter to delete one AcademicSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AcademicSessionDeleteArgs>(args: SelectSubset<T, AcademicSessionDeleteArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AcademicSession.
+     * @param {AcademicSessionUpdateArgs} args - Arguments to update one AcademicSession.
+     * @example
+     * // Update one AcademicSession
+     * const academicSession = await prisma.academicSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AcademicSessionUpdateArgs>(args: SelectSubset<T, AcademicSessionUpdateArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AcademicSessions.
+     * @param {AcademicSessionDeleteManyArgs} args - Arguments to filter AcademicSessions to delete.
+     * @example
+     * // Delete a few AcademicSessions
+     * const { count } = await prisma.academicSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AcademicSessionDeleteManyArgs>(args?: SelectSubset<T, AcademicSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AcademicSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AcademicSessions
+     * const academicSession = await prisma.academicSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AcademicSessionUpdateManyArgs>(args: SelectSubset<T, AcademicSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AcademicSessions and returns the data updated in the database.
+     * @param {AcademicSessionUpdateManyAndReturnArgs} args - Arguments to update many AcademicSessions.
+     * @example
+     * // Update many AcademicSessions
+     * const academicSession = await prisma.academicSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AcademicSessions and only return the `id`
+     * const academicSessionWithIdOnly = await prisma.academicSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AcademicSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, AcademicSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AcademicSession.
+     * @param {AcademicSessionUpsertArgs} args - Arguments to update or create a AcademicSession.
+     * @example
+     * // Update or create a AcademicSession
+     * const academicSession = await prisma.academicSession.upsert({
+     *   create: {
+     *     // ... data to create a AcademicSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AcademicSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AcademicSessionUpsertArgs>(args: SelectSubset<T, AcademicSessionUpsertArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AcademicSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionCountArgs} args - Arguments to filter AcademicSessions to count.
+     * @example
+     * // Count the number of AcademicSessions
+     * const count = await prisma.academicSession.count({
+     *   where: {
+     *     // ... the filter for the AcademicSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends AcademicSessionCountArgs>(
+      args?: Subset<T, AcademicSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AcademicSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AcademicSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AcademicSessionAggregateArgs>(args: Subset<T, AcademicSessionAggregateArgs>): Prisma.PrismaPromise<GetAcademicSessionAggregateType<T>>
+
+    /**
+     * Group by AcademicSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AcademicSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AcademicSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AcademicSessionGroupByArgs['orderBy'] }
+        : { orderBy?: AcademicSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AcademicSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAcademicSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AcademicSession model
+   */
+  readonly fields: AcademicSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AcademicSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AcademicSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    users<T extends AcademicSession$usersArgs<ExtArgs> = {}>(args?: Subset<T, AcademicSession$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AcademicSession model
+   */
+  interface AcademicSessionFieldRefs {
+    readonly id: FieldRef<"AcademicSession", 'String'>
+    readonly label: FieldRef<"AcademicSession", 'String'>
+    readonly startsOn: FieldRef<"AcademicSession", 'DateTime'>
+    readonly endsOn: FieldRef<"AcademicSession", 'DateTime'>
+    readonly isCurrent: FieldRef<"AcademicSession", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AcademicSession findUnique
+   */
+  export type AcademicSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AcademicSession to fetch.
+     */
+    where: AcademicSessionWhereUniqueInput
+  }
+
+  /**
+   * AcademicSession findUniqueOrThrow
+   */
+  export type AcademicSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AcademicSession to fetch.
+     */
+    where: AcademicSessionWhereUniqueInput
+  }
+
+  /**
+   * AcademicSession findFirst
+   */
+  export type AcademicSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AcademicSession to fetch.
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcademicSessions to fetch.
+     */
+    orderBy?: AcademicSessionOrderByWithRelationInput | AcademicSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AcademicSessions.
+     */
+    cursor?: AcademicSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcademicSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcademicSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcademicSessions.
+     */
+    distinct?: AcademicSessionScalarFieldEnum | AcademicSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AcademicSession findFirstOrThrow
+   */
+  export type AcademicSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AcademicSession to fetch.
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcademicSessions to fetch.
+     */
+    orderBy?: AcademicSessionOrderByWithRelationInput | AcademicSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AcademicSessions.
+     */
+    cursor?: AcademicSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcademicSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcademicSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcademicSessions.
+     */
+    distinct?: AcademicSessionScalarFieldEnum | AcademicSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AcademicSession findMany
+   */
+  export type AcademicSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AcademicSessions to fetch.
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AcademicSessions to fetch.
+     */
+    orderBy?: AcademicSessionOrderByWithRelationInput | AcademicSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AcademicSessions.
+     */
+    cursor?: AcademicSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AcademicSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AcademicSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AcademicSessions.
+     */
+    distinct?: AcademicSessionScalarFieldEnum | AcademicSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AcademicSession create
+   */
+  export type AcademicSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AcademicSession.
+     */
+    data: XOR<AcademicSessionCreateInput, AcademicSessionUncheckedCreateInput>
+  }
+
+  /**
+   * AcademicSession createMany
+   */
+  export type AcademicSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AcademicSessions.
+     */
+    data: AcademicSessionCreateManyInput | AcademicSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AcademicSession createManyAndReturn
+   */
+  export type AcademicSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many AcademicSessions.
+     */
+    data: AcademicSessionCreateManyInput | AcademicSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AcademicSession update
+   */
+  export type AcademicSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AcademicSession.
+     */
+    data: XOR<AcademicSessionUpdateInput, AcademicSessionUncheckedUpdateInput>
+    /**
+     * Choose, which AcademicSession to update.
+     */
+    where: AcademicSessionWhereUniqueInput
+  }
+
+  /**
+   * AcademicSession updateMany
+   */
+  export type AcademicSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AcademicSessions.
+     */
+    data: XOR<AcademicSessionUpdateManyMutationInput, AcademicSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AcademicSessions to update
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * Limit how many AcademicSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AcademicSession updateManyAndReturn
+   */
+  export type AcademicSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update AcademicSessions.
+     */
+    data: XOR<AcademicSessionUpdateManyMutationInput, AcademicSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AcademicSessions to update
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * Limit how many AcademicSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AcademicSession upsert
+   */
+  export type AcademicSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AcademicSession to update in case it exists.
+     */
+    where: AcademicSessionWhereUniqueInput
+    /**
+     * In case the AcademicSession found by the `where` argument doesn't exist, create a new AcademicSession with this data.
+     */
+    create: XOR<AcademicSessionCreateInput, AcademicSessionUncheckedCreateInput>
+    /**
+     * In case the AcademicSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AcademicSessionUpdateInput, AcademicSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * AcademicSession delete
+   */
+  export type AcademicSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    /**
+     * Filter which AcademicSession to delete.
+     */
+    where: AcademicSessionWhereUniqueInput
+  }
+
+  /**
+   * AcademicSession deleteMany
+   */
+  export type AcademicSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AcademicSessions to delete
+     */
+    where?: AcademicSessionWhereInput
+    /**
+     * Limit how many AcademicSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AcademicSession.users
+   */
+  export type AcademicSession$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * AcademicSession without action
+   */
+  export type AcademicSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+  }
+
 
   /**
    * Model User
@@ -1213,8 +2669,13 @@ export namespace Prisma {
     username: string | null
     university: string | null
     department: string | null
+    level: $Enums.AcademicLevel | null
+    levelSessionId: string | null
+    levelConfirmedAt: Date | null
+    dateOfBirth: Date | null
+    ageCategory: $Enums.AgeCategory | null
+    guardianRequired: boolean | null
     planTier: string | null
-    expiresAt: Date | null
     generationsUsed: number | null
     isWaitlisted: boolean | null
     createdAt: Date | null
@@ -1226,8 +2687,13 @@ export namespace Prisma {
     username: string | null
     university: string | null
     department: string | null
+    level: $Enums.AcademicLevel | null
+    levelSessionId: string | null
+    levelConfirmedAt: Date | null
+    dateOfBirth: Date | null
+    ageCategory: $Enums.AgeCategory | null
+    guardianRequired: boolean | null
     planTier: string | null
-    expiresAt: Date | null
     generationsUsed: number | null
     isWaitlisted: boolean | null
     createdAt: Date | null
@@ -1239,8 +2705,13 @@ export namespace Prisma {
     username: number
     university: number
     department: number
+    level: number
+    levelSessionId: number
+    levelConfirmedAt: number
+    dateOfBirth: number
+    ageCategory: number
+    guardianRequired: number
     planTier: number
-    expiresAt: number
     generationsUsed: number
     isWaitlisted: number
     createdAt: number
@@ -1262,8 +2733,13 @@ export namespace Prisma {
     username?: true
     university?: true
     department?: true
+    level?: true
+    levelSessionId?: true
+    levelConfirmedAt?: true
+    dateOfBirth?: true
+    ageCategory?: true
+    guardianRequired?: true
     planTier?: true
-    expiresAt?: true
     generationsUsed?: true
     isWaitlisted?: true
     createdAt?: true
@@ -1275,8 +2751,13 @@ export namespace Prisma {
     username?: true
     university?: true
     department?: true
+    level?: true
+    levelSessionId?: true
+    levelConfirmedAt?: true
+    dateOfBirth?: true
+    ageCategory?: true
+    guardianRequired?: true
     planTier?: true
-    expiresAt?: true
     generationsUsed?: true
     isWaitlisted?: true
     createdAt?: true
@@ -1288,8 +2769,13 @@ export namespace Prisma {
     username?: true
     university?: true
     department?: true
+    level?: true
+    levelSessionId?: true
+    levelConfirmedAt?: true
+    dateOfBirth?: true
+    ageCategory?: true
+    guardianRequired?: true
     planTier?: true
-    expiresAt?: true
     generationsUsed?: true
     isWaitlisted?: true
     createdAt?: true
@@ -1388,8 +2874,13 @@ export namespace Prisma {
     username: string
     university: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelSessionId: string | null
+    levelConfirmedAt: Date | null
+    dateOfBirth: Date
+    ageCategory: $Enums.AgeCategory
+    guardianRequired: boolean
     planTier: string | null
-    expiresAt: Date | null
     generationsUsed: number
     isWaitlisted: boolean
     createdAt: Date | null
@@ -1420,12 +2911,20 @@ export namespace Prisma {
     username?: boolean
     university?: boolean
     department?: boolean
+    level?: boolean
+    levelSessionId?: boolean
+    levelConfirmedAt?: boolean
+    dateOfBirth?: boolean
+    ageCategory?: boolean
+    guardianRequired?: boolean
     planTier?: boolean
-    expiresAt?: boolean
     generationsUsed?: boolean
     isWaitlisted?: boolean
     createdAt?: boolean
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
     generations?: boolean | User$generationsArgs<ExtArgs>
+    consents?: boolean | User$consentsArgs<ExtArgs>
+    guardian?: boolean | User$guardianArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1435,11 +2934,17 @@ export namespace Prisma {
     username?: boolean
     university?: boolean
     department?: boolean
+    level?: boolean
+    levelSessionId?: boolean
+    levelConfirmedAt?: boolean
+    dateOfBirth?: boolean
+    ageCategory?: boolean
+    guardianRequired?: boolean
     planTier?: boolean
-    expiresAt?: boolean
     generationsUsed?: boolean
     isWaitlisted?: boolean
     createdAt?: boolean
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1448,11 +2953,17 @@ export namespace Prisma {
     username?: boolean
     university?: boolean
     department?: boolean
+    level?: boolean
+    levelSessionId?: boolean
+    levelConfirmedAt?: boolean
+    dateOfBirth?: boolean
+    ageCategory?: boolean
+    guardianRequired?: boolean
     planTier?: boolean
-    expiresAt?: boolean
     generationsUsed?: boolean
     isWaitlisted?: boolean
     createdAt?: boolean
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -1461,25 +2972,40 @@ export namespace Prisma {
     username?: boolean
     university?: boolean
     department?: boolean
+    level?: boolean
+    levelSessionId?: boolean
+    levelConfirmedAt?: boolean
+    dateOfBirth?: boolean
+    ageCategory?: boolean
+    guardianRequired?: boolean
     planTier?: boolean
-    expiresAt?: boolean
     generationsUsed?: boolean
     isWaitlisted?: boolean
     createdAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"clerkId" | "email" | "username" | "university" | "department" | "planTier" | "expiresAt" | "generationsUsed" | "isWaitlisted" | "createdAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"clerkId" | "email" | "username" | "university" | "department" | "level" | "levelSessionId" | "levelConfirmedAt" | "dateOfBirth" | "ageCategory" | "guardianRequired" | "planTier" | "generationsUsed" | "isWaitlisted" | "createdAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
     generations?: boolean | User$generationsArgs<ExtArgs>
+    consents?: boolean | User$consentsArgs<ExtArgs>
+    guardian?: boolean | User$guardianArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
+  }
+  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    levelSession?: boolean | User$levelSessionArgs<ExtArgs>
+  }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
+      levelSession: Prisma.$AcademicSessionPayload<ExtArgs> | null
       generations: Prisma.$GenerationPayload<ExtArgs>[]
+      consents: Prisma.$ConsentRecordPayload<ExtArgs>[]
+      guardian: Prisma.$GuardianConsentPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       clerkId: string
@@ -1487,8 +3013,13 @@ export namespace Prisma {
       username: string
       university: string | null
       department: string
+      level: $Enums.AcademicLevel
+      levelSessionId: string | null
+      levelConfirmedAt: Date | null
+      dateOfBirth: Date
+      ageCategory: $Enums.AgeCategory
+      guardianRequired: boolean
       planTier: string | null
-      expiresAt: Date | null
       generationsUsed: number
       isWaitlisted: boolean
       createdAt: Date | null
@@ -1886,7 +3417,10 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    levelSession<T extends User$levelSessionArgs<ExtArgs> = {}>(args?: Subset<T, User$levelSessionArgs<ExtArgs>>): Prisma__AcademicSessionClient<$Result.GetResult<Prisma.$AcademicSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     generations<T extends User$generationsArgs<ExtArgs> = {}>(args?: Subset<T, User$generationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GenerationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    consents<T extends User$consentsArgs<ExtArgs> = {}>(args?: Subset<T, User$consentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    guardian<T extends User$guardianArgs<ExtArgs> = {}>(args?: Subset<T, User$guardianArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1921,8 +3455,13 @@ export namespace Prisma {
     readonly username: FieldRef<"User", 'String'>
     readonly university: FieldRef<"User", 'String'>
     readonly department: FieldRef<"User", 'String'>
+    readonly level: FieldRef<"User", 'AcademicLevel'>
+    readonly levelSessionId: FieldRef<"User", 'String'>
+    readonly levelConfirmedAt: FieldRef<"User", 'DateTime'>
+    readonly dateOfBirth: FieldRef<"User", 'DateTime'>
+    readonly ageCategory: FieldRef<"User", 'AgeCategory'>
+    readonly guardianRequired: FieldRef<"User", 'Boolean'>
     readonly planTier: FieldRef<"User", 'String'>
-    readonly expiresAt: FieldRef<"User", 'DateTime'>
     readonly generationsUsed: FieldRef<"User", 'Int'>
     readonly isWaitlisted: FieldRef<"User", 'Boolean'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
@@ -2180,6 +3719,10 @@ export namespace Prisma {
      */
     data: UserCreateManyInput | UserCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -2250,6 +3793,10 @@ export namespace Prisma {
      * Limit how many Users to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -2319,6 +3866,25 @@ export namespace Prisma {
   }
 
   /**
+   * User.levelSession
+   */
+  export type User$levelSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AcademicSession
+     */
+    select?: AcademicSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AcademicSession
+     */
+    omit?: AcademicSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AcademicSessionInclude<ExtArgs> | null
+    where?: AcademicSessionWhereInput
+  }
+
+  /**
    * User.generations
    */
   export type User$generationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2343,6 +3909,49 @@ export namespace Prisma {
   }
 
   /**
+   * User.consents
+   */
+  export type User$consentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    where?: ConsentRecordWhereInput
+    orderBy?: ConsentRecordOrderByWithRelationInput | ConsentRecordOrderByWithRelationInput[]
+    cursor?: ConsentRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ConsentRecordScalarFieldEnum | ConsentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * User.guardian
+   */
+  export type User$guardianArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    where?: GuardianConsentWhereInput
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2358,6 +3967,2197 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GuardianConsent
+   */
+
+  export type AggregateGuardianConsent = {
+    _count: GuardianConsentCountAggregateOutputType | null
+    _min: GuardianConsentMinAggregateOutputType | null
+    _max: GuardianConsentMaxAggregateOutputType | null
+  }
+
+  export type GuardianConsentMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    guardianEmail: string | null
+    status: $Enums.GuardianStatus | null
+    tokenHash: string | null
+    requestedAt: Date | null
+    respondedAt: Date | null
+  }
+
+  export type GuardianConsentMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    guardianEmail: string | null
+    status: $Enums.GuardianStatus | null
+    tokenHash: string | null
+    requestedAt: Date | null
+    respondedAt: Date | null
+  }
+
+  export type GuardianConsentCountAggregateOutputType = {
+    id: number
+    userId: number
+    guardianEmail: number
+    status: number
+    tokenHash: number
+    requestedAt: number
+    respondedAt: number
+    _all: number
+  }
+
+
+  export type GuardianConsentMinAggregateInputType = {
+    id?: true
+    userId?: true
+    guardianEmail?: true
+    status?: true
+    tokenHash?: true
+    requestedAt?: true
+    respondedAt?: true
+  }
+
+  export type GuardianConsentMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    guardianEmail?: true
+    status?: true
+    tokenHash?: true
+    requestedAt?: true
+    respondedAt?: true
+  }
+
+  export type GuardianConsentCountAggregateInputType = {
+    id?: true
+    userId?: true
+    guardianEmail?: true
+    status?: true
+    tokenHash?: true
+    requestedAt?: true
+    respondedAt?: true
+    _all?: true
+  }
+
+  export type GuardianConsentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GuardianConsent to aggregate.
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GuardianConsents to fetch.
+     */
+    orderBy?: GuardianConsentOrderByWithRelationInput | GuardianConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GuardianConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GuardianConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GuardianConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GuardianConsents
+    **/
+    _count?: true | GuardianConsentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GuardianConsentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GuardianConsentMaxAggregateInputType
+  }
+
+  export type GetGuardianConsentAggregateType<T extends GuardianConsentAggregateArgs> = {
+        [P in keyof T & keyof AggregateGuardianConsent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGuardianConsent[P]>
+      : GetScalarType<T[P], AggregateGuardianConsent[P]>
+  }
+
+
+
+
+  export type GuardianConsentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GuardianConsentWhereInput
+    orderBy?: GuardianConsentOrderByWithAggregationInput | GuardianConsentOrderByWithAggregationInput[]
+    by: GuardianConsentScalarFieldEnum[] | GuardianConsentScalarFieldEnum
+    having?: GuardianConsentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GuardianConsentCountAggregateInputType | true
+    _min?: GuardianConsentMinAggregateInputType
+    _max?: GuardianConsentMaxAggregateInputType
+  }
+
+  export type GuardianConsentGroupByOutputType = {
+    id: string
+    userId: string
+    guardianEmail: string
+    status: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt: Date
+    respondedAt: Date | null
+    _count: GuardianConsentCountAggregateOutputType | null
+    _min: GuardianConsentMinAggregateOutputType | null
+    _max: GuardianConsentMaxAggregateOutputType | null
+  }
+
+  type GetGuardianConsentGroupByPayload<T extends GuardianConsentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GuardianConsentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GuardianConsentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GuardianConsentGroupByOutputType[P]>
+            : GetScalarType<T[P], GuardianConsentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GuardianConsentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    guardianEmail?: boolean
+    status?: boolean
+    tokenHash?: boolean
+    requestedAt?: boolean
+    respondedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["guardianConsent"]>
+
+  export type GuardianConsentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    guardianEmail?: boolean
+    status?: boolean
+    tokenHash?: boolean
+    requestedAt?: boolean
+    respondedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["guardianConsent"]>
+
+  export type GuardianConsentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    guardianEmail?: boolean
+    status?: boolean
+    tokenHash?: boolean
+    requestedAt?: boolean
+    respondedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["guardianConsent"]>
+
+  export type GuardianConsentSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    guardianEmail?: boolean
+    status?: boolean
+    tokenHash?: boolean
+    requestedAt?: boolean
+    respondedAt?: boolean
+  }
+
+  export type GuardianConsentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "guardianEmail" | "status" | "tokenHash" | "requestedAt" | "respondedAt", ExtArgs["result"]["guardianConsent"]>
+  export type GuardianConsentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type GuardianConsentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type GuardianConsentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $GuardianConsentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GuardianConsent"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      guardianEmail: string
+      status: $Enums.GuardianStatus
+      tokenHash: string
+      requestedAt: Date
+      respondedAt: Date | null
+    }, ExtArgs["result"]["guardianConsent"]>
+    composites: {}
+  }
+
+  type GuardianConsentGetPayload<S extends boolean | null | undefined | GuardianConsentDefaultArgs> = $Result.GetResult<Prisma.$GuardianConsentPayload, S>
+
+  type GuardianConsentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GuardianConsentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GuardianConsentCountAggregateInputType | true
+    }
+
+  export interface GuardianConsentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GuardianConsent'], meta: { name: 'GuardianConsent' } }
+    /**
+     * Find zero or one GuardianConsent that matches the filter.
+     * @param {GuardianConsentFindUniqueArgs} args - Arguments to find a GuardianConsent
+     * @example
+     * // Get one GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GuardianConsentFindUniqueArgs>(args: SelectSubset<T, GuardianConsentFindUniqueArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one GuardianConsent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GuardianConsentFindUniqueOrThrowArgs} args - Arguments to find a GuardianConsent
+     * @example
+     * // Get one GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GuardianConsentFindUniqueOrThrowArgs>(args: SelectSubset<T, GuardianConsentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GuardianConsent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentFindFirstArgs} args - Arguments to find a GuardianConsent
+     * @example
+     * // Get one GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GuardianConsentFindFirstArgs>(args?: SelectSubset<T, GuardianConsentFindFirstArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GuardianConsent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentFindFirstOrThrowArgs} args - Arguments to find a GuardianConsent
+     * @example
+     * // Get one GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GuardianConsentFindFirstOrThrowArgs>(args?: SelectSubset<T, GuardianConsentFindFirstOrThrowArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more GuardianConsents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GuardianConsents
+     * const guardianConsents = await prisma.guardianConsent.findMany()
+     * 
+     * // Get first 10 GuardianConsents
+     * const guardianConsents = await prisma.guardianConsent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const guardianConsentWithIdOnly = await prisma.guardianConsent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GuardianConsentFindManyArgs>(args?: SelectSubset<T, GuardianConsentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a GuardianConsent.
+     * @param {GuardianConsentCreateArgs} args - Arguments to create a GuardianConsent.
+     * @example
+     * // Create one GuardianConsent
+     * const GuardianConsent = await prisma.guardianConsent.create({
+     *   data: {
+     *     // ... data to create a GuardianConsent
+     *   }
+     * })
+     * 
+     */
+    create<T extends GuardianConsentCreateArgs>(args: SelectSubset<T, GuardianConsentCreateArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many GuardianConsents.
+     * @param {GuardianConsentCreateManyArgs} args - Arguments to create many GuardianConsents.
+     * @example
+     * // Create many GuardianConsents
+     * const guardianConsent = await prisma.guardianConsent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GuardianConsentCreateManyArgs>(args?: SelectSubset<T, GuardianConsentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GuardianConsents and returns the data saved in the database.
+     * @param {GuardianConsentCreateManyAndReturnArgs} args - Arguments to create many GuardianConsents.
+     * @example
+     * // Create many GuardianConsents
+     * const guardianConsent = await prisma.guardianConsent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GuardianConsents and only return the `id`
+     * const guardianConsentWithIdOnly = await prisma.guardianConsent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GuardianConsentCreateManyAndReturnArgs>(args?: SelectSubset<T, GuardianConsentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a GuardianConsent.
+     * @param {GuardianConsentDeleteArgs} args - Arguments to delete one GuardianConsent.
+     * @example
+     * // Delete one GuardianConsent
+     * const GuardianConsent = await prisma.guardianConsent.delete({
+     *   where: {
+     *     // ... filter to delete one GuardianConsent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GuardianConsentDeleteArgs>(args: SelectSubset<T, GuardianConsentDeleteArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one GuardianConsent.
+     * @param {GuardianConsentUpdateArgs} args - Arguments to update one GuardianConsent.
+     * @example
+     * // Update one GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GuardianConsentUpdateArgs>(args: SelectSubset<T, GuardianConsentUpdateArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more GuardianConsents.
+     * @param {GuardianConsentDeleteManyArgs} args - Arguments to filter GuardianConsents to delete.
+     * @example
+     * // Delete a few GuardianConsents
+     * const { count } = await prisma.guardianConsent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GuardianConsentDeleteManyArgs>(args?: SelectSubset<T, GuardianConsentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GuardianConsents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GuardianConsents
+     * const guardianConsent = await prisma.guardianConsent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GuardianConsentUpdateManyArgs>(args: SelectSubset<T, GuardianConsentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GuardianConsents and returns the data updated in the database.
+     * @param {GuardianConsentUpdateManyAndReturnArgs} args - Arguments to update many GuardianConsents.
+     * @example
+     * // Update many GuardianConsents
+     * const guardianConsent = await prisma.guardianConsent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more GuardianConsents and only return the `id`
+     * const guardianConsentWithIdOnly = await prisma.guardianConsent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends GuardianConsentUpdateManyAndReturnArgs>(args: SelectSubset<T, GuardianConsentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one GuardianConsent.
+     * @param {GuardianConsentUpsertArgs} args - Arguments to update or create a GuardianConsent.
+     * @example
+     * // Update or create a GuardianConsent
+     * const guardianConsent = await prisma.guardianConsent.upsert({
+     *   create: {
+     *     // ... data to create a GuardianConsent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GuardianConsent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GuardianConsentUpsertArgs>(args: SelectSubset<T, GuardianConsentUpsertArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of GuardianConsents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentCountArgs} args - Arguments to filter GuardianConsents to count.
+     * @example
+     * // Count the number of GuardianConsents
+     * const count = await prisma.guardianConsent.count({
+     *   where: {
+     *     // ... the filter for the GuardianConsents we want to count
+     *   }
+     * })
+    **/
+    count<T extends GuardianConsentCountArgs>(
+      args?: Subset<T, GuardianConsentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GuardianConsentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GuardianConsent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GuardianConsentAggregateArgs>(args: Subset<T, GuardianConsentAggregateArgs>): Prisma.PrismaPromise<GetGuardianConsentAggregateType<T>>
+
+    /**
+     * Group by GuardianConsent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GuardianConsentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GuardianConsentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GuardianConsentGroupByArgs['orderBy'] }
+        : { orderBy?: GuardianConsentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GuardianConsentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGuardianConsentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GuardianConsent model
+   */
+  readonly fields: GuardianConsentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GuardianConsent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GuardianConsentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GuardianConsent model
+   */
+  interface GuardianConsentFieldRefs {
+    readonly id: FieldRef<"GuardianConsent", 'String'>
+    readonly userId: FieldRef<"GuardianConsent", 'String'>
+    readonly guardianEmail: FieldRef<"GuardianConsent", 'String'>
+    readonly status: FieldRef<"GuardianConsent", 'GuardianStatus'>
+    readonly tokenHash: FieldRef<"GuardianConsent", 'String'>
+    readonly requestedAt: FieldRef<"GuardianConsent", 'DateTime'>
+    readonly respondedAt: FieldRef<"GuardianConsent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GuardianConsent findUnique
+   */
+  export type GuardianConsentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which GuardianConsent to fetch.
+     */
+    where: GuardianConsentWhereUniqueInput
+  }
+
+  /**
+   * GuardianConsent findUniqueOrThrow
+   */
+  export type GuardianConsentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which GuardianConsent to fetch.
+     */
+    where: GuardianConsentWhereUniqueInput
+  }
+
+  /**
+   * GuardianConsent findFirst
+   */
+  export type GuardianConsentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which GuardianConsent to fetch.
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GuardianConsents to fetch.
+     */
+    orderBy?: GuardianConsentOrderByWithRelationInput | GuardianConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GuardianConsents.
+     */
+    cursor?: GuardianConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GuardianConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GuardianConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GuardianConsents.
+     */
+    distinct?: GuardianConsentScalarFieldEnum | GuardianConsentScalarFieldEnum[]
+  }
+
+  /**
+   * GuardianConsent findFirstOrThrow
+   */
+  export type GuardianConsentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which GuardianConsent to fetch.
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GuardianConsents to fetch.
+     */
+    orderBy?: GuardianConsentOrderByWithRelationInput | GuardianConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GuardianConsents.
+     */
+    cursor?: GuardianConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GuardianConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GuardianConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GuardianConsents.
+     */
+    distinct?: GuardianConsentScalarFieldEnum | GuardianConsentScalarFieldEnum[]
+  }
+
+  /**
+   * GuardianConsent findMany
+   */
+  export type GuardianConsentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter, which GuardianConsents to fetch.
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GuardianConsents to fetch.
+     */
+    orderBy?: GuardianConsentOrderByWithRelationInput | GuardianConsentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GuardianConsents.
+     */
+    cursor?: GuardianConsentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GuardianConsents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GuardianConsents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GuardianConsents.
+     */
+    distinct?: GuardianConsentScalarFieldEnum | GuardianConsentScalarFieldEnum[]
+  }
+
+  /**
+   * GuardianConsent create
+   */
+  export type GuardianConsentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GuardianConsent.
+     */
+    data: XOR<GuardianConsentCreateInput, GuardianConsentUncheckedCreateInput>
+  }
+
+  /**
+   * GuardianConsent createMany
+   */
+  export type GuardianConsentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GuardianConsents.
+     */
+    data: GuardianConsentCreateManyInput | GuardianConsentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GuardianConsent createManyAndReturn
+   */
+  export type GuardianConsentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * The data used to create many GuardianConsents.
+     */
+    data: GuardianConsentCreateManyInput | GuardianConsentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GuardianConsent update
+   */
+  export type GuardianConsentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GuardianConsent.
+     */
+    data: XOR<GuardianConsentUpdateInput, GuardianConsentUncheckedUpdateInput>
+    /**
+     * Choose, which GuardianConsent to update.
+     */
+    where: GuardianConsentWhereUniqueInput
+  }
+
+  /**
+   * GuardianConsent updateMany
+   */
+  export type GuardianConsentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GuardianConsents.
+     */
+    data: XOR<GuardianConsentUpdateManyMutationInput, GuardianConsentUncheckedUpdateManyInput>
+    /**
+     * Filter which GuardianConsents to update
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * Limit how many GuardianConsents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * GuardianConsent updateManyAndReturn
+   */
+  export type GuardianConsentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * The data used to update GuardianConsents.
+     */
+    data: XOR<GuardianConsentUpdateManyMutationInput, GuardianConsentUncheckedUpdateManyInput>
+    /**
+     * Filter which GuardianConsents to update
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * Limit how many GuardianConsents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GuardianConsent upsert
+   */
+  export type GuardianConsentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GuardianConsent to update in case it exists.
+     */
+    where: GuardianConsentWhereUniqueInput
+    /**
+     * In case the GuardianConsent found by the `where` argument doesn't exist, create a new GuardianConsent with this data.
+     */
+    create: XOR<GuardianConsentCreateInput, GuardianConsentUncheckedCreateInput>
+    /**
+     * In case the GuardianConsent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GuardianConsentUpdateInput, GuardianConsentUncheckedUpdateInput>
+  }
+
+  /**
+   * GuardianConsent delete
+   */
+  export type GuardianConsentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+    /**
+     * Filter which GuardianConsent to delete.
+     */
+    where: GuardianConsentWhereUniqueInput
+  }
+
+  /**
+   * GuardianConsent deleteMany
+   */
+  export type GuardianConsentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GuardianConsents to delete
+     */
+    where?: GuardianConsentWhereInput
+    /**
+     * Limit how many GuardianConsents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * GuardianConsent without action
+   */
+  export type GuardianConsentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GuardianConsent
+     */
+    select?: GuardianConsentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GuardianConsent
+     */
+    omit?: GuardianConsentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GuardianConsentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ConsentRecord
+   */
+
+  export type AggregateConsentRecord = {
+    _count: ConsentRecordCountAggregateOutputType | null
+    _min: ConsentRecordMinAggregateOutputType | null
+    _max: ConsentRecordMaxAggregateOutputType | null
+  }
+
+  export type ConsentRecordMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    document: $Enums.ConsentDocument | null
+    version: string | null
+    accepted: boolean | null
+    acceptedAt: Date | null
+    ipHash: string | null
+    userAgent: string | null
+  }
+
+  export type ConsentRecordMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    document: $Enums.ConsentDocument | null
+    version: string | null
+    accepted: boolean | null
+    acceptedAt: Date | null
+    ipHash: string | null
+    userAgent: string | null
+  }
+
+  export type ConsentRecordCountAggregateOutputType = {
+    id: number
+    userId: number
+    document: number
+    version: number
+    accepted: number
+    acceptedAt: number
+    ipHash: number
+    userAgent: number
+    _all: number
+  }
+
+
+  export type ConsentRecordMinAggregateInputType = {
+    id?: true
+    userId?: true
+    document?: true
+    version?: true
+    accepted?: true
+    acceptedAt?: true
+    ipHash?: true
+    userAgent?: true
+  }
+
+  export type ConsentRecordMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    document?: true
+    version?: true
+    accepted?: true
+    acceptedAt?: true
+    ipHash?: true
+    userAgent?: true
+  }
+
+  export type ConsentRecordCountAggregateInputType = {
+    id?: true
+    userId?: true
+    document?: true
+    version?: true
+    accepted?: true
+    acceptedAt?: true
+    ipHash?: true
+    userAgent?: true
+    _all?: true
+  }
+
+  export type ConsentRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConsentRecord to aggregate.
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentRecords to fetch.
+     */
+    orderBy?: ConsentRecordOrderByWithRelationInput | ConsentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConsentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ConsentRecords
+    **/
+    _count?: true | ConsentRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConsentRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConsentRecordMaxAggregateInputType
+  }
+
+  export type GetConsentRecordAggregateType<T extends ConsentRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateConsentRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConsentRecord[P]>
+      : GetScalarType<T[P], AggregateConsentRecord[P]>
+  }
+
+
+
+
+  export type ConsentRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConsentRecordWhereInput
+    orderBy?: ConsentRecordOrderByWithAggregationInput | ConsentRecordOrderByWithAggregationInput[]
+    by: ConsentRecordScalarFieldEnum[] | ConsentRecordScalarFieldEnum
+    having?: ConsentRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConsentRecordCountAggregateInputType | true
+    _min?: ConsentRecordMinAggregateInputType
+    _max?: ConsentRecordMaxAggregateInputType
+  }
+
+  export type ConsentRecordGroupByOutputType = {
+    id: string
+    userId: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt: Date
+    ipHash: string | null
+    userAgent: string | null
+    _count: ConsentRecordCountAggregateOutputType | null
+    _min: ConsentRecordMinAggregateOutputType | null
+    _max: ConsentRecordMaxAggregateOutputType | null
+  }
+
+  type GetConsentRecordGroupByPayload<T extends ConsentRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConsentRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConsentRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConsentRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], ConsentRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConsentRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    document?: boolean
+    version?: boolean
+    accepted?: boolean
+    acceptedAt?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["consentRecord"]>
+
+  export type ConsentRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    document?: boolean
+    version?: boolean
+    accepted?: boolean
+    acceptedAt?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["consentRecord"]>
+
+  export type ConsentRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    document?: boolean
+    version?: boolean
+    accepted?: boolean
+    acceptedAt?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["consentRecord"]>
+
+  export type ConsentRecordSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    document?: boolean
+    version?: boolean
+    accepted?: boolean
+    acceptedAt?: boolean
+    ipHash?: boolean
+    userAgent?: boolean
+  }
+
+  export type ConsentRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "document" | "version" | "accepted" | "acceptedAt" | "ipHash" | "userAgent", ExtArgs["result"]["consentRecord"]>
+  export type ConsentRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ConsentRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ConsentRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ConsentRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ConsentRecord"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      document: $Enums.ConsentDocument
+      version: string
+      accepted: boolean
+      acceptedAt: Date
+      ipHash: string | null
+      userAgent: string | null
+    }, ExtArgs["result"]["consentRecord"]>
+    composites: {}
+  }
+
+  type ConsentRecordGetPayload<S extends boolean | null | undefined | ConsentRecordDefaultArgs> = $Result.GetResult<Prisma.$ConsentRecordPayload, S>
+
+  type ConsentRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConsentRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConsentRecordCountAggregateInputType | true
+    }
+
+  export interface ConsentRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ConsentRecord'], meta: { name: 'ConsentRecord' } }
+    /**
+     * Find zero or one ConsentRecord that matches the filter.
+     * @param {ConsentRecordFindUniqueArgs} args - Arguments to find a ConsentRecord
+     * @example
+     * // Get one ConsentRecord
+     * const consentRecord = await prisma.consentRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConsentRecordFindUniqueArgs>(args: SelectSubset<T, ConsentRecordFindUniqueArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ConsentRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConsentRecordFindUniqueOrThrowArgs} args - Arguments to find a ConsentRecord
+     * @example
+     * // Get one ConsentRecord
+     * const consentRecord = await prisma.consentRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConsentRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, ConsentRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConsentRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordFindFirstArgs} args - Arguments to find a ConsentRecord
+     * @example
+     * // Get one ConsentRecord
+     * const consentRecord = await prisma.consentRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConsentRecordFindFirstArgs>(args?: SelectSubset<T, ConsentRecordFindFirstArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ConsentRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordFindFirstOrThrowArgs} args - Arguments to find a ConsentRecord
+     * @example
+     * // Get one ConsentRecord
+     * const consentRecord = await prisma.consentRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConsentRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, ConsentRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ConsentRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ConsentRecords
+     * const consentRecords = await prisma.consentRecord.findMany()
+     * 
+     * // Get first 10 ConsentRecords
+     * const consentRecords = await prisma.consentRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const consentRecordWithIdOnly = await prisma.consentRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConsentRecordFindManyArgs>(args?: SelectSubset<T, ConsentRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ConsentRecord.
+     * @param {ConsentRecordCreateArgs} args - Arguments to create a ConsentRecord.
+     * @example
+     * // Create one ConsentRecord
+     * const ConsentRecord = await prisma.consentRecord.create({
+     *   data: {
+     *     // ... data to create a ConsentRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConsentRecordCreateArgs>(args: SelectSubset<T, ConsentRecordCreateArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ConsentRecords.
+     * @param {ConsentRecordCreateManyArgs} args - Arguments to create many ConsentRecords.
+     * @example
+     * // Create many ConsentRecords
+     * const consentRecord = await prisma.consentRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConsentRecordCreateManyArgs>(args?: SelectSubset<T, ConsentRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ConsentRecords and returns the data saved in the database.
+     * @param {ConsentRecordCreateManyAndReturnArgs} args - Arguments to create many ConsentRecords.
+     * @example
+     * // Create many ConsentRecords
+     * const consentRecord = await prisma.consentRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ConsentRecords and only return the `id`
+     * const consentRecordWithIdOnly = await prisma.consentRecord.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConsentRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ConsentRecord.
+     * @param {ConsentRecordDeleteArgs} args - Arguments to delete one ConsentRecord.
+     * @example
+     * // Delete one ConsentRecord
+     * const ConsentRecord = await prisma.consentRecord.delete({
+     *   where: {
+     *     // ... filter to delete one ConsentRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConsentRecordDeleteArgs>(args: SelectSubset<T, ConsentRecordDeleteArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ConsentRecord.
+     * @param {ConsentRecordUpdateArgs} args - Arguments to update one ConsentRecord.
+     * @example
+     * // Update one ConsentRecord
+     * const consentRecord = await prisma.consentRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConsentRecordUpdateArgs>(args: SelectSubset<T, ConsentRecordUpdateArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ConsentRecords.
+     * @param {ConsentRecordDeleteManyArgs} args - Arguments to filter ConsentRecords to delete.
+     * @example
+     * // Delete a few ConsentRecords
+     * const { count } = await prisma.consentRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConsentRecordDeleteManyArgs>(args?: SelectSubset<T, ConsentRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConsentRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ConsentRecords
+     * const consentRecord = await prisma.consentRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConsentRecordUpdateManyArgs>(args: SelectSubset<T, ConsentRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ConsentRecords and returns the data updated in the database.
+     * @param {ConsentRecordUpdateManyAndReturnArgs} args - Arguments to update many ConsentRecords.
+     * @example
+     * // Update many ConsentRecords
+     * const consentRecord = await prisma.consentRecord.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ConsentRecords and only return the `id`
+     * const consentRecordWithIdOnly = await prisma.consentRecord.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ConsentRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, ConsentRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ConsentRecord.
+     * @param {ConsentRecordUpsertArgs} args - Arguments to update or create a ConsentRecord.
+     * @example
+     * // Update or create a ConsentRecord
+     * const consentRecord = await prisma.consentRecord.upsert({
+     *   create: {
+     *     // ... data to create a ConsentRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ConsentRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConsentRecordUpsertArgs>(args: SelectSubset<T, ConsentRecordUpsertArgs<ExtArgs>>): Prisma__ConsentRecordClient<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ConsentRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordCountArgs} args - Arguments to filter ConsentRecords to count.
+     * @example
+     * // Count the number of ConsentRecords
+     * const count = await prisma.consentRecord.count({
+     *   where: {
+     *     // ... the filter for the ConsentRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConsentRecordCountArgs>(
+      args?: Subset<T, ConsentRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConsentRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ConsentRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConsentRecordAggregateArgs>(args: Subset<T, ConsentRecordAggregateArgs>): Prisma.PrismaPromise<GetConsentRecordAggregateType<T>>
+
+    /**
+     * Group by ConsentRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConsentRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConsentRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConsentRecordGroupByArgs['orderBy'] }
+        : { orderBy?: ConsentRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConsentRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConsentRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ConsentRecord model
+   */
+  readonly fields: ConsentRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ConsentRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConsentRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ConsentRecord model
+   */
+  interface ConsentRecordFieldRefs {
+    readonly id: FieldRef<"ConsentRecord", 'String'>
+    readonly userId: FieldRef<"ConsentRecord", 'String'>
+    readonly document: FieldRef<"ConsentRecord", 'ConsentDocument'>
+    readonly version: FieldRef<"ConsentRecord", 'String'>
+    readonly accepted: FieldRef<"ConsentRecord", 'Boolean'>
+    readonly acceptedAt: FieldRef<"ConsentRecord", 'DateTime'>
+    readonly ipHash: FieldRef<"ConsentRecord", 'String'>
+    readonly userAgent: FieldRef<"ConsentRecord", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ConsentRecord findUnique
+   */
+  export type ConsentRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentRecord to fetch.
+     */
+    where: ConsentRecordWhereUniqueInput
+  }
+
+  /**
+   * ConsentRecord findUniqueOrThrow
+   */
+  export type ConsentRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentRecord to fetch.
+     */
+    where: ConsentRecordWhereUniqueInput
+  }
+
+  /**
+   * ConsentRecord findFirst
+   */
+  export type ConsentRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentRecord to fetch.
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentRecords to fetch.
+     */
+    orderBy?: ConsentRecordOrderByWithRelationInput | ConsentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConsentRecords.
+     */
+    cursor?: ConsentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConsentRecords.
+     */
+    distinct?: ConsentRecordScalarFieldEnum | ConsentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentRecord findFirstOrThrow
+   */
+  export type ConsentRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentRecord to fetch.
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentRecords to fetch.
+     */
+    orderBy?: ConsentRecordOrderByWithRelationInput | ConsentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ConsentRecords.
+     */
+    cursor?: ConsentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConsentRecords.
+     */
+    distinct?: ConsentRecordScalarFieldEnum | ConsentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentRecord findMany
+   */
+  export type ConsentRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which ConsentRecords to fetch.
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ConsentRecords to fetch.
+     */
+    orderBy?: ConsentRecordOrderByWithRelationInput | ConsentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ConsentRecords.
+     */
+    cursor?: ConsentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ConsentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ConsentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ConsentRecords.
+     */
+    distinct?: ConsentRecordScalarFieldEnum | ConsentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * ConsentRecord create
+   */
+  export type ConsentRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ConsentRecord.
+     */
+    data: XOR<ConsentRecordCreateInput, ConsentRecordUncheckedCreateInput>
+  }
+
+  /**
+   * ConsentRecord createMany
+   */
+  export type ConsentRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ConsentRecords.
+     */
+    data: ConsentRecordCreateManyInput | ConsentRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ConsentRecord createManyAndReturn
+   */
+  export type ConsentRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * The data used to create many ConsentRecords.
+     */
+    data: ConsentRecordCreateManyInput | ConsentRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ConsentRecord update
+   */
+  export type ConsentRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ConsentRecord.
+     */
+    data: XOR<ConsentRecordUpdateInput, ConsentRecordUncheckedUpdateInput>
+    /**
+     * Choose, which ConsentRecord to update.
+     */
+    where: ConsentRecordWhereUniqueInput
+  }
+
+  /**
+   * ConsentRecord updateMany
+   */
+  export type ConsentRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ConsentRecords.
+     */
+    data: XOR<ConsentRecordUpdateManyMutationInput, ConsentRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which ConsentRecords to update
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * Limit how many ConsentRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConsentRecord updateManyAndReturn
+   */
+  export type ConsentRecordUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * The data used to update ConsentRecords.
+     */
+    data: XOR<ConsentRecordUpdateManyMutationInput, ConsentRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which ConsentRecords to update
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * Limit how many ConsentRecords to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ConsentRecord upsert
+   */
+  export type ConsentRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ConsentRecord to update in case it exists.
+     */
+    where: ConsentRecordWhereUniqueInput
+    /**
+     * In case the ConsentRecord found by the `where` argument doesn't exist, create a new ConsentRecord with this data.
+     */
+    create: XOR<ConsentRecordCreateInput, ConsentRecordUncheckedCreateInput>
+    /**
+     * In case the ConsentRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConsentRecordUpdateInput, ConsentRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * ConsentRecord delete
+   */
+  export type ConsentRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
+    /**
+     * Filter which ConsentRecord to delete.
+     */
+    where: ConsentRecordWhereUniqueInput
+  }
+
+  /**
+   * ConsentRecord deleteMany
+   */
+  export type ConsentRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ConsentRecords to delete
+     */
+    where?: ConsentRecordWhereInput
+    /**
+     * Limit how many ConsentRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ConsentRecord without action
+   */
+  export type ConsentRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConsentRecord
+     */
+    select?: ConsentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ConsentRecord
+     */
+    omit?: ConsentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConsentRecordInclude<ExtArgs> | null
   }
 
 
@@ -5604,20 +9404,63 @@ export namespace Prisma {
   export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+  export const AcademicSessionScalarFieldEnum: {
+    id: 'id',
+    label: 'label',
+    startsOn: 'startsOn',
+    endsOn: 'endsOn',
+    isCurrent: 'isCurrent'
+  };
+
+  export type AcademicSessionScalarFieldEnum = (typeof AcademicSessionScalarFieldEnum)[keyof typeof AcademicSessionScalarFieldEnum]
+
+
   export const UserScalarFieldEnum: {
     clerkId: 'clerkId',
     email: 'email',
     username: 'username',
     university: 'university',
     department: 'department',
+    level: 'level',
+    levelSessionId: 'levelSessionId',
+    levelConfirmedAt: 'levelConfirmedAt',
+    dateOfBirth: 'dateOfBirth',
+    ageCategory: 'ageCategory',
+    guardianRequired: 'guardianRequired',
     planTier: 'planTier',
-    expiresAt: 'expiresAt',
     generationsUsed: 'generationsUsed',
     isWaitlisted: 'isWaitlisted',
     createdAt: 'createdAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const GuardianConsentScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    guardianEmail: 'guardianEmail',
+    status: 'status',
+    tokenHash: 'tokenHash',
+    requestedAt: 'requestedAt',
+    respondedAt: 'respondedAt'
+  };
+
+  export type GuardianConsentScalarFieldEnum = (typeof GuardianConsentScalarFieldEnum)[keyof typeof GuardianConsentScalarFieldEnum]
+
+
+  export const ConsentRecordScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    document: 'document',
+    version: 'version',
+    accepted: 'accepted',
+    acceptedAt: 'acceptedAt',
+    ipHash: 'ipHash',
+    userAgent: 'userAgent'
+  };
+
+  export type ConsentRecordScalarFieldEnum = (typeof ConsentRecordScalarFieldEnum)[keyof typeof ConsentRecordScalarFieldEnum]
 
 
   export const GenerationScalarFieldEnum: {
@@ -5736,6 +9579,41 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
+   * Reference to a field of type 'AcademicLevel'
+   */
+  export type EnumAcademicLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AcademicLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'AcademicLevel[]'
+   */
+  export type ListEnumAcademicLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AcademicLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgeCategory'
+   */
+  export type EnumAgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgeCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'AgeCategory[]'
+   */
+  export type ListEnumAgeCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AgeCategory[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -5750,9 +9628,30 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Boolean'
+   * Reference to a field of type 'GuardianStatus'
    */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+  export type EnumGuardianStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GuardianStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'GuardianStatus[]'
+   */
+  export type ListEnumGuardianStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'GuardianStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ConsentDocument'
+   */
+  export type EnumConsentDocumentFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentDocument'>
+    
+
+
+  /**
+   * Reference to a field of type 'ConsentDocument[]'
+   */
+  export type ListEnumConsentDocumentFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsentDocument[]'>
     
 
 
@@ -5801,6 +9700,61 @@ export namespace Prisma {
    */
 
 
+  export type AcademicSessionWhereInput = {
+    AND?: AcademicSessionWhereInput | AcademicSessionWhereInput[]
+    OR?: AcademicSessionWhereInput[]
+    NOT?: AcademicSessionWhereInput | AcademicSessionWhereInput[]
+    id?: StringFilter<"AcademicSession"> | string
+    label?: StringFilter<"AcademicSession"> | string
+    startsOn?: DateTimeFilter<"AcademicSession"> | Date | string
+    endsOn?: DateTimeFilter<"AcademicSession"> | Date | string
+    isCurrent?: BoolFilter<"AcademicSession"> | boolean
+    users?: UserListRelationFilter
+  }
+
+  export type AcademicSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    label?: SortOrder
+    startsOn?: SortOrder
+    endsOn?: SortOrder
+    isCurrent?: SortOrder
+    users?: UserOrderByRelationAggregateInput
+  }
+
+  export type AcademicSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    label?: string
+    AND?: AcademicSessionWhereInput | AcademicSessionWhereInput[]
+    OR?: AcademicSessionWhereInput[]
+    NOT?: AcademicSessionWhereInput | AcademicSessionWhereInput[]
+    startsOn?: DateTimeFilter<"AcademicSession"> | Date | string
+    endsOn?: DateTimeFilter<"AcademicSession"> | Date | string
+    isCurrent?: BoolFilter<"AcademicSession"> | boolean
+    users?: UserListRelationFilter
+  }, "id" | "label">
+
+  export type AcademicSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    label?: SortOrder
+    startsOn?: SortOrder
+    endsOn?: SortOrder
+    isCurrent?: SortOrder
+    _count?: AcademicSessionCountOrderByAggregateInput
+    _max?: AcademicSessionMaxOrderByAggregateInput
+    _min?: AcademicSessionMinOrderByAggregateInput
+  }
+
+  export type AcademicSessionScalarWhereWithAggregatesInput = {
+    AND?: AcademicSessionScalarWhereWithAggregatesInput | AcademicSessionScalarWhereWithAggregatesInput[]
+    OR?: AcademicSessionScalarWhereWithAggregatesInput[]
+    NOT?: AcademicSessionScalarWhereWithAggregatesInput | AcademicSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AcademicSession"> | string
+    label?: StringWithAggregatesFilter<"AcademicSession"> | string
+    startsOn?: DateTimeWithAggregatesFilter<"AcademicSession"> | Date | string
+    endsOn?: DateTimeWithAggregatesFilter<"AcademicSession"> | Date | string
+    isCurrent?: BoolWithAggregatesFilter<"AcademicSession"> | boolean
+  }
+
   export type UserWhereInput = {
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
@@ -5810,12 +9764,20 @@ export namespace Prisma {
     username?: StringFilter<"User"> | string
     university?: StringNullableFilter<"User"> | string | null
     department?: StringFilter<"User"> | string
+    level?: EnumAcademicLevelFilter<"User"> | $Enums.AcademicLevel
+    levelSessionId?: StringNullableFilter<"User"> | string | null
+    levelConfirmedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    dateOfBirth?: DateTimeFilter<"User"> | Date | string
+    ageCategory?: EnumAgeCategoryFilter<"User"> | $Enums.AgeCategory
+    guardianRequired?: BoolFilter<"User"> | boolean
     planTier?: StringNullableFilter<"User"> | string | null
-    expiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
     generationsUsed?: IntFilter<"User"> | number
     isWaitlisted?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    levelSession?: XOR<AcademicSessionNullableScalarRelationFilter, AcademicSessionWhereInput> | null
     generations?: GenerationListRelationFilter
+    consents?: ConsentRecordListRelationFilter
+    guardian?: XOR<GuardianConsentNullableScalarRelationFilter, GuardianConsentWhereInput> | null
   }
 
   export type UserOrderByWithRelationInput = {
@@ -5824,30 +9786,46 @@ export namespace Prisma {
     username?: SortOrder
     university?: SortOrderInput | SortOrder
     department?: SortOrder
+    level?: SortOrder
+    levelSessionId?: SortOrderInput | SortOrder
+    levelConfirmedAt?: SortOrderInput | SortOrder
+    dateOfBirth?: SortOrder
+    ageCategory?: SortOrder
+    guardianRequired?: SortOrder
     planTier?: SortOrderInput | SortOrder
-    expiresAt?: SortOrderInput | SortOrder
     generationsUsed?: SortOrder
     isWaitlisted?: SortOrder
     createdAt?: SortOrderInput | SortOrder
+    levelSession?: AcademicSessionOrderByWithRelationInput
     generations?: GenerationOrderByRelationAggregateInput
+    consents?: ConsentRecordOrderByRelationAggregateInput
+    guardian?: GuardianConsentOrderByWithRelationInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     clerkId?: string
+    email?: string
     username?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
-    email?: StringFilter<"User"> | string
     university?: StringNullableFilter<"User"> | string | null
     department?: StringFilter<"User"> | string
+    level?: EnumAcademicLevelFilter<"User"> | $Enums.AcademicLevel
+    levelSessionId?: StringNullableFilter<"User"> | string | null
+    levelConfirmedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    dateOfBirth?: DateTimeFilter<"User"> | Date | string
+    ageCategory?: EnumAgeCategoryFilter<"User"> | $Enums.AgeCategory
+    guardianRequired?: BoolFilter<"User"> | boolean
     planTier?: StringNullableFilter<"User"> | string | null
-    expiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
     generationsUsed?: IntFilter<"User"> | number
     isWaitlisted?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    levelSession?: XOR<AcademicSessionNullableScalarRelationFilter, AcademicSessionWhereInput> | null
     generations?: GenerationListRelationFilter
-  }, "clerkId" | "username">
+    consents?: ConsentRecordListRelationFilter
+    guardian?: XOR<GuardianConsentNullableScalarRelationFilter, GuardianConsentWhereInput> | null
+  }, "clerkId" | "email" | "username">
 
   export type UserOrderByWithAggregationInput = {
     clerkId?: SortOrder
@@ -5855,8 +9833,13 @@ export namespace Prisma {
     username?: SortOrder
     university?: SortOrderInput | SortOrder
     department?: SortOrder
+    level?: SortOrder
+    levelSessionId?: SortOrderInput | SortOrder
+    levelConfirmedAt?: SortOrderInput | SortOrder
+    dateOfBirth?: SortOrder
+    ageCategory?: SortOrder
+    guardianRequired?: SortOrder
     planTier?: SortOrderInput | SortOrder
-    expiresAt?: SortOrderInput | SortOrder
     generationsUsed?: SortOrder
     isWaitlisted?: SortOrder
     createdAt?: SortOrderInput | SortOrder
@@ -5876,11 +9859,151 @@ export namespace Prisma {
     username?: StringWithAggregatesFilter<"User"> | string
     university?: StringNullableWithAggregatesFilter<"User"> | string | null
     department?: StringWithAggregatesFilter<"User"> | string
+    level?: EnumAcademicLevelWithAggregatesFilter<"User"> | $Enums.AcademicLevel
+    levelSessionId?: StringNullableWithAggregatesFilter<"User"> | string | null
+    levelConfirmedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    dateOfBirth?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    ageCategory?: EnumAgeCategoryWithAggregatesFilter<"User"> | $Enums.AgeCategory
+    guardianRequired?: BoolWithAggregatesFilter<"User"> | boolean
     planTier?: StringNullableWithAggregatesFilter<"User"> | string | null
-    expiresAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     generationsUsed?: IntWithAggregatesFilter<"User"> | number
     isWaitlisted?: BoolWithAggregatesFilter<"User"> | boolean
     createdAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  }
+
+  export type GuardianConsentWhereInput = {
+    AND?: GuardianConsentWhereInput | GuardianConsentWhereInput[]
+    OR?: GuardianConsentWhereInput[]
+    NOT?: GuardianConsentWhereInput | GuardianConsentWhereInput[]
+    id?: StringFilter<"GuardianConsent"> | string
+    userId?: StringFilter<"GuardianConsent"> | string
+    guardianEmail?: StringFilter<"GuardianConsent"> | string
+    status?: EnumGuardianStatusFilter<"GuardianConsent"> | $Enums.GuardianStatus
+    tokenHash?: StringFilter<"GuardianConsent"> | string
+    requestedAt?: DateTimeFilter<"GuardianConsent"> | Date | string
+    respondedAt?: DateTimeNullableFilter<"GuardianConsent"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type GuardianConsentOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    guardianEmail?: SortOrder
+    status?: SortOrder
+    tokenHash?: SortOrder
+    requestedAt?: SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type GuardianConsentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId?: string
+    AND?: GuardianConsentWhereInput | GuardianConsentWhereInput[]
+    OR?: GuardianConsentWhereInput[]
+    NOT?: GuardianConsentWhereInput | GuardianConsentWhereInput[]
+    guardianEmail?: StringFilter<"GuardianConsent"> | string
+    status?: EnumGuardianStatusFilter<"GuardianConsent"> | $Enums.GuardianStatus
+    tokenHash?: StringFilter<"GuardianConsent"> | string
+    requestedAt?: DateTimeFilter<"GuardianConsent"> | Date | string
+    respondedAt?: DateTimeNullableFilter<"GuardianConsent"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId">
+
+  export type GuardianConsentOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    guardianEmail?: SortOrder
+    status?: SortOrder
+    tokenHash?: SortOrder
+    requestedAt?: SortOrder
+    respondedAt?: SortOrderInput | SortOrder
+    _count?: GuardianConsentCountOrderByAggregateInput
+    _max?: GuardianConsentMaxOrderByAggregateInput
+    _min?: GuardianConsentMinOrderByAggregateInput
+  }
+
+  export type GuardianConsentScalarWhereWithAggregatesInput = {
+    AND?: GuardianConsentScalarWhereWithAggregatesInput | GuardianConsentScalarWhereWithAggregatesInput[]
+    OR?: GuardianConsentScalarWhereWithAggregatesInput[]
+    NOT?: GuardianConsentScalarWhereWithAggregatesInput | GuardianConsentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"GuardianConsent"> | string
+    userId?: StringWithAggregatesFilter<"GuardianConsent"> | string
+    guardianEmail?: StringWithAggregatesFilter<"GuardianConsent"> | string
+    status?: EnumGuardianStatusWithAggregatesFilter<"GuardianConsent"> | $Enums.GuardianStatus
+    tokenHash?: StringWithAggregatesFilter<"GuardianConsent"> | string
+    requestedAt?: DateTimeWithAggregatesFilter<"GuardianConsent"> | Date | string
+    respondedAt?: DateTimeNullableWithAggregatesFilter<"GuardianConsent"> | Date | string | null
+  }
+
+  export type ConsentRecordWhereInput = {
+    AND?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
+    OR?: ConsentRecordWhereInput[]
+    NOT?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
+    id?: StringFilter<"ConsentRecord"> | string
+    userId?: StringFilter<"ConsentRecord"> | string
+    document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
+    version?: StringFilter<"ConsentRecord"> | string
+    accepted?: BoolFilter<"ConsentRecord"> | boolean
+    acceptedAt?: DateTimeFilter<"ConsentRecord"> | Date | string
+    ipHash?: StringNullableFilter<"ConsentRecord"> | string | null
+    userAgent?: StringNullableFilter<"ConsentRecord"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ConsentRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    document?: SortOrder
+    version?: SortOrder
+    accepted?: SortOrder
+    acceptedAt?: SortOrder
+    ipHash?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type ConsentRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
+    OR?: ConsentRecordWhereInput[]
+    NOT?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
+    userId?: StringFilter<"ConsentRecord"> | string
+    document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
+    version?: StringFilter<"ConsentRecord"> | string
+    accepted?: BoolFilter<"ConsentRecord"> | boolean
+    acceptedAt?: DateTimeFilter<"ConsentRecord"> | Date | string
+    ipHash?: StringNullableFilter<"ConsentRecord"> | string | null
+    userAgent?: StringNullableFilter<"ConsentRecord"> | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ConsentRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    document?: SortOrder
+    version?: SortOrder
+    accepted?: SortOrder
+    acceptedAt?: SortOrder
+    ipHash?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    _count?: ConsentRecordCountOrderByAggregateInput
+    _max?: ConsentRecordMaxOrderByAggregateInput
+    _min?: ConsentRecordMinOrderByAggregateInput
+  }
+
+  export type ConsentRecordScalarWhereWithAggregatesInput = {
+    AND?: ConsentRecordScalarWhereWithAggregatesInput | ConsentRecordScalarWhereWithAggregatesInput[]
+    OR?: ConsentRecordScalarWhereWithAggregatesInput[]
+    NOT?: ConsentRecordScalarWhereWithAggregatesInput | ConsentRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ConsentRecord"> | string
+    userId?: StringWithAggregatesFilter<"ConsentRecord"> | string
+    document?: EnumConsentDocumentWithAggregatesFilter<"ConsentRecord"> | $Enums.ConsentDocument
+    version?: StringWithAggregatesFilter<"ConsentRecord"> | string
+    accepted?: BoolWithAggregatesFilter<"ConsentRecord"> | boolean
+    acceptedAt?: DateTimeWithAggregatesFilter<"ConsentRecord"> | Date | string
+    ipHash?: StringNullableWithAggregatesFilter<"ConsentRecord"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"ConsentRecord"> | string | null
   }
 
   export type GenerationWhereInput = {
@@ -6089,18 +10212,85 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"PDFTemplate"> | Date | string
   }
 
+  export type AcademicSessionCreateInput = {
+    id?: string
+    label: string
+    startsOn: Date | string
+    endsOn: Date | string
+    isCurrent?: boolean
+    users?: UserCreateNestedManyWithoutLevelSessionInput
+  }
+
+  export type AcademicSessionUncheckedCreateInput = {
+    id?: string
+    label: string
+    startsOn: Date | string
+    endsOn: Date | string
+    isCurrent?: boolean
+    users?: UserUncheckedCreateNestedManyWithoutLevelSessionInput
+  }
+
+  export type AcademicSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    users?: UserUpdateManyWithoutLevelSessionNestedInput
+  }
+
+  export type AcademicSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+    users?: UserUncheckedUpdateManyWithoutLevelSessionNestedInput
+  }
+
+  export type AcademicSessionCreateManyInput = {
+    id?: string
+    label: string
+    startsOn: Date | string
+    endsOn: Date | string
+    isCurrent?: boolean
+  }
+
+  export type AcademicSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type AcademicSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+  }
+
   export type UserCreateInput = {
     clerkId: string
     email: string
     username: string
     university?: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
     planTier?: string | null
-    expiresAt?: Date | string | null
     generationsUsed?: number
     isWaitlisted?: boolean
     createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
     generations?: GenerationCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -6109,12 +10299,19 @@ export namespace Prisma {
     username: string
     university?: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
     planTier?: string | null
-    expiresAt?: Date | string | null
     generationsUsed?: number
     isWaitlisted?: boolean
     createdAt?: Date | string | null
     generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -6123,12 +10320,19 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
     generations?: GenerationUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6137,12 +10341,19 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -6151,8 +10362,13 @@ export namespace Prisma {
     username: string
     university?: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
     planTier?: string | null
-    expiresAt?: Date | string | null
     generationsUsed?: number
     isWaitlisted?: boolean
     createdAt?: Date | string | null
@@ -6164,8 +10380,12 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -6177,11 +10397,161 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type GuardianConsentCreateInput = {
+    id?: string
+    guardianEmail: string
+    status?: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt?: Date | string
+    respondedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutGuardianInput
+  }
+
+  export type GuardianConsentUncheckedCreateInput = {
+    id?: string
+    userId: string
+    guardianEmail: string
+    status?: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type GuardianConsentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutGuardianNestedInput
+  }
+
+  export type GuardianConsentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type GuardianConsentCreateManyInput = {
+    id?: string
+    userId: string
+    guardianEmail: string
+    status?: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type GuardianConsentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type GuardianConsentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ConsentRecordCreateInput = {
+    id?: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
+    user: UserCreateNestedOneWithoutConsentsInput
+  }
+
+  export type ConsentRecordUncheckedCreateInput = {
+    id?: string
+    userId: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
+  }
+
+  export type ConsentRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    user?: UserUpdateOneRequiredWithoutConsentsNestedInput
+  }
+
+  export type ConsentRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ConsentRecordCreateManyInput = {
+    id?: string
+    userId: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
+  }
+
+  export type ConsentRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ConsentRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type GenerationCreateInput = {
@@ -6429,41 +10799,15 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type BoolFilter<$PrismaModel = never> = {
@@ -6471,66 +10815,38 @@ export namespace Prisma {
     not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
-  export type GenerationListRelationFilter = {
-    every?: GenerationWhereInput
-    some?: GenerationWhereInput
-    none?: GenerationWhereInput
+  export type UserListRelationFilter = {
+    every?: UserWhereInput
+    some?: UserWhereInput
+    none?: UserWhereInput
   }
 
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
-  }
-
-  export type GenerationOrderByRelationAggregateInput = {
+  export type UserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type UserCountOrderByAggregateInput = {
-    clerkId?: SortOrder
-    email?: SortOrder
-    username?: SortOrder
-    university?: SortOrder
-    department?: SortOrder
-    planTier?: SortOrder
-    expiresAt?: SortOrder
-    generationsUsed?: SortOrder
-    isWaitlisted?: SortOrder
-    createdAt?: SortOrder
+  export type AcademicSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    label?: SortOrder
+    startsOn?: SortOrder
+    endsOn?: SortOrder
+    isCurrent?: SortOrder
   }
 
-  export type UserAvgOrderByAggregateInput = {
-    generationsUsed?: SortOrder
+  export type AcademicSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    label?: SortOrder
+    startsOn?: SortOrder
+    endsOn?: SortOrder
+    isCurrent?: SortOrder
   }
 
-  export type UserMaxOrderByAggregateInput = {
-    clerkId?: SortOrder
-    email?: SortOrder
-    username?: SortOrder
-    university?: SortOrder
-    department?: SortOrder
-    planTier?: SortOrder
-    expiresAt?: SortOrder
-    generationsUsed?: SortOrder
-    isWaitlisted?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type UserMinOrderByAggregateInput = {
-    clerkId?: SortOrder
-    email?: SortOrder
-    username?: SortOrder
-    university?: SortOrder
-    department?: SortOrder
-    planTier?: SortOrder
-    expiresAt?: SortOrder
-    generationsUsed?: SortOrder
-    isWaitlisted?: SortOrder
-    createdAt?: SortOrder
-  }
-
-  export type UserSumOrderByAggregateInput = {
-    generationsUsed?: SortOrder
+  export type AcademicSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    label?: SortOrder
+    startsOn?: SortOrder
+    endsOn?: SortOrder
+    isCurrent?: SortOrder
   }
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
@@ -6551,6 +10867,176 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type EnumAcademicLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.AcademicLevel | EnumAcademicLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAcademicLevelFilter<$PrismaModel> | $Enums.AcademicLevel
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type EnumAgeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgeCategory | EnumAgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgeCategoryFilter<$PrismaModel> | $Enums.AgeCategory
+  }
+
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type AcademicSessionNullableScalarRelationFilter = {
+    is?: AcademicSessionWhereInput | null
+    isNot?: AcademicSessionWhereInput | null
+  }
+
+  export type GenerationListRelationFilter = {
+    every?: GenerationWhereInput
+    some?: GenerationWhereInput
+    none?: GenerationWhereInput
+  }
+
+  export type ConsentRecordListRelationFilter = {
+    every?: ConsentRecordWhereInput
+    some?: ConsentRecordWhereInput
+    none?: ConsentRecordWhereInput
+  }
+
+  export type GuardianConsentNullableScalarRelationFilter = {
+    is?: GuardianConsentWhereInput | null
+    isNot?: GuardianConsentWhereInput | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type GenerationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ConsentRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UserCountOrderByAggregateInput = {
+    clerkId?: SortOrder
+    email?: SortOrder
+    username?: SortOrder
+    university?: SortOrder
+    department?: SortOrder
+    level?: SortOrder
+    levelSessionId?: SortOrder
+    levelConfirmedAt?: SortOrder
+    dateOfBirth?: SortOrder
+    ageCategory?: SortOrder
+    guardianRequired?: SortOrder
+    planTier?: SortOrder
+    generationsUsed?: SortOrder
+    isWaitlisted?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    generationsUsed?: SortOrder
+  }
+
+  export type UserMaxOrderByAggregateInput = {
+    clerkId?: SortOrder
+    email?: SortOrder
+    username?: SortOrder
+    university?: SortOrder
+    department?: SortOrder
+    level?: SortOrder
+    levelSessionId?: SortOrder
+    levelConfirmedAt?: SortOrder
+    dateOfBirth?: SortOrder
+    ageCategory?: SortOrder
+    guardianRequired?: SortOrder
+    planTier?: SortOrder
+    generationsUsed?: SortOrder
+    isWaitlisted?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserMinOrderByAggregateInput = {
+    clerkId?: SortOrder
+    email?: SortOrder
+    username?: SortOrder
+    university?: SortOrder
+    department?: SortOrder
+    level?: SortOrder
+    levelSessionId?: SortOrder
+    levelConfirmedAt?: SortOrder
+    dateOfBirth?: SortOrder
+    ageCategory?: SortOrder
+    guardianRequired?: SortOrder
+    planTier?: SortOrder
+    generationsUsed?: SortOrder
+    isWaitlisted?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    generationsUsed?: SortOrder
+  }
+
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -6569,6 +11055,16 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type EnumAcademicLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AcademicLevel | EnumAcademicLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAcademicLevelWithAggregatesFilter<$PrismaModel> | $Enums.AcademicLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAcademicLevelFilter<$PrismaModel>
+    _max?: NestedEnumAcademicLevelFilter<$PrismaModel>
+  }
+
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -6581,6 +11077,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type EnumAgeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgeCategory | EnumAgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.AgeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumAgeCategoryFilter<$PrismaModel>
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -6599,12 +11105,106 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type EnumGuardianStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.GuardianStatus | EnumGuardianStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumGuardianStatusFilter<$PrismaModel> | $Enums.GuardianStatus
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type GuardianConsentCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    guardianEmail?: SortOrder
+    status?: SortOrder
+    tokenHash?: SortOrder
+    requestedAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type GuardianConsentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    guardianEmail?: SortOrder
+    status?: SortOrder
+    tokenHash?: SortOrder
+    requestedAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type GuardianConsentMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    guardianEmail?: SortOrder
+    status?: SortOrder
+    tokenHash?: SortOrder
+    requestedAt?: SortOrder
+    respondedAt?: SortOrder
+  }
+
+  export type EnumGuardianStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GuardianStatus | EnumGuardianStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumGuardianStatusWithAggregatesFilter<$PrismaModel> | $Enums.GuardianStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _min?: NestedEnumGuardianStatusFilter<$PrismaModel>
+    _max?: NestedEnumGuardianStatusFilter<$PrismaModel>
+  }
+
+  export type EnumConsentDocumentFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsentDocument | EnumConsentDocumentFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsentDocumentFilter<$PrismaModel> | $Enums.ConsentDocument
+  }
+
+  export type ConsentRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    document?: SortOrder
+    version?: SortOrder
+    accepted?: SortOrder
+    acceptedAt?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+  }
+
+  export type ConsentRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    document?: SortOrder
+    version?: SortOrder
+    accepted?: SortOrder
+    acceptedAt?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+  }
+
+  export type ConsentRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    document?: SortOrder
+    version?: SortOrder
+    accepted?: SortOrder
+    acceptedAt?: SortOrder
+    ipHash?: SortOrder
+    userAgent?: SortOrder
+  }
+
+  export type EnumConsentDocumentWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsentDocument | EnumConsentDocumentFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsentDocumentWithAggregatesFilter<$PrismaModel> | $Enums.ConsentDocument
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumConsentDocumentFilter<$PrismaModel>
+    _max?: NestedEnumConsentDocumentFilter<$PrismaModel>
   }
 
   export type UuidFilter<$PrismaModel = never> = {
@@ -6825,17 +11425,6 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
   export type PDFTemplateCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
@@ -6861,18 +11450,64 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
+  export type UserCreateNestedManyWithoutLevelSessionInput = {
+    create?: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput> | UserCreateWithoutLevelSessionInput[] | UserUncheckedCreateWithoutLevelSessionInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutLevelSessionInput | UserCreateOrConnectWithoutLevelSessionInput[]
+    createMany?: UserCreateManyLevelSessionInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserUncheckedCreateNestedManyWithoutLevelSessionInput = {
+    create?: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput> | UserCreateWithoutLevelSessionInput[] | UserUncheckedCreateWithoutLevelSessionInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutLevelSessionInput | UserCreateOrConnectWithoutLevelSessionInput[]
+    createMany?: UserCreateManyLevelSessionInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
+  export type UserUpdateManyWithoutLevelSessionNestedInput = {
+    create?: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput> | UserCreateWithoutLevelSessionInput[] | UserUncheckedCreateWithoutLevelSessionInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutLevelSessionInput | UserCreateOrConnectWithoutLevelSessionInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutLevelSessionInput | UserUpsertWithWhereUniqueWithoutLevelSessionInput[]
+    createMany?: UserCreateManyLevelSessionInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutLevelSessionInput | UserUpdateWithWhereUniqueWithoutLevelSessionInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutLevelSessionInput | UserUpdateManyWithWhereWithoutLevelSessionInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutLevelSessionNestedInput = {
+    create?: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput> | UserCreateWithoutLevelSessionInput[] | UserUncheckedCreateWithoutLevelSessionInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutLevelSessionInput | UserCreateOrConnectWithoutLevelSessionInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutLevelSessionInput | UserUpsertWithWhereUniqueWithoutLevelSessionInput[]
+    createMany?: UserCreateManyLevelSessionInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutLevelSessionInput | UserUpdateWithWhereUniqueWithoutLevelSessionInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutLevelSessionInput | UserUpdateManyWithWhereWithoutLevelSessionInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type AcademicSessionCreateNestedOneWithoutUsersInput = {
+    create?: XOR<AcademicSessionCreateWithoutUsersInput, AcademicSessionUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: AcademicSessionCreateOrConnectWithoutUsersInput
+    connect?: AcademicSessionWhereUniqueInput
   }
 
   export type GenerationCreateNestedManyWithoutUserInput = {
@@ -6882,6 +11517,19 @@ export namespace Prisma {
     connect?: GenerationWhereUniqueInput | GenerationWhereUniqueInput[]
   }
 
+  export type ConsentRecordCreateNestedManyWithoutUserInput = {
+    create?: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput> | ConsentRecordCreateWithoutUserInput[] | ConsentRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConsentRecordCreateOrConnectWithoutUserInput | ConsentRecordCreateOrConnectWithoutUserInput[]
+    createMany?: ConsentRecordCreateManyUserInputEnvelope
+    connect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+  }
+
+  export type GuardianConsentCreateNestedOneWithoutUserInput = {
+    create?: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+    connectOrCreate?: GuardianConsentCreateOrConnectWithoutUserInput
+    connect?: GuardianConsentWhereUniqueInput
+  }
+
   export type GenerationUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<GenerationCreateWithoutUserInput, GenerationUncheckedCreateWithoutUserInput> | GenerationCreateWithoutUserInput[] | GenerationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: GenerationCreateOrConnectWithoutUserInput | GenerationCreateOrConnectWithoutUserInput[]
@@ -6889,16 +11537,33 @@ export namespace Prisma {
     connect?: GenerationWhereUniqueInput | GenerationWhereUniqueInput[]
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
+  export type ConsentRecordUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput> | ConsentRecordCreateWithoutUserInput[] | ConsentRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConsentRecordCreateOrConnectWithoutUserInput | ConsentRecordCreateOrConnectWithoutUserInput[]
+    createMany?: ConsentRecordCreateManyUserInputEnvelope
+    connect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+  }
+
+  export type GuardianConsentUncheckedCreateNestedOneWithoutUserInput = {
+    create?: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+    connectOrCreate?: GuardianConsentCreateOrConnectWithoutUserInput
+    connect?: GuardianConsentWhereUniqueInput
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
   }
 
+  export type EnumAcademicLevelFieldUpdateOperationsInput = {
+    set?: $Enums.AcademicLevel
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
+  }
+
+  export type EnumAgeCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.AgeCategory
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -6909,8 +11574,14 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
+  export type AcademicSessionUpdateOneWithoutUsersNestedInput = {
+    create?: XOR<AcademicSessionCreateWithoutUsersInput, AcademicSessionUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: AcademicSessionCreateOrConnectWithoutUsersInput
+    upsert?: AcademicSessionUpsertWithoutUsersInput
+    disconnect?: AcademicSessionWhereInput | boolean
+    delete?: AcademicSessionWhereInput | boolean
+    connect?: AcademicSessionWhereUniqueInput
+    update?: XOR<XOR<AcademicSessionUpdateToOneWithWhereWithoutUsersInput, AcademicSessionUpdateWithoutUsersInput>, AcademicSessionUncheckedUpdateWithoutUsersInput>
   }
 
   export type GenerationUpdateManyWithoutUserNestedInput = {
@@ -6927,6 +11598,30 @@ export namespace Prisma {
     deleteMany?: GenerationScalarWhereInput | GenerationScalarWhereInput[]
   }
 
+  export type ConsentRecordUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput> | ConsentRecordCreateWithoutUserInput[] | ConsentRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConsentRecordCreateOrConnectWithoutUserInput | ConsentRecordCreateOrConnectWithoutUserInput[]
+    upsert?: ConsentRecordUpsertWithWhereUniqueWithoutUserInput | ConsentRecordUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ConsentRecordCreateManyUserInputEnvelope
+    set?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    disconnect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    delete?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    connect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    update?: ConsentRecordUpdateWithWhereUniqueWithoutUserInput | ConsentRecordUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ConsentRecordUpdateManyWithWhereWithoutUserInput | ConsentRecordUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ConsentRecordScalarWhereInput | ConsentRecordScalarWhereInput[]
+  }
+
+  export type GuardianConsentUpdateOneWithoutUserNestedInput = {
+    create?: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+    connectOrCreate?: GuardianConsentCreateOrConnectWithoutUserInput
+    upsert?: GuardianConsentUpsertWithoutUserInput
+    disconnect?: GuardianConsentWhereInput | boolean
+    delete?: GuardianConsentWhereInput | boolean
+    connect?: GuardianConsentWhereUniqueInput
+    update?: XOR<XOR<GuardianConsentUpdateToOneWithWhereWithoutUserInput, GuardianConsentUpdateWithoutUserInput>, GuardianConsentUncheckedUpdateWithoutUserInput>
+  }
+
   export type GenerationUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<GenerationCreateWithoutUserInput, GenerationUncheckedCreateWithoutUserInput> | GenerationCreateWithoutUserInput[] | GenerationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: GenerationCreateOrConnectWithoutUserInput | GenerationCreateOrConnectWithoutUserInput[]
@@ -6939,6 +11634,66 @@ export namespace Prisma {
     update?: GenerationUpdateWithWhereUniqueWithoutUserInput | GenerationUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: GenerationUpdateManyWithWhereWithoutUserInput | GenerationUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: GenerationScalarWhereInput | GenerationScalarWhereInput[]
+  }
+
+  export type ConsentRecordUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput> | ConsentRecordCreateWithoutUserInput[] | ConsentRecordUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConsentRecordCreateOrConnectWithoutUserInput | ConsentRecordCreateOrConnectWithoutUserInput[]
+    upsert?: ConsentRecordUpsertWithWhereUniqueWithoutUserInput | ConsentRecordUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ConsentRecordCreateManyUserInputEnvelope
+    set?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    disconnect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    delete?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    connect?: ConsentRecordWhereUniqueInput | ConsentRecordWhereUniqueInput[]
+    update?: ConsentRecordUpdateWithWhereUniqueWithoutUserInput | ConsentRecordUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ConsentRecordUpdateManyWithWhereWithoutUserInput | ConsentRecordUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ConsentRecordScalarWhereInput | ConsentRecordScalarWhereInput[]
+  }
+
+  export type GuardianConsentUncheckedUpdateOneWithoutUserNestedInput = {
+    create?: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+    connectOrCreate?: GuardianConsentCreateOrConnectWithoutUserInput
+    upsert?: GuardianConsentUpsertWithoutUserInput
+    disconnect?: GuardianConsentWhereInput | boolean
+    delete?: GuardianConsentWhereInput | boolean
+    connect?: GuardianConsentWhereUniqueInput
+    update?: XOR<XOR<GuardianConsentUpdateToOneWithWhereWithoutUserInput, GuardianConsentUpdateWithoutUserInput>, GuardianConsentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type UserCreateNestedOneWithoutGuardianInput = {
+    create?: XOR<UserCreateWithoutGuardianInput, UserUncheckedCreateWithoutGuardianInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGuardianInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumGuardianStatusFieldUpdateOperationsInput = {
+    set?: $Enums.GuardianStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutGuardianNestedInput = {
+    create?: XOR<UserCreateWithoutGuardianInput, UserUncheckedCreateWithoutGuardianInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGuardianInput
+    upsert?: UserUpsertWithoutGuardianInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGuardianInput, UserUpdateWithoutGuardianInput>, UserUncheckedUpdateWithoutGuardianInput>
+  }
+
+  export type UserCreateNestedOneWithoutConsentsInput = {
+    create?: XOR<UserCreateWithoutConsentsInput, UserUncheckedCreateWithoutConsentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutConsentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumConsentDocumentFieldUpdateOperationsInput = {
+    set?: $Enums.ConsentDocument
+  }
+
+  export type UserUpdateOneRequiredWithoutConsentsNestedInput = {
+    create?: XOR<UserCreateWithoutConsentsInput, UserUncheckedCreateWithoutConsentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutConsentsInput
+    upsert?: UserUpsertWithoutConsentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutConsentsInput, UserUpdateWithoutConsentsInput>, UserUncheckedUpdateWithoutConsentsInput>
   }
 
   export type UserCreateNestedOneWithoutGenerationsInput = {
@@ -6973,10 +11728,6 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGenerationsInput, UserUpdateWithoutGenerationsInput>, UserUncheckedUpdateWithoutGenerationsInput>
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
-  }
-
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -6991,40 +11742,15 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedIntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
   export type NestedBoolFilter<$PrismaModel = never> = {
@@ -7047,6 +11773,78 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedIntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedEnumAcademicLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.AcademicLevel | EnumAcademicLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAcademicLevelFilter<$PrismaModel> | $Enums.AcademicLevel
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedEnumAgeCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgeCategory | EnumAgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgeCategoryFilter<$PrismaModel> | $Enums.AgeCategory
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7077,6 +11875,16 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumAcademicLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AcademicLevel | EnumAcademicLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AcademicLevel[] | ListEnumAcademicLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumAcademicLevelWithAggregatesFilter<$PrismaModel> | $Enums.AcademicLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAcademicLevelFilter<$PrismaModel>
+    _max?: NestedEnumAcademicLevelFilter<$PrismaModel>
+  }
+
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -7089,6 +11897,16 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAgeCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AgeCategory | EnumAgeCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AgeCategory[] | ListEnumAgeCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumAgeCategoryWithAggregatesFilter<$PrismaModel> | $Enums.AgeCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAgeCategoryFilter<$PrismaModel>
+    _max?: NestedEnumAgeCategoryFilter<$PrismaModel>
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -7118,12 +11936,38 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+  export type NestedEnumGuardianStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.GuardianStatus | EnumGuardianStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumGuardianStatusFilter<$PrismaModel> | $Enums.GuardianStatus
+  }
+
+  export type NestedEnumGuardianStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.GuardianStatus | EnumGuardianStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.GuardianStatus[] | ListEnumGuardianStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumGuardianStatusWithAggregatesFilter<$PrismaModel> | $Enums.GuardianStatus
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
+    _min?: NestedEnumGuardianStatusFilter<$PrismaModel>
+    _max?: NestedEnumGuardianStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumConsentDocumentFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsentDocument | EnumConsentDocumentFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsentDocumentFilter<$PrismaModel> | $Enums.ConsentDocument
+  }
+
+  export type NestedEnumConsentDocumentWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ConsentDocument | EnumConsentDocumentFieldRefInput<$PrismaModel>
+    in?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ConsentDocument[] | ListEnumConsentDocumentFieldRefInput<$PrismaModel>
+    not?: NestedEnumConsentDocumentWithAggregatesFilter<$PrismaModel> | $Enums.ConsentDocument
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumConsentDocumentFilter<$PrismaModel>
+    _max?: NestedEnumConsentDocumentFilter<$PrismaModel>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -7231,29 +12075,112 @@ export namespace Prisma {
     _max?: NestedEnumStatusFilter<$PrismaModel>
   }
 
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  export type UserCreateWithoutLevelSessionInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
+  export type UserUncheckedCreateWithoutLevelSessionInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutLevelSessionInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput>
+  }
+
+  export type UserCreateManyLevelSessionInputEnvelope = {
+    data: UserCreateManyLevelSessionInput | UserCreateManyLevelSessionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithWhereUniqueWithoutLevelSessionInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutLevelSessionInput, UserUncheckedUpdateWithoutLevelSessionInput>
+    create: XOR<UserCreateWithoutLevelSessionInput, UserUncheckedCreateWithoutLevelSessionInput>
+  }
+
+  export type UserUpdateWithWhereUniqueWithoutLevelSessionInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutLevelSessionInput, UserUncheckedUpdateWithoutLevelSessionInput>
+  }
+
+  export type UserUpdateManyWithWhereWithoutLevelSessionInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutLevelSessionInput>
+  }
+
+  export type UserScalarWhereInput = {
+    AND?: UserScalarWhereInput | UserScalarWhereInput[]
+    OR?: UserScalarWhereInput[]
+    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
+    clerkId?: StringFilter<"User"> | string
+    email?: StringFilter<"User"> | string
+    username?: StringFilter<"User"> | string
+    university?: StringNullableFilter<"User"> | string | null
+    department?: StringFilter<"User"> | string
+    level?: EnumAcademicLevelFilter<"User"> | $Enums.AcademicLevel
+    levelSessionId?: StringNullableFilter<"User"> | string | null
+    levelConfirmedAt?: DateTimeNullableFilter<"User"> | Date | string | null
+    dateOfBirth?: DateTimeFilter<"User"> | Date | string
+    ageCategory?: EnumAgeCategoryFilter<"User"> | $Enums.AgeCategory
+    guardianRequired?: BoolFilter<"User"> | boolean
+    planTier?: StringNullableFilter<"User"> | string | null
+    generationsUsed?: IntFilter<"User"> | number
+    isWaitlisted?: BoolFilter<"User"> | boolean
+    createdAt?: DateTimeNullableFilter<"User"> | Date | string | null
+  }
+
+  export type AcademicSessionCreateWithoutUsersInput = {
+    id?: string
+    label: string
+    startsOn: Date | string
+    endsOn: Date | string
+    isCurrent?: boolean
+  }
+
+  export type AcademicSessionUncheckedCreateWithoutUsersInput = {
+    id?: string
+    label: string
+    startsOn: Date | string
+    endsOn: Date | string
+    isCurrent?: boolean
+  }
+
+  export type AcademicSessionCreateOrConnectWithoutUsersInput = {
+    where: AcademicSessionWhereUniqueInput
+    create: XOR<AcademicSessionCreateWithoutUsersInput, AcademicSessionUncheckedCreateWithoutUsersInput>
   }
 
   export type GenerationCreateWithoutUserInput = {
@@ -7298,6 +12225,86 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ConsentRecordCreateWithoutUserInput = {
+    id?: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
+  }
+
+  export type ConsentRecordUncheckedCreateWithoutUserInput = {
+    id?: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
+  }
+
+  export type ConsentRecordCreateOrConnectWithoutUserInput = {
+    where: ConsentRecordWhereUniqueInput
+    create: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput>
+  }
+
+  export type ConsentRecordCreateManyUserInputEnvelope = {
+    data: ConsentRecordCreateManyUserInput | ConsentRecordCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GuardianConsentCreateWithoutUserInput = {
+    id?: string
+    guardianEmail: string
+    status?: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type GuardianConsentUncheckedCreateWithoutUserInput = {
+    id?: string
+    guardianEmail: string
+    status?: $Enums.GuardianStatus
+    tokenHash: string
+    requestedAt?: Date | string
+    respondedAt?: Date | string | null
+  }
+
+  export type GuardianConsentCreateOrConnectWithoutUserInput = {
+    where: GuardianConsentWhereUniqueInput
+    create: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+  }
+
+  export type AcademicSessionUpsertWithoutUsersInput = {
+    update: XOR<AcademicSessionUpdateWithoutUsersInput, AcademicSessionUncheckedUpdateWithoutUsersInput>
+    create: XOR<AcademicSessionCreateWithoutUsersInput, AcademicSessionUncheckedCreateWithoutUsersInput>
+    where?: AcademicSessionWhereInput
+  }
+
+  export type AcademicSessionUpdateToOneWithWhereWithoutUsersInput = {
+    where?: AcademicSessionWhereInput
+    data: XOR<AcademicSessionUpdateWithoutUsersInput, AcademicSessionUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type AcademicSessionUpdateWithoutUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type AcademicSessionUncheckedUpdateWithoutUsersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    startsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsOn?: DateTimeFieldUpdateOperationsInput | Date | string
+    isCurrent?: BoolFieldUpdateOperationsInput | boolean
+  }
+
   export type GenerationUpsertWithWhereUniqueWithoutUserInput = {
     where: GenerationWhereUniqueInput
     update: XOR<GenerationUpdateWithoutUserInput, GenerationUncheckedUpdateWithoutUserInput>
@@ -7334,17 +12341,275 @@ export namespace Prisma {
     status?: EnumStatusFilter<"Generation"> | $Enums.Status
   }
 
+  export type ConsentRecordUpsertWithWhereUniqueWithoutUserInput = {
+    where: ConsentRecordWhereUniqueInput
+    update: XOR<ConsentRecordUpdateWithoutUserInput, ConsentRecordUncheckedUpdateWithoutUserInput>
+    create: XOR<ConsentRecordCreateWithoutUserInput, ConsentRecordUncheckedCreateWithoutUserInput>
+  }
+
+  export type ConsentRecordUpdateWithWhereUniqueWithoutUserInput = {
+    where: ConsentRecordWhereUniqueInput
+    data: XOR<ConsentRecordUpdateWithoutUserInput, ConsentRecordUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ConsentRecordUpdateManyWithWhereWithoutUserInput = {
+    where: ConsentRecordScalarWhereInput
+    data: XOR<ConsentRecordUpdateManyMutationInput, ConsentRecordUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ConsentRecordScalarWhereInput = {
+    AND?: ConsentRecordScalarWhereInput | ConsentRecordScalarWhereInput[]
+    OR?: ConsentRecordScalarWhereInput[]
+    NOT?: ConsentRecordScalarWhereInput | ConsentRecordScalarWhereInput[]
+    id?: StringFilter<"ConsentRecord"> | string
+    userId?: StringFilter<"ConsentRecord"> | string
+    document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
+    version?: StringFilter<"ConsentRecord"> | string
+    accepted?: BoolFilter<"ConsentRecord"> | boolean
+    acceptedAt?: DateTimeFilter<"ConsentRecord"> | Date | string
+    ipHash?: StringNullableFilter<"ConsentRecord"> | string | null
+    userAgent?: StringNullableFilter<"ConsentRecord"> | string | null
+  }
+
+  export type GuardianConsentUpsertWithoutUserInput = {
+    update: XOR<GuardianConsentUpdateWithoutUserInput, GuardianConsentUncheckedUpdateWithoutUserInput>
+    create: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+    where?: GuardianConsentWhereInput
+  }
+
+  export type GuardianConsentUpdateToOneWithWhereWithoutUserInput = {
+    where?: GuardianConsentWhereInput
+    data: XOR<GuardianConsentUpdateWithoutUserInput, GuardianConsentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type GuardianConsentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type GuardianConsentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    guardianEmail?: StringFieldUpdateOperationsInput | string
+    status?: EnumGuardianStatusFieldUpdateOperationsInput | $Enums.GuardianStatus
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    requestedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type UserCreateWithoutGuardianInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
+    generations?: GenerationCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutGuardianInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutGuardianInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutGuardianInput, UserUncheckedCreateWithoutGuardianInput>
+  }
+
+  export type UserUpsertWithoutGuardianInput = {
+    update: XOR<UserUpdateWithoutGuardianInput, UserUncheckedUpdateWithoutGuardianInput>
+    create: XOR<UserCreateWithoutGuardianInput, UserUncheckedCreateWithoutGuardianInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutGuardianInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutGuardianInput, UserUncheckedUpdateWithoutGuardianInput>
+  }
+
+  export type UserUpdateWithoutGuardianInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
+    generations?: GenerationUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutGuardianInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutConsentsInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
+    generations?: GenerationCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutConsentsInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutConsentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutConsentsInput, UserUncheckedCreateWithoutConsentsInput>
+  }
+
+  export type UserUpsertWithoutConsentsInput = {
+    update: XOR<UserUpdateWithoutConsentsInput, UserUncheckedUpdateWithoutConsentsInput>
+    create: XOR<UserCreateWithoutConsentsInput, UserUncheckedCreateWithoutConsentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutConsentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutConsentsInput, UserUncheckedUpdateWithoutConsentsInput>
+  }
+
+  export type UserUpdateWithoutConsentsInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
+    generations?: GenerationUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutConsentsInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+  }
+
   export type UserCreateWithoutGenerationsInput = {
     clerkId: string
     email: string
     username: string
     university?: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
     planTier?: string | null
-    expiresAt?: Date | string | null
     generationsUsed?: number
     isWaitlisted?: boolean
     createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutGenerationsInput = {
@@ -7353,11 +12618,18 @@ export namespace Prisma {
     username: string
     university?: string | null
     department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
     planTier?: string | null
-    expiresAt?: Date | string | null
     generationsUsed?: number
     isWaitlisted?: boolean
     createdAt?: Date | string | null
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutGenerationsInput = {
@@ -7382,11 +12654,18 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGenerationsInput = {
@@ -7395,8 +12674,89 @@ export namespace Prisma {
     username?: StringFieldUpdateOperationsInput | string
     university?: NullableStringFieldUpdateOperationsInput | string | null
     department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
     planTier?: NullableStringFieldUpdateOperationsInput | string | null
-    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserCreateManyLevelSessionInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+  }
+
+  export type UserUpdateWithoutLevelSessionInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutLevelSessionInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateManyWithoutLevelSessionInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
     generationsUsed?: IntFieldUpdateOperationsInput | number
     isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -7416,6 +12776,16 @@ export namespace Prisma {
     updatedAt?: Date | string | null
     generatedContent: string
     status: $Enums.Status
+  }
+
+  export type ConsentRecordCreateManyUserInput = {
+    id?: string
+    document: $Enums.ConsentDocument
+    version: string
+    accepted: boolean
+    acceptedAt?: Date | string
+    ipHash?: string | null
+    userAgent?: string | null
   }
 
   export type GenerationUpdateWithoutUserInput = {
@@ -7464,6 +12834,36 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  }
+
+  export type ConsentRecordUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ConsentRecordUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ConsentRecordUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
+    version?: StringFieldUpdateOperationsInput | string
+    accepted?: BoolFieldUpdateOperationsInput | boolean
+    acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ipHash?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 
