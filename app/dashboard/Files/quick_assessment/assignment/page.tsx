@@ -12,7 +12,8 @@ import { Modal } from '@/components/Modal';
 import PDFGeneratingLoader from "@/app/components/PDFGenerationLoader";
 import {FileIcon, SpatulaIcon} from "@/app/components/PDFGenerationLoader";
 import {TrackType} from "@/app/components/TrackdropDown";
-// import {LetterDataConfigType} from "@/lib/pdfEngine";
+import {useRouter} from "next/navigation"
+ //"// import {LetterDataConfigType} from "@/lib/pdfEngine";
 
 export const dynamic = 'force-dynamic';
 
@@ -203,7 +204,7 @@ export default function QuickAssessment() {
  
 });
 
-
+const router = useRouter();
 
 
 
@@ -527,71 +528,108 @@ function parseChunk(rawText: string): studentDataType {
   setBodyReq(data);
   return data;
 }
-
+const abortRef = useRef({})
 //GETTING THE CHUNK OF TEXT FROM AI SDK
 const throttleRef = useRef<NodeJS.Timeout | null>(null);
+
+
 const handleGenerate = async () => {
+  //alert("Calling");
   setEditMode(false);
+  const controller = new AbortController();
+  abortRef.current = controller; // optional: lets a Cancel button call abortRef.current?.abort()
 
   try {
     setLoadingState(true);
+
     const response = await fetch("/api/quickassessment", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
+      signal: controller.signal,
       body: JSON.stringify({
-        prompt, 
+        prompt,
         intent,
-        wordCount,
+        wordCount: Number(wordCount) || 0,
         track: "assignment",
-      })
+      }),
     });
 
-    if (response.ok) {
-      setLoadingState(false);
-      const reader = response?.body?.getReader();
-      setEditMode(true);
-      const decoder = new TextDecoder("utf-8");
-      if (!reader) return;
-     
-      // Reset your buffer clearing tracking parameters
-      rawBufferChunk.current = "";
-
-      // Stream Ingestion loop
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const incomingTextChunk = decoder.decode(value, { stream: true });
-        
-        // 1. Instantly append incoming text fragments to your mutable ref cache
-        rawBufferChunk.current += incomingTextChunk;
-
-        // 2.  PROGRESSIVE RENDER: Execute parser inside a throttled timer block
-        // If a parser refresh is already queued up, skip execution to save cycles
-        if (!throttleRef.current) {
-          throttleRef.current = setTimeout(() => {
-            parseChunk(rawBufferChunk.current);
-            throttleRef.current = null; // Open up the processing lock
-          }, 75); // 75ms balances fluid updates with minimal Virtual DOM churn
-        }
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      switch (data?.error) {
+        case "Unauthorized":
+          router.push("/sign-in");
+          return;
+        case "profile_incomplete":
+          router.push(data.redirect ?? "/onboarding");
+          return;
+        case "guardian_pending":
+          alert("Your account is waiting for parent or guardian approval before you can generate documents.");
+          return;
+        case "trial_expired":
+          alert("Your 30-day free trial has ended.");
+          return;
+        case "limit_reached":
+        case "Generation limit reached":
+          alert("You have used all your free generations.");
+          return;
+        case "Prompt content cannot be empty":
+          alert("Please enter a prompt.");
+          return;
+        default:
+          alert(data?.error || "WDC_FORMATT AI is currently down.");
+          return;
       }
+    }
 
-      // 3. Guarantee a final catch-up frame when the stream closes completely
-      if (throttleRef.current) {
-        clearTimeout(throttleRef.current);
-        throttleRef.current = null;
-      }
-      parseChunk(rawBufferChunk.current);
-
-    } else {
-      alert("WDC_FORMATT AI is currently down.");
+    const reader = response.body?.getReader();
+    if (!reader) {
+      alert("No response stream received.");
       return;
     }
-  } catch (error) {
-    console.error("Axios Stream failed:", error);
+
+    setLoadingState(false);
+    setEditMode(true);
+    rawBufferChunk.current = "";
+    const decoder = new TextDecoder("utf-8");
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      rawBufferChunk.current += decoder.decode(value, { stream: true });
+
+      if (!throttleRef.current) {
+        throttleRef.current = setTimeout(() => {
+          parseChunk(rawBufferChunk.current);
+          throttleRef.current = null;
+        }, 75);
+      }
+    }
+
+    rawBufferChunk.current += decoder.decode(); // flush any partial multi-byte character
+
+    if (throttleRef.current) {
+      clearTimeout(throttleRef.current);
+      throttleRef.current = null;
+    }
+
+    if (!rawBufferChunk.current.trim()) {
+      alert("The AI returned no content. Your generation was not counted. Please try again.");
+      return;
+    }
+
+    parseChunk(rawBufferChunk.current);
+  } catch (error: any) {
+    if (error?.name === "AbortError") return;
+    console.error("Quick assessment stream failed:", error);
     alert("WDC_FORMATT AI is currently down.");
   } finally {
+    if (throttleRef.current) {
+      clearTimeout(throttleRef.current);
+      throttleRef.current = null;
+    }
     setLoadingState(false);
     setIsParsing(false);
   }
