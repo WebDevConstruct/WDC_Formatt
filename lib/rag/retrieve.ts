@@ -36,7 +36,7 @@ async function searchFolder(query: string, folder: string): Promise<Chunk[]> {
     }),
     signal: AbortSignal.timeout(8000),
   });
-  console.log("Cloudflare State", res);
+
   if (!res.ok) throw new Error(`AI Search ${res.status}: ${await res.text()}`);
   const data = await res.json();
   return data?.result?.chunks ?? data?.chunks ?? [];
