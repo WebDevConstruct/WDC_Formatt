@@ -1,5 +1,4 @@
 
-// app/api/scholars/route.ts
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { createHash, randomBytes } from "crypto";
 import { db } from "@/lib/prisma";

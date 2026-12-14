@@ -159,6 +159,7 @@ exports.Prisma.GuardianConsentScalarFieldEnum = {
 exports.Prisma.ConsentRecordScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  anonymousId: 'anonymousId',
   document: 'document',
   version: 'version',
   accepted: 'accepted',
@@ -181,7 +182,59 @@ exports.Prisma.GenerationScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   generatedContent: 'generatedContent',
-  status: 'status'
+  status: 'status',
+  modelId: 'modelId',
+  evidenceState: 'evidenceState',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  costUsd: 'costUsd'
+};
+
+exports.Prisma.SourceScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  title: 'title',
+  origin: 'origin',
+  authorityClass: 'authorityClass',
+  reviewStatus: 'reviewStatus',
+  reviewedBy: 'reviewedBy',
+  reviewedAt: 'reviewedAt',
+  courseCode: 'courseCode',
+  instructorName: 'instructorName',
+  lectureTitle: 'lectureTitle',
+  weekNumber: 'weekNumber',
+  academicSession: 'academicSession',
+  r2Key: 'r2Key',
+  checksum: 'checksum',
+  version: 'version',
+  supersededById: 'supersededById',
+  indexedAt: 'indexedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ResponseProvenanceScalarFieldEnum = {
+  id: 'id',
+  generationId: 'generationId',
+  sectionPath: 'sectionPath',
+  claim: 'claim',
+  authorityClass: 'authorityClass',
+  sourceId: 'sourceId',
+  chunkRef: 'chunkRef',
+  supportingQuote: 'supportingQuote',
+  verification: 'verification',
+  overlapScore: 'overlapScore',
+  conflictGroupId: 'conflictGroupId',
+  userVisibleLabel: 'userVisibleLabel',
+  createdAt: 'createdAt',
+  messageId: 'messageId'
+};
+
+exports.Prisma.DemandSignalScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  reason: 'reason',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.WaitlistScalarFieldEnum = {
@@ -198,6 +251,29 @@ exports.Prisma.PDFTemplateScalarFieldEnum = {
   config: 'config',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ConversationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  title: 'title',
+  courseCode: 'courseCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  role: 'role',
+  content: 'content',
+  status: 'status',
+  evidenceState: 'evidenceState',
+  modelId: 'modelId',
+  inputTokens: 'inputTokens',
+  outputTokens: 'outputTokens',
+  costUsd: 'costUsd',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -258,14 +334,50 @@ exports.Status = exports.$Enums.Status = {
   FAILED: 'FAILED'
 };
 
+exports.SourceOrigin = exports.$Enums.SourceOrigin = {
+  STUDENT_UPLOAD: 'STUDENT_UPLOAD',
+  INSTRUCTOR_UPLOAD: 'INSTRUCTOR_UPLOAD',
+  INSTITUTIONAL_LIBRARY: 'INSTITUTIONAL_LIBRARY'
+};
+
+exports.AuthorityClass = exports.$Enums.AuthorityClass = {
+  COURSE_APPROVED: 'COURSE_APPROVED',
+  INSTITUTIONALLY_APPROVED: 'INSTITUTIONALLY_APPROVED',
+  GENERAL_ACADEMIC: 'GENERAL_ACADEMIC',
+  USER_PROVIDED: 'USER_PROVIDED',
+  MODEL_SYNTHESIS: 'MODEL_SYNTHESIS',
+  USER_INSTRUCTION: 'USER_INSTRUCTION',
+  UNSUPPORTED_INFERENCE: 'UNSUPPORTED_INFERENCE'
+};
+
+exports.ReviewStatus = exports.$Enums.ReviewStatus = {
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  RETIRED: 'RETIRED',
+  REJECTED: 'REJECTED'
+};
+
+exports.VerificationStatus = exports.$Enums.VerificationStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  PARTIAL: 'PARTIAL',
+  UNVERIFIED: 'UNVERIFIED',
+  REJECTED: 'REJECTED'
+};
+
 exports.Prisma.ModelName = {
   AcademicSession: 'AcademicSession',
   User: 'User',
   GuardianConsent: 'GuardianConsent',
   ConsentRecord: 'ConsentRecord',
   Generation: 'Generation',
+  Source: 'Source',
+  ResponseProvenance: 'ResponseProvenance',
+  DemandSignal: 'DemandSignal',
   Waitlist: 'Waitlist',
-  PDFTemplate: 'PDFTemplate'
+  PDFTemplate: 'PDFTemplate',
+  Conversation: 'Conversation',
+  Message: 'Message'
 };
 
 /**

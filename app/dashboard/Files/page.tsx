@@ -28,6 +28,29 @@ const TEMPLATES = [
     }
   },
   {
+    id: 'chat',
+    title: 'Research Padi',
+    tagline: 'Answer based on evidence',
+    navigateTo :"/dashboard/Files/chat",
+    serviceVibe: 'Flex', 
+    description: 'A PDF engine designed and ready exactly when you are ready, SPEED, CLARTITY AND PROFESSIONALISM.',
+    perks: [
+      { label: 'Assessment Research', detail: 'Create, think, edit and get unlimited pages and words assessment done' },
+      { label: 'Letters', detail: 'With proper intention or context, relevant identified terms and clear success definition' },
+      { label: 'Essays', detail: 'Get any type of structured essay done with ease.' }
+    ],
+    features: ["Unlimited Pages", 'Collects Intent to give best output'],
+    theme: {
+      bg: 'bg-[#F9F7F2]', // Warm Parchment
+      border: 'border-[#483C32]/20',
+      accent: 'text-[#483C32]', // Majestic Brown
+      buttonBg: 'bg-[#483C32]',
+      tagBg: 'bg-[#483C32]/10',
+      shadow: 'hover:shadow-[0_20px_60px_-15px_rgba(72,60,50,0.2)]',
+      icon: <Gem size={24} className="text-white" />
+    }
+  },
+  {
     id: 'critical',
     title: 'Critical Assessment',
     tagline: 'The Executive Masterpiece',

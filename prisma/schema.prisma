@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client-js"
   output   = "../generated/prisma"
@@ -23,7 +18,6 @@ enum TypoGraphy {
   UNDERLINE
 }
 
-// 2. LOBBY AREA: Student Profiles
 enum AcademicLevel {
   L100
   L200
@@ -52,6 +46,38 @@ enum GuardianStatus {
   EXPIRED
 }
 
+// NEW: RAG and provenance
+enum AuthorityClass {
+  COURSE_APPROVED
+  INSTITUTIONALLY_APPROVED
+  GENERAL_ACADEMIC
+  USER_PROVIDED
+  MODEL_SYNTHESIS
+  USER_INSTRUCTION
+  UNSUPPORTED_INFERENCE
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  PARTIAL
+  UNVERIFIED
+  REJECTED
+}
+
+enum SourceOrigin {
+  STUDENT_UPLOAD
+  INSTRUCTOR_UPLOAD
+  INSTITUTIONAL_LIBRARY
+}
+
+enum ReviewStatus {
+  PENDING_REVIEW
+  APPROVED
+  RETIRED
+  REJECTED
+}
+
 model AcademicSession {
   id        String   @id @default(cuid())
   label     String   @unique
@@ -78,12 +104,14 @@ model User {
   guardianRequired Boolean          @default(false) @map("guardian_required")
   planTier         String?          @default("free") @map("plan_tier")
   generationsUsed  Int              @default(0) @map("generation_used")
-  isWaitlisted     Boolean          @default(true) @map("is_waitlisted")
+  isWaitlisted     Boolean          @default(false) @map("is_waitlisted") // CHANGED default: signup is open
   createdAt        DateTime?        @default(now()) @map("created_at")
 
-  generations Generation[]
-  consents    ConsentRecord[]
-  guardian    GuardianConsent?
+  generations   Generation[]
+  consents      ConsentRecord[]
+  guardian      GuardianConsent?
+  sources       Source[] // NEW (relation only, no column)
+  conversations Conversation[]
 
   @@map("user")
 }
@@ -91,7 +119,7 @@ model User {
 model GuardianConsent {
   id            String         @id @default(cuid())
   userId        String         @unique @map("user_id")
-  user          User           @relation(fields: [userId], references: [clerkId])
+  user          User           @relation(fields: [userId], references: [clerkId], onDelete: Cascade) // CHANGED
   guardianEmail String         @map("guardian_email")
   status        GuardianStatus @default(PENDING)
   tokenHash     String         @map("token_hash")
@@ -102,21 +130,22 @@ model GuardianConsent {
 }
 
 model ConsentRecord {
-  id         String          @id @default(cuid())
-  userId     String          @map("user_id")
-  user       User            @relation(fields: [userId], references: [clerkId])
-  document   ConsentDocument
-  version    String // e.g. "2026-12-11"
-  accepted   Boolean
-  acceptedAt DateTime        @default(now()) @map("accepted_at")
-  ipHash     String?         @map("ip_hash")
-  userAgent  String?         @map("user_agent")
+  id          String          @id @default(cuid())
+  userId      String?         @map("user_id") // CHANGED: optional, so cookie choices from signed-out visitors can be stored
+  user        User?           @relation(fields: [userId], references: [clerkId], onDelete: SetNull) // CHANGED: evidence survives account deletion
+  anonymousId String?         @map("anonymous_id") // NEW
+  document    ConsentDocument
+  version     String // e.g. "2026-12-11"
+  accepted    Boolean
+  acceptedAt  DateTime        @default(now()) @map("accepted_at")
+  ipHash      String?         @map("ip_hash")
+  userAgent   String?         @map("user_agent")
 
   @@index([userId, document])
+  @@index([document, version]) // NEW
   @@map("consent_records")
 }
 
-// 3. THE 3-PAGE REPORT: Document Schema
 model Generation {
   id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   studentId          String?   @map("student_id")
@@ -124,22 +153,103 @@ model Generation {
   prompt             String
   intent             String
   relateToDepartment Boolean?  @default(true) @map("relate_to_department")
-  formatting         Json // Prisma handles jsonb as Json
+  formatting         Json
   refinementCount    Int?      @default(0) @map("refinement_count")
   maxRefinements     Int?      @default(3) @map("max_refinements")
   isCurrent          Boolean?  @default(true) @map("is_current")
   createdAt          DateTime? @default(now()) @map("created_at")
   updatedAt          DateTime? @default(now()) @updatedAt @map("updated_at")
-  generatedContent   String    @db.Text // <--- This saves the raw AI text
-  status             Status
+  generatedContent   String    @db.Text
+  status             Status    @default(PROCESSING) // CHANGED: default added
 
-  // Relations
-  user User? @relation(fields: [studentId], references: [clerkId])
+  // NEW: usage and RAG telemetry (all nullable)
+  modelId       String?  @map("model_id")
+  evidenceState String?  @map("evidence_state") // GROUNDED | USER_ONLY | NONE
+  inputTokens   Int?     @map("input_tokens")
+  outputTokens  Int?     @map("output_tokens")
+  costUsd       Decimal? @map("cost_usd") @db.Decimal(10, 6)
 
+  user       User?                @relation(fields: [studentId], references: [clerkId], onDelete: Cascade) // CHANGED
+  provenance ResponseProvenance[] // NEW
+
+  @@index([createdAt]) // NEW: budget guard
+  @@index([studentId, createdAt]) // NEW
   @@map("generations")
 }
 
-// 4. WAITLIST: Phase 1 Access Control
+// NEW: source registry (Neon is the source of truth for authority)
+model Source {
+  id      String  @id @default(cuid())
+  ownerId String? @map("owner_id")
+  owner   User?   @relation(fields: [ownerId], references: [clerkId], onDelete: Cascade)
+
+  title          String
+  origin         SourceOrigin
+  authorityClass AuthorityClass @default(USER_PROVIDED) @map("authority_class")
+  reviewStatus   ReviewStatus   @default(PENDING_REVIEW) @map("review_status")
+  reviewedBy     String?        @map("reviewed_by")
+  reviewedAt     DateTime?      @map("reviewed_at")
+
+  courseCode      String? @map("course_code")
+  instructorName  String? @map("instructor_name")
+  lectureTitle    String? @map("lecture_title")
+  weekNumber      Int?    @map("week_number")
+  academicSession String? @map("academic_session")
+
+  r2Key          String    @unique @map("r2_key")
+  checksum       String
+  version        Int       @default(1)
+  supersededById String?   @map("superseded_by_id")
+  indexedAt      DateTime? @map("indexed_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  provenance ResponseProvenance[]
+
+  @@unique([ownerId, checksum])
+  @@index([courseCode, reviewStatus])
+  @@index([ownerId])
+  @@map("sources")
+}
+
+// NEW: one row per claim in a generated document
+model ResponseProvenance {
+  id           String     @id @default(cuid())
+  generationId String     @map("generation_id") @db.Uuid
+  generation   Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
+
+  sectionPath      String?            @map("section_path")
+  claim            String             @db.Text
+  authorityClass   AuthorityClass     @map("authority_class")
+  sourceId         String?            @map("source_id")
+  source           Source?            @relation(fields: [sourceId], references: [id], onDelete: SetNull)
+  chunkRef         String?            @map("chunk_ref")
+  supportingQuote  String?            @map("supporting_quote") @db.Text
+  verification     VerificationStatus @default(PENDING)
+  overlapScore     Float?             @map("overlap_score")
+  conflictGroupId  String?            @map("conflict_group_id")
+  userVisibleLabel String             @map("user_visible_label")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  message          Message?           @relation(fields: [messageId], references: [id])
+  messageId        String?
+
+  @@index([generationId])
+  @@index([authorityClass])
+  @@map("response_provenance")
+}
+
+// NEW: users turned away when capacity is reached
+model DemandSignal {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  reason    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("demand_signals")
+}
+
 model Waitlist {
   id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   email     String    @unique
@@ -149,13 +259,45 @@ model Waitlist {
   @@map("waitlist")
 }
 
-//5 PDF TEMPLATE
 model PDFTemplate {
   id          String   @id @default(cuid())
-  name        String   @unique // e.g., "FACULTY_SCIENCE_RECEIPT"
+  name        String   @unique
   description String?
-  // This JSON field stores the x, y coordinates and formatting rules
   config      Json
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model Conversation {
+  id         String    @id @default(cuid())
+  userId     String    @map("user_id")
+  user       User      @relation(fields: [userId], references: [clerkId], onDelete: Cascade)
+  title      String?
+  courseCode String?   @map("course_code")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  messages   Message[]
+
+  @@index([userId, updatedAt])
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String       @map("conversation_id")
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String // "user" | "assistant"
+  content        String       @db.Text
+  status         Status       @default(COMPLETED)
+  evidenceState  String?      @map("evidence_state")
+  modelId        String?      @map("model_id")
+  inputTokens    Int?         @map("input_tokens")
+  outputTokens   Int?         @map("output_tokens")
+  costUsd        Decimal?     @map("cost_usd") @db.Decimal(10, 6)
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  provenance ResponseProvenance[]
+
+  @@index([conversationId, createdAt])
+  @@map("messages")
 }

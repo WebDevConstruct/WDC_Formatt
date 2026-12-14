@@ -71,7 +71,12 @@ This is consistent with institutional policies that require users to disclose AI
 
 
 
-
+EVIDENCE ORIGIN
+• Authoritative course source — Mr. Abass, Business Finance II, Week 1
+• Approved WDC library source — Corporate Finance textbook, 2024 edition
+• User-provided source — Student lecture notes, uploaded 8 Dec 2026
+• General academic context — Peer-reviewed journal article
+• Unsupported inference — Clearly marked; not suitable as a factual citation
 
 
 CHANGE

@@ -13,8 +13,8 @@ const TRACKS = ["letter", "essay", "assignment", "research-padi"] as const;
 type Track = (typeof TRACKS)[number];
 
 
-const LETTER_MODEL = "anthropic/claude-sonnet-4.6";
-const DOC_MODEL =   "perplexity/sonar";
+const LETTER_MODEL = process.env.QUICK_LETTER_MODEL!;
+const DOC_MODEL =   process.env._QUICK_DOC_MODEL!;
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 const block = (v: unknown, max: number) =>

@@ -39,6 +39,21 @@ export type ConsentRecord = $Result.DefaultSelection<Prisma.$ConsentRecordPayloa
  */
 export type Generation = $Result.DefaultSelection<Prisma.$GenerationPayload>
 /**
+ * Model Source
+ * 
+ */
+export type Source = $Result.DefaultSelection<Prisma.$SourcePayload>
+/**
+ * Model ResponseProvenance
+ * 
+ */
+export type ResponseProvenance = $Result.DefaultSelection<Prisma.$ResponseProvenancePayload>
+/**
+ * Model DemandSignal
+ * 
+ */
+export type DemandSignal = $Result.DefaultSelection<Prisma.$DemandSignalPayload>
+/**
  * Model Waitlist
  * 
  */
@@ -48,6 +63,16 @@ export type Waitlist = $Result.DefaultSelection<Prisma.$WaitlistPayload>
  * 
  */
 export type PDFTemplate = $Result.DefaultSelection<Prisma.$PDFTemplatePayload>
+/**
+ * Model Conversation
+ * 
+ */
+export type Conversation = $Result.DefaultSelection<Prisma.$ConversationPayload>
+/**
+ * Model Message
+ * 
+ */
+export type Message = $Result.DefaultSelection<Prisma.$MessagePayload>
 
 /**
  * Enums
@@ -109,6 +134,49 @@ export const GuardianStatus: {
 
 export type GuardianStatus = (typeof GuardianStatus)[keyof typeof GuardianStatus]
 
+
+export const AuthorityClass: {
+  COURSE_APPROVED: 'COURSE_APPROVED',
+  INSTITUTIONALLY_APPROVED: 'INSTITUTIONALLY_APPROVED',
+  GENERAL_ACADEMIC: 'GENERAL_ACADEMIC',
+  USER_PROVIDED: 'USER_PROVIDED',
+  MODEL_SYNTHESIS: 'MODEL_SYNTHESIS',
+  USER_INSTRUCTION: 'USER_INSTRUCTION',
+  UNSUPPORTED_INFERENCE: 'UNSUPPORTED_INFERENCE'
+};
+
+export type AuthorityClass = (typeof AuthorityClass)[keyof typeof AuthorityClass]
+
+
+export const VerificationStatus: {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  PARTIAL: 'PARTIAL',
+  UNVERIFIED: 'UNVERIFIED',
+  REJECTED: 'REJECTED'
+};
+
+export type VerificationStatus = (typeof VerificationStatus)[keyof typeof VerificationStatus]
+
+
+export const SourceOrigin: {
+  STUDENT_UPLOAD: 'STUDENT_UPLOAD',
+  INSTRUCTOR_UPLOAD: 'INSTRUCTOR_UPLOAD',
+  INSTITUTIONAL_LIBRARY: 'INSTITUTIONAL_LIBRARY'
+};
+
+export type SourceOrigin = (typeof SourceOrigin)[keyof typeof SourceOrigin]
+
+
+export const ReviewStatus: {
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  APPROVED: 'APPROVED',
+  RETIRED: 'RETIRED',
+  REJECTED: 'REJECTED'
+};
+
+export type ReviewStatus = (typeof ReviewStatus)[keyof typeof ReviewStatus]
+
 }
 
 export type Status = $Enums.Status
@@ -134,6 +202,22 @@ export const ConsentDocument: typeof $Enums.ConsentDocument
 export type GuardianStatus = $Enums.GuardianStatus
 
 export const GuardianStatus: typeof $Enums.GuardianStatus
+
+export type AuthorityClass = $Enums.AuthorityClass
+
+export const AuthorityClass: typeof $Enums.AuthorityClass
+
+export type VerificationStatus = $Enums.VerificationStatus
+
+export const VerificationStatus: typeof $Enums.VerificationStatus
+
+export type SourceOrigin = $Enums.SourceOrigin
+
+export const SourceOrigin: typeof $Enums.SourceOrigin
+
+export type ReviewStatus = $Enums.ReviewStatus
+
+export const ReviewStatus: typeof $Enums.ReviewStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -307,6 +391,36 @@ export class PrismaClient<
   get generation(): Prisma.GenerationDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.source`: Exposes CRUD operations for the **Source** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Sources
+    * const sources = await prisma.source.findMany()
+    * ```
+    */
+  get source(): Prisma.SourceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.responseProvenance`: Exposes CRUD operations for the **ResponseProvenance** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ResponseProvenances
+    * const responseProvenances = await prisma.responseProvenance.findMany()
+    * ```
+    */
+  get responseProvenance(): Prisma.ResponseProvenanceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.demandSignal`: Exposes CRUD operations for the **DemandSignal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DemandSignals
+    * const demandSignals = await prisma.demandSignal.findMany()
+    * ```
+    */
+  get demandSignal(): Prisma.DemandSignalDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.waitlist`: Exposes CRUD operations for the **Waitlist** model.
     * Example usage:
     * ```ts
@@ -325,6 +439,26 @@ export class PrismaClient<
     * ```
     */
   get pDFTemplate(): Prisma.PDFTemplateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.conversation`: Exposes CRUD operations for the **Conversation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Conversations
+    * const conversations = await prisma.conversation.findMany()
+    * ```
+    */
+  get conversation(): Prisma.ConversationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.message`: Exposes CRUD operations for the **Message** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Messages
+    * const messages = await prisma.message.findMany()
+    * ```
+    */
+  get message(): Prisma.MessageDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -764,8 +898,13 @@ export namespace Prisma {
     GuardianConsent: 'GuardianConsent',
     ConsentRecord: 'ConsentRecord',
     Generation: 'Generation',
+    Source: 'Source',
+    ResponseProvenance: 'ResponseProvenance',
+    DemandSignal: 'DemandSignal',
     Waitlist: 'Waitlist',
-    PDFTemplate: 'PDFTemplate'
+    PDFTemplate: 'PDFTemplate',
+    Conversation: 'Conversation',
+    Message: 'Message'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -781,7 +920,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "academicSession" | "user" | "guardianConsent" | "consentRecord" | "generation" | "waitlist" | "pDFTemplate"
+      modelProps: "academicSession" | "user" | "guardianConsent" | "consentRecord" | "generation" | "source" | "responseProvenance" | "demandSignal" | "waitlist" | "pDFTemplate" | "conversation" | "message"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1155,6 +1294,228 @@ export namespace Prisma {
           }
         }
       }
+      Source: {
+        payload: Prisma.$SourcePayload<ExtArgs>
+        fields: Prisma.SourceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SourceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SourceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          findFirst: {
+            args: Prisma.SourceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SourceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          findMany: {
+            args: Prisma.SourceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>[]
+          }
+          create: {
+            args: Prisma.SourceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          createMany: {
+            args: Prisma.SourceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SourceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>[]
+          }
+          delete: {
+            args: Prisma.SourceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          update: {
+            args: Prisma.SourceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          deleteMany: {
+            args: Prisma.SourceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SourceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SourceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>[]
+          }
+          upsert: {
+            args: Prisma.SourceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SourcePayload>
+          }
+          aggregate: {
+            args: Prisma.SourceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSource>
+          }
+          groupBy: {
+            args: Prisma.SourceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SourceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SourceCountArgs<ExtArgs>
+            result: $Utils.Optional<SourceCountAggregateOutputType> | number
+          }
+        }
+      }
+      ResponseProvenance: {
+        payload: Prisma.$ResponseProvenancePayload<ExtArgs>
+        fields: Prisma.ResponseProvenanceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ResponseProvenanceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ResponseProvenanceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          findFirst: {
+            args: Prisma.ResponseProvenanceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ResponseProvenanceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          findMany: {
+            args: Prisma.ResponseProvenanceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>[]
+          }
+          create: {
+            args: Prisma.ResponseProvenanceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          createMany: {
+            args: Prisma.ResponseProvenanceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ResponseProvenanceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>[]
+          }
+          delete: {
+            args: Prisma.ResponseProvenanceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          update: {
+            args: Prisma.ResponseProvenanceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          deleteMany: {
+            args: Prisma.ResponseProvenanceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ResponseProvenanceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ResponseProvenanceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>[]
+          }
+          upsert: {
+            args: Prisma.ResponseProvenanceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResponseProvenancePayload>
+          }
+          aggregate: {
+            args: Prisma.ResponseProvenanceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateResponseProvenance>
+          }
+          groupBy: {
+            args: Prisma.ResponseProvenanceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ResponseProvenanceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ResponseProvenanceCountArgs<ExtArgs>
+            result: $Utils.Optional<ResponseProvenanceCountAggregateOutputType> | number
+          }
+        }
+      }
+      DemandSignal: {
+        payload: Prisma.$DemandSignalPayload<ExtArgs>
+        fields: Prisma.DemandSignalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DemandSignalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DemandSignalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          findFirst: {
+            args: Prisma.DemandSignalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DemandSignalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          findMany: {
+            args: Prisma.DemandSignalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>[]
+          }
+          create: {
+            args: Prisma.DemandSignalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          createMany: {
+            args: Prisma.DemandSignalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DemandSignalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>[]
+          }
+          delete: {
+            args: Prisma.DemandSignalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          update: {
+            args: Prisma.DemandSignalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          deleteMany: {
+            args: Prisma.DemandSignalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DemandSignalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DemandSignalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>[]
+          }
+          upsert: {
+            args: Prisma.DemandSignalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DemandSignalPayload>
+          }
+          aggregate: {
+            args: Prisma.DemandSignalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDemandSignal>
+          }
+          groupBy: {
+            args: Prisma.DemandSignalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DemandSignalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DemandSignalCountArgs<ExtArgs>
+            result: $Utils.Optional<DemandSignalCountAggregateOutputType> | number
+          }
+        }
+      }
       Waitlist: {
         payload: Prisma.$WaitlistPayload<ExtArgs>
         fields: Prisma.WaitlistFieldRefs
@@ -1303,6 +1664,154 @@ export namespace Prisma {
           }
         }
       }
+      Conversation: {
+        payload: Prisma.$ConversationPayload<ExtArgs>
+        fields: Prisma.ConversationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ConversationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ConversationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          findFirst: {
+            args: Prisma.ConversationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ConversationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          findMany: {
+            args: Prisma.ConversationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>[]
+          }
+          create: {
+            args: Prisma.ConversationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          createMany: {
+            args: Prisma.ConversationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ConversationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>[]
+          }
+          delete: {
+            args: Prisma.ConversationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          update: {
+            args: Prisma.ConversationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          deleteMany: {
+            args: Prisma.ConversationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ConversationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ConversationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>[]
+          }
+          upsert: {
+            args: Prisma.ConversationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ConversationPayload>
+          }
+          aggregate: {
+            args: Prisma.ConversationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateConversation>
+          }
+          groupBy: {
+            args: Prisma.ConversationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ConversationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ConversationCountArgs<ExtArgs>
+            result: $Utils.Optional<ConversationCountAggregateOutputType> | number
+          }
+        }
+      }
+      Message: {
+        payload: Prisma.$MessagePayload<ExtArgs>
+        fields: Prisma.MessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          findFirst: {
+            args: Prisma.MessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          findMany: {
+            args: Prisma.MessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>[]
+          }
+          create: {
+            args: Prisma.MessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          createMany: {
+            args: Prisma.MessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>[]
+          }
+          delete: {
+            args: Prisma.MessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          update: {
+            args: Prisma.MessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.MessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MessageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>[]
+          }
+          upsert: {
+            args: Prisma.MessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MessagePayload>
+          }
+          aggregate: {
+            args: Prisma.MessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMessage>
+          }
+          groupBy: {
+            args: Prisma.MessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MessageCountArgs<ExtArgs>
+            result: $Utils.Optional<MessageCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1416,8 +1925,13 @@ export namespace Prisma {
     guardianConsent?: GuardianConsentOmit
     consentRecord?: ConsentRecordOmit
     generation?: GenerationOmit
+    source?: SourceOmit
+    responseProvenance?: ResponseProvenanceOmit
+    demandSignal?: DemandSignalOmit
     waitlist?: WaitlistOmit
     pDFTemplate?: PDFTemplateOmit
+    conversation?: ConversationOmit
+    message?: MessageOmit
   }
 
   /* Types for Logging */
@@ -1531,11 +2045,15 @@ export namespace Prisma {
   export type UserCountOutputType = {
     generations: number
     consents: number
+    sources: number
+    conversations: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     generations?: boolean | UserCountOutputTypeCountGenerationsArgs
     consents?: boolean | UserCountOutputTypeCountConsentsArgs
+    sources?: boolean | UserCountOutputTypeCountSourcesArgs
+    conversations?: boolean | UserCountOutputTypeCountConversationsArgs
   }
 
   // Custom InputTypes
@@ -1561,6 +2079,144 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountConsentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ConsentRecordWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountSourcesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SourceWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountConversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationWhereInput
+  }
+
+
+  /**
+   * Count Type GenerationCountOutputType
+   */
+
+  export type GenerationCountOutputType = {
+    provenance: number
+  }
+
+  export type GenerationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    provenance?: boolean | GenerationCountOutputTypeCountProvenanceArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * GenerationCountOutputType without action
+   */
+  export type GenerationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GenerationCountOutputType
+     */
+    select?: GenerationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * GenerationCountOutputType without action
+   */
+  export type GenerationCountOutputTypeCountProvenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResponseProvenanceWhereInput
+  }
+
+
+  /**
+   * Count Type SourceCountOutputType
+   */
+
+  export type SourceCountOutputType = {
+    provenance: number
+  }
+
+  export type SourceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    provenance?: boolean | SourceCountOutputTypeCountProvenanceArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SourceCountOutputType without action
+   */
+  export type SourceCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SourceCountOutputType
+     */
+    select?: SourceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SourceCountOutputType without action
+   */
+  export type SourceCountOutputTypeCountProvenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResponseProvenanceWhereInput
+  }
+
+
+  /**
+   * Count Type ConversationCountOutputType
+   */
+
+  export type ConversationCountOutputType = {
+    messages: number
+  }
+
+  export type ConversationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | ConversationCountOutputTypeCountMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ConversationCountOutputType without action
+   */
+  export type ConversationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ConversationCountOutputType
+     */
+    select?: ConversationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ConversationCountOutputType without action
+   */
+  export type ConversationCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessageWhereInput
+  }
+
+
+  /**
+   * Count Type MessageCountOutputType
+   */
+
+  export type MessageCountOutputType = {
+    provenance: number
+  }
+
+  export type MessageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    provenance?: boolean | MessageCountOutputTypeCountProvenanceArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MessageCountOutputType without action
+   */
+  export type MessageCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MessageCountOutputType
+     */
+    select?: MessageCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MessageCountOutputType without action
+   */
+  export type MessageCountOutputTypeCountProvenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResponseProvenanceWhereInput
   }
 
 
@@ -2925,6 +3581,8 @@ export namespace Prisma {
     generations?: boolean | User$generationsArgs<ExtArgs>
     consents?: boolean | User$consentsArgs<ExtArgs>
     guardian?: boolean | User$guardianArgs<ExtArgs>
+    sources?: boolean | User$sourcesArgs<ExtArgs>
+    conversations?: boolean | User$conversationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2990,6 +3648,8 @@ export namespace Prisma {
     generations?: boolean | User$generationsArgs<ExtArgs>
     consents?: boolean | User$consentsArgs<ExtArgs>
     guardian?: boolean | User$guardianArgs<ExtArgs>
+    sources?: boolean | User$sourcesArgs<ExtArgs>
+    conversations?: boolean | User$conversationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3006,6 +3666,8 @@ export namespace Prisma {
       generations: Prisma.$GenerationPayload<ExtArgs>[]
       consents: Prisma.$ConsentRecordPayload<ExtArgs>[]
       guardian: Prisma.$GuardianConsentPayload<ExtArgs> | null
+      sources: Prisma.$SourcePayload<ExtArgs>[]
+      conversations: Prisma.$ConversationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       clerkId: string
@@ -3421,6 +4083,8 @@ export namespace Prisma {
     generations<T extends User$generationsArgs<ExtArgs> = {}>(args?: Subset<T, User$generationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GenerationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     consents<T extends User$consentsArgs<ExtArgs> = {}>(args?: Subset<T, User$consentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     guardian<T extends User$guardianArgs<ExtArgs> = {}>(args?: Subset<T, User$guardianArgs<ExtArgs>>): Prisma__GuardianConsentClient<$Result.GetResult<Prisma.$GuardianConsentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    sources<T extends User$sourcesArgs<ExtArgs> = {}>(args?: Subset<T, User$sourcesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    conversations<T extends User$conversationsArgs<ExtArgs> = {}>(args?: Subset<T, User$conversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3949,6 +4613,54 @@ export namespace Prisma {
      */
     include?: GuardianConsentInclude<ExtArgs> | null
     where?: GuardianConsentWhereInput
+  }
+
+  /**
+   * User.sources
+   */
+  export type User$sourcesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    where?: SourceWhereInput
+    orderBy?: SourceOrderByWithRelationInput | SourceOrderByWithRelationInput[]
+    cursor?: SourceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SourceScalarFieldEnum | SourceScalarFieldEnum[]
+  }
+
+  /**
+   * User.conversations
+   */
+  export type User$conversationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    where?: ConversationWhereInput
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    cursor?: ConversationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
   }
 
   /**
@@ -5072,6 +5784,7 @@ export namespace Prisma {
   export type ConsentRecordMinAggregateOutputType = {
     id: string | null
     userId: string | null
+    anonymousId: string | null
     document: $Enums.ConsentDocument | null
     version: string | null
     accepted: boolean | null
@@ -5083,6 +5796,7 @@ export namespace Prisma {
   export type ConsentRecordMaxAggregateOutputType = {
     id: string | null
     userId: string | null
+    anonymousId: string | null
     document: $Enums.ConsentDocument | null
     version: string | null
     accepted: boolean | null
@@ -5094,6 +5808,7 @@ export namespace Prisma {
   export type ConsentRecordCountAggregateOutputType = {
     id: number
     userId: number
+    anonymousId: number
     document: number
     version: number
     accepted: number
@@ -5107,6 +5822,7 @@ export namespace Prisma {
   export type ConsentRecordMinAggregateInputType = {
     id?: true
     userId?: true
+    anonymousId?: true
     document?: true
     version?: true
     accepted?: true
@@ -5118,6 +5834,7 @@ export namespace Prisma {
   export type ConsentRecordMaxAggregateInputType = {
     id?: true
     userId?: true
+    anonymousId?: true
     document?: true
     version?: true
     accepted?: true
@@ -5129,6 +5846,7 @@ export namespace Prisma {
   export type ConsentRecordCountAggregateInputType = {
     id?: true
     userId?: true
+    anonymousId?: true
     document?: true
     version?: true
     accepted?: true
@@ -5212,7 +5930,8 @@ export namespace Prisma {
 
   export type ConsentRecordGroupByOutputType = {
     id: string
-    userId: string
+    userId: string | null
+    anonymousId: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
@@ -5241,42 +5960,46 @@ export namespace Prisma {
   export type ConsentRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    anonymousId?: boolean
     document?: boolean
     version?: boolean
     accepted?: boolean
     acceptedAt?: boolean
     ipHash?: boolean
     userAgent?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }, ExtArgs["result"]["consentRecord"]>
 
   export type ConsentRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    anonymousId?: boolean
     document?: boolean
     version?: boolean
     accepted?: boolean
     acceptedAt?: boolean
     ipHash?: boolean
     userAgent?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }, ExtArgs["result"]["consentRecord"]>
 
   export type ConsentRecordSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
+    anonymousId?: boolean
     document?: boolean
     version?: boolean
     accepted?: boolean
     acceptedAt?: boolean
     ipHash?: boolean
     userAgent?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }, ExtArgs["result"]["consentRecord"]>
 
   export type ConsentRecordSelectScalar = {
     id?: boolean
     userId?: boolean
+    anonymousId?: boolean
     document?: boolean
     version?: boolean
     accepted?: boolean
@@ -5285,25 +6008,26 @@ export namespace Prisma {
     userAgent?: boolean
   }
 
-  export type ConsentRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "document" | "version" | "accepted" | "acceptedAt" | "ipHash" | "userAgent", ExtArgs["result"]["consentRecord"]>
+  export type ConsentRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "anonymousId" | "document" | "version" | "accepted" | "acceptedAt" | "ipHash" | "userAgent", ExtArgs["result"]["consentRecord"]>
   export type ConsentRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }
   export type ConsentRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }
   export type ConsentRecordIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
+    user?: boolean | ConsentRecord$userArgs<ExtArgs>
   }
 
   export type $ConsentRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ConsentRecord"
     objects: {
-      user: Prisma.$UserPayload<ExtArgs>
+      user: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      userId: string
+      userId: string | null
+      anonymousId: string | null
       document: $Enums.ConsentDocument
       version: string
       accepted: boolean
@@ -5704,7 +6428,7 @@ export namespace Prisma {
    */
   export interface Prisma__ConsentRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    user<T extends ConsentRecord$userArgs<ExtArgs> = {}>(args?: Subset<T, ConsentRecord$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5736,6 +6460,7 @@ export namespace Prisma {
   interface ConsentRecordFieldRefs {
     readonly id: FieldRef<"ConsentRecord", 'String'>
     readonly userId: FieldRef<"ConsentRecord", 'String'>
+    readonly anonymousId: FieldRef<"ConsentRecord", 'String'>
     readonly document: FieldRef<"ConsentRecord", 'ConsentDocument'>
     readonly version: FieldRef<"ConsentRecord", 'String'>
     readonly accepted: FieldRef<"ConsentRecord", 'Boolean'>
@@ -6143,6 +6868,25 @@ export namespace Prisma {
   }
 
   /**
+   * ConsentRecord.user
+   */
+  export type ConsentRecord$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
    * ConsentRecord without action
    */
   export type ConsentRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6176,11 +6920,17 @@ export namespace Prisma {
   export type GenerationAvgAggregateOutputType = {
     refinementCount: number | null
     maxRefinements: number | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
   }
 
   export type GenerationSumAggregateOutputType = {
     refinementCount: number | null
     maxRefinements: number | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
   }
 
   export type GenerationMinAggregateOutputType = {
@@ -6197,6 +6947,11 @@ export namespace Prisma {
     updatedAt: Date | null
     generatedContent: string | null
     status: $Enums.Status | null
+    modelId: string | null
+    evidenceState: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
   }
 
   export type GenerationMaxAggregateOutputType = {
@@ -6213,6 +6968,11 @@ export namespace Prisma {
     updatedAt: Date | null
     generatedContent: string | null
     status: $Enums.Status | null
+    modelId: string | null
+    evidenceState: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
   }
 
   export type GenerationCountAggregateOutputType = {
@@ -6230,6 +6990,11 @@ export namespace Prisma {
     updatedAt: number
     generatedContent: number
     status: number
+    modelId: number
+    evidenceState: number
+    inputTokens: number
+    outputTokens: number
+    costUsd: number
     _all: number
   }
 
@@ -6237,11 +7002,17 @@ export namespace Prisma {
   export type GenerationAvgAggregateInputType = {
     refinementCount?: true
     maxRefinements?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
   }
 
   export type GenerationSumAggregateInputType = {
     refinementCount?: true
     maxRefinements?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
   }
 
   export type GenerationMinAggregateInputType = {
@@ -6258,6 +7029,11 @@ export namespace Prisma {
     updatedAt?: true
     generatedContent?: true
     status?: true
+    modelId?: true
+    evidenceState?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
   }
 
   export type GenerationMaxAggregateInputType = {
@@ -6274,6 +7050,11 @@ export namespace Prisma {
     updatedAt?: true
     generatedContent?: true
     status?: true
+    modelId?: true
+    evidenceState?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
   }
 
   export type GenerationCountAggregateInputType = {
@@ -6291,6 +7072,11 @@ export namespace Prisma {
     updatedAt?: true
     generatedContent?: true
     status?: true
+    modelId?: true
+    evidenceState?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
     _all?: true
   }
 
@@ -6395,6 +7181,11 @@ export namespace Prisma {
     updatedAt: Date | null
     generatedContent: string
     status: $Enums.Status
+    modelId: string | null
+    evidenceState: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
     _count: GenerationCountAggregateOutputType | null
     _avg: GenerationAvgAggregateOutputType | null
     _sum: GenerationSumAggregateOutputType | null
@@ -6431,7 +7222,14 @@ export namespace Prisma {
     updatedAt?: boolean
     generatedContent?: boolean
     status?: boolean
+    modelId?: boolean
+    evidenceState?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
     user?: boolean | Generation$userArgs<ExtArgs>
+    provenance?: boolean | Generation$provenanceArgs<ExtArgs>
+    _count?: boolean | GenerationCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["generation"]>
 
   export type GenerationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -6449,6 +7247,11 @@ export namespace Prisma {
     updatedAt?: boolean
     generatedContent?: boolean
     status?: boolean
+    modelId?: boolean
+    evidenceState?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
     user?: boolean | Generation$userArgs<ExtArgs>
   }, ExtArgs["result"]["generation"]>
 
@@ -6467,6 +7270,11 @@ export namespace Prisma {
     updatedAt?: boolean
     generatedContent?: boolean
     status?: boolean
+    modelId?: boolean
+    evidenceState?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
     user?: boolean | Generation$userArgs<ExtArgs>
   }, ExtArgs["result"]["generation"]>
 
@@ -6485,11 +7293,18 @@ export namespace Prisma {
     updatedAt?: boolean
     generatedContent?: boolean
     status?: boolean
+    modelId?: boolean
+    evidenceState?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
   }
 
-  export type GenerationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "title" | "prompt" | "intent" | "relateToDepartment" | "formatting" | "refinementCount" | "maxRefinements" | "isCurrent" | "createdAt" | "updatedAt" | "generatedContent" | "status", ExtArgs["result"]["generation"]>
+  export type GenerationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "studentId" | "title" | "prompt" | "intent" | "relateToDepartment" | "formatting" | "refinementCount" | "maxRefinements" | "isCurrent" | "createdAt" | "updatedAt" | "generatedContent" | "status" | "modelId" | "evidenceState" | "inputTokens" | "outputTokens" | "costUsd", ExtArgs["result"]["generation"]>
   export type GenerationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Generation$userArgs<ExtArgs>
+    provenance?: boolean | Generation$provenanceArgs<ExtArgs>
+    _count?: boolean | GenerationCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type GenerationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | Generation$userArgs<ExtArgs>
@@ -6502,6 +7317,7 @@ export namespace Prisma {
     name: "Generation"
     objects: {
       user: Prisma.$UserPayload<ExtArgs> | null
+      provenance: Prisma.$ResponseProvenancePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6518,6 +7334,11 @@ export namespace Prisma {
       updatedAt: Date | null
       generatedContent: string
       status: $Enums.Status
+      modelId: string | null
+      evidenceState: string | null
+      inputTokens: number | null
+      outputTokens: number | null
+      costUsd: Prisma.Decimal | null
     }, ExtArgs["result"]["generation"]>
     composites: {}
   }
@@ -6913,6 +7734,7 @@ export namespace Prisma {
   export interface Prisma__GenerationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends Generation$userArgs<ExtArgs> = {}>(args?: Subset<T, Generation$userArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    provenance<T extends Generation$provenanceArgs<ExtArgs> = {}>(args?: Subset<T, Generation$provenanceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6956,6 +7778,11 @@ export namespace Prisma {
     readonly updatedAt: FieldRef<"Generation", 'DateTime'>
     readonly generatedContent: FieldRef<"Generation", 'String'>
     readonly status: FieldRef<"Generation", 'Status'>
+    readonly modelId: FieldRef<"Generation", 'String'>
+    readonly evidenceState: FieldRef<"Generation", 'String'>
+    readonly inputTokens: FieldRef<"Generation", 'Int'>
+    readonly outputTokens: FieldRef<"Generation", 'Int'>
+    readonly costUsd: FieldRef<"Generation", 'Decimal'>
   }
     
 
@@ -7376,6 +8203,30 @@ export namespace Prisma {
   }
 
   /**
+   * Generation.provenance
+   */
+  export type Generation$provenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    where?: ResponseProvenanceWhereInput
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    cursor?: ResponseProvenanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
    * Generation without action
    */
   export type GenerationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7391,6 +8242,3606 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: GenerationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Source
+   */
+
+  export type AggregateSource = {
+    _count: SourceCountAggregateOutputType | null
+    _avg: SourceAvgAggregateOutputType | null
+    _sum: SourceSumAggregateOutputType | null
+    _min: SourceMinAggregateOutputType | null
+    _max: SourceMaxAggregateOutputType | null
+  }
+
+  export type SourceAvgAggregateOutputType = {
+    weekNumber: number | null
+    version: number | null
+  }
+
+  export type SourceSumAggregateOutputType = {
+    weekNumber: number | null
+    version: number | null
+  }
+
+  export type SourceMinAggregateOutputType = {
+    id: string | null
+    ownerId: string | null
+    title: string | null
+    origin: $Enums.SourceOrigin | null
+    authorityClass: $Enums.AuthorityClass | null
+    reviewStatus: $Enums.ReviewStatus | null
+    reviewedBy: string | null
+    reviewedAt: Date | null
+    courseCode: string | null
+    instructorName: string | null
+    lectureTitle: string | null
+    weekNumber: number | null
+    academicSession: string | null
+    r2Key: string | null
+    checksum: string | null
+    version: number | null
+    supersededById: string | null
+    indexedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SourceMaxAggregateOutputType = {
+    id: string | null
+    ownerId: string | null
+    title: string | null
+    origin: $Enums.SourceOrigin | null
+    authorityClass: $Enums.AuthorityClass | null
+    reviewStatus: $Enums.ReviewStatus | null
+    reviewedBy: string | null
+    reviewedAt: Date | null
+    courseCode: string | null
+    instructorName: string | null
+    lectureTitle: string | null
+    weekNumber: number | null
+    academicSession: string | null
+    r2Key: string | null
+    checksum: string | null
+    version: number | null
+    supersededById: string | null
+    indexedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SourceCountAggregateOutputType = {
+    id: number
+    ownerId: number
+    title: number
+    origin: number
+    authorityClass: number
+    reviewStatus: number
+    reviewedBy: number
+    reviewedAt: number
+    courseCode: number
+    instructorName: number
+    lectureTitle: number
+    weekNumber: number
+    academicSession: number
+    r2Key: number
+    checksum: number
+    version: number
+    supersededById: number
+    indexedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SourceAvgAggregateInputType = {
+    weekNumber?: true
+    version?: true
+  }
+
+  export type SourceSumAggregateInputType = {
+    weekNumber?: true
+    version?: true
+  }
+
+  export type SourceMinAggregateInputType = {
+    id?: true
+    ownerId?: true
+    title?: true
+    origin?: true
+    authorityClass?: true
+    reviewStatus?: true
+    reviewedBy?: true
+    reviewedAt?: true
+    courseCode?: true
+    instructorName?: true
+    lectureTitle?: true
+    weekNumber?: true
+    academicSession?: true
+    r2Key?: true
+    checksum?: true
+    version?: true
+    supersededById?: true
+    indexedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SourceMaxAggregateInputType = {
+    id?: true
+    ownerId?: true
+    title?: true
+    origin?: true
+    authorityClass?: true
+    reviewStatus?: true
+    reviewedBy?: true
+    reviewedAt?: true
+    courseCode?: true
+    instructorName?: true
+    lectureTitle?: true
+    weekNumber?: true
+    academicSession?: true
+    r2Key?: true
+    checksum?: true
+    version?: true
+    supersededById?: true
+    indexedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SourceCountAggregateInputType = {
+    id?: true
+    ownerId?: true
+    title?: true
+    origin?: true
+    authorityClass?: true
+    reviewStatus?: true
+    reviewedBy?: true
+    reviewedAt?: true
+    courseCode?: true
+    instructorName?: true
+    lectureTitle?: true
+    weekNumber?: true
+    academicSession?: true
+    r2Key?: true
+    checksum?: true
+    version?: true
+    supersededById?: true
+    indexedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SourceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Source to aggregate.
+     */
+    where?: SourceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sources to fetch.
+     */
+    orderBy?: SourceOrderByWithRelationInput | SourceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SourceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sources from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sources.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Sources
+    **/
+    _count?: true | SourceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SourceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SourceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SourceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SourceMaxAggregateInputType
+  }
+
+  export type GetSourceAggregateType<T extends SourceAggregateArgs> = {
+        [P in keyof T & keyof AggregateSource]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSource[P]>
+      : GetScalarType<T[P], AggregateSource[P]>
+  }
+
+
+
+
+  export type SourceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SourceWhereInput
+    orderBy?: SourceOrderByWithAggregationInput | SourceOrderByWithAggregationInput[]
+    by: SourceScalarFieldEnum[] | SourceScalarFieldEnum
+    having?: SourceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SourceCountAggregateInputType | true
+    _avg?: SourceAvgAggregateInputType
+    _sum?: SourceSumAggregateInputType
+    _min?: SourceMinAggregateInputType
+    _max?: SourceMaxAggregateInputType
+  }
+
+  export type SourceGroupByOutputType = {
+    id: string
+    ownerId: string | null
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass: $Enums.AuthorityClass
+    reviewStatus: $Enums.ReviewStatus
+    reviewedBy: string | null
+    reviewedAt: Date | null
+    courseCode: string | null
+    instructorName: string | null
+    lectureTitle: string | null
+    weekNumber: number | null
+    academicSession: string | null
+    r2Key: string
+    checksum: string
+    version: number
+    supersededById: string | null
+    indexedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SourceCountAggregateOutputType | null
+    _avg: SourceAvgAggregateOutputType | null
+    _sum: SourceSumAggregateOutputType | null
+    _min: SourceMinAggregateOutputType | null
+    _max: SourceMaxAggregateOutputType | null
+  }
+
+  type GetSourceGroupByPayload<T extends SourceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SourceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SourceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SourceGroupByOutputType[P]>
+            : GetScalarType<T[P], SourceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SourceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    title?: boolean
+    origin?: boolean
+    authorityClass?: boolean
+    reviewStatus?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+    courseCode?: boolean
+    instructorName?: boolean
+    lectureTitle?: boolean
+    weekNumber?: boolean
+    academicSession?: boolean
+    r2Key?: boolean
+    checksum?: boolean
+    version?: boolean
+    supersededById?: boolean
+    indexedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+    provenance?: boolean | Source$provenanceArgs<ExtArgs>
+    _count?: boolean | SourceCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["source"]>
+
+  export type SourceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    title?: boolean
+    origin?: boolean
+    authorityClass?: boolean
+    reviewStatus?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+    courseCode?: boolean
+    instructorName?: boolean
+    lectureTitle?: boolean
+    weekNumber?: boolean
+    academicSession?: boolean
+    r2Key?: boolean
+    checksum?: boolean
+    version?: boolean
+    supersededById?: boolean
+    indexedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+  }, ExtArgs["result"]["source"]>
+
+  export type SourceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    ownerId?: boolean
+    title?: boolean
+    origin?: boolean
+    authorityClass?: boolean
+    reviewStatus?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+    courseCode?: boolean
+    instructorName?: boolean
+    lectureTitle?: boolean
+    weekNumber?: boolean
+    academicSession?: boolean
+    r2Key?: boolean
+    checksum?: boolean
+    version?: boolean
+    supersededById?: boolean
+    indexedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+  }, ExtArgs["result"]["source"]>
+
+  export type SourceSelectScalar = {
+    id?: boolean
+    ownerId?: boolean
+    title?: boolean
+    origin?: boolean
+    authorityClass?: boolean
+    reviewStatus?: boolean
+    reviewedBy?: boolean
+    reviewedAt?: boolean
+    courseCode?: boolean
+    instructorName?: boolean
+    lectureTitle?: boolean
+    weekNumber?: boolean
+    academicSession?: boolean
+    r2Key?: boolean
+    checksum?: boolean
+    version?: boolean
+    supersededById?: boolean
+    indexedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SourceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ownerId" | "title" | "origin" | "authorityClass" | "reviewStatus" | "reviewedBy" | "reviewedAt" | "courseCode" | "instructorName" | "lectureTitle" | "weekNumber" | "academicSession" | "r2Key" | "checksum" | "version" | "supersededById" | "indexedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["source"]>
+  export type SourceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+    provenance?: boolean | Source$provenanceArgs<ExtArgs>
+    _count?: boolean | SourceCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SourceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+  }
+  export type SourceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | Source$ownerArgs<ExtArgs>
+  }
+
+  export type $SourcePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Source"
+    objects: {
+      owner: Prisma.$UserPayload<ExtArgs> | null
+      provenance: Prisma.$ResponseProvenancePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      ownerId: string | null
+      title: string
+      origin: $Enums.SourceOrigin
+      authorityClass: $Enums.AuthorityClass
+      reviewStatus: $Enums.ReviewStatus
+      reviewedBy: string | null
+      reviewedAt: Date | null
+      courseCode: string | null
+      instructorName: string | null
+      lectureTitle: string | null
+      weekNumber: number | null
+      academicSession: string | null
+      r2Key: string
+      checksum: string
+      version: number
+      supersededById: string | null
+      indexedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["source"]>
+    composites: {}
+  }
+
+  type SourceGetPayload<S extends boolean | null | undefined | SourceDefaultArgs> = $Result.GetResult<Prisma.$SourcePayload, S>
+
+  type SourceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SourceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SourceCountAggregateInputType | true
+    }
+
+  export interface SourceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Source'], meta: { name: 'Source' } }
+    /**
+     * Find zero or one Source that matches the filter.
+     * @param {SourceFindUniqueArgs} args - Arguments to find a Source
+     * @example
+     * // Get one Source
+     * const source = await prisma.source.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SourceFindUniqueArgs>(args: SelectSubset<T, SourceFindUniqueArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Source that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SourceFindUniqueOrThrowArgs} args - Arguments to find a Source
+     * @example
+     * // Get one Source
+     * const source = await prisma.source.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SourceFindUniqueOrThrowArgs>(args: SelectSubset<T, SourceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Source that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceFindFirstArgs} args - Arguments to find a Source
+     * @example
+     * // Get one Source
+     * const source = await prisma.source.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SourceFindFirstArgs>(args?: SelectSubset<T, SourceFindFirstArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Source that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceFindFirstOrThrowArgs} args - Arguments to find a Source
+     * @example
+     * // Get one Source
+     * const source = await prisma.source.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SourceFindFirstOrThrowArgs>(args?: SelectSubset<T, SourceFindFirstOrThrowArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Sources that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Sources
+     * const sources = await prisma.source.findMany()
+     * 
+     * // Get first 10 Sources
+     * const sources = await prisma.source.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sourceWithIdOnly = await prisma.source.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SourceFindManyArgs>(args?: SelectSubset<T, SourceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Source.
+     * @param {SourceCreateArgs} args - Arguments to create a Source.
+     * @example
+     * // Create one Source
+     * const Source = await prisma.source.create({
+     *   data: {
+     *     // ... data to create a Source
+     *   }
+     * })
+     * 
+     */
+    create<T extends SourceCreateArgs>(args: SelectSubset<T, SourceCreateArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Sources.
+     * @param {SourceCreateManyArgs} args - Arguments to create many Sources.
+     * @example
+     * // Create many Sources
+     * const source = await prisma.source.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SourceCreateManyArgs>(args?: SelectSubset<T, SourceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Sources and returns the data saved in the database.
+     * @param {SourceCreateManyAndReturnArgs} args - Arguments to create many Sources.
+     * @example
+     * // Create many Sources
+     * const source = await prisma.source.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Sources and only return the `id`
+     * const sourceWithIdOnly = await prisma.source.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SourceCreateManyAndReturnArgs>(args?: SelectSubset<T, SourceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Source.
+     * @param {SourceDeleteArgs} args - Arguments to delete one Source.
+     * @example
+     * // Delete one Source
+     * const Source = await prisma.source.delete({
+     *   where: {
+     *     // ... filter to delete one Source
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SourceDeleteArgs>(args: SelectSubset<T, SourceDeleteArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Source.
+     * @param {SourceUpdateArgs} args - Arguments to update one Source.
+     * @example
+     * // Update one Source
+     * const source = await prisma.source.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SourceUpdateArgs>(args: SelectSubset<T, SourceUpdateArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Sources.
+     * @param {SourceDeleteManyArgs} args - Arguments to filter Sources to delete.
+     * @example
+     * // Delete a few Sources
+     * const { count } = await prisma.source.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SourceDeleteManyArgs>(args?: SelectSubset<T, SourceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Sources.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Sources
+     * const source = await prisma.source.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SourceUpdateManyArgs>(args: SelectSubset<T, SourceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Sources and returns the data updated in the database.
+     * @param {SourceUpdateManyAndReturnArgs} args - Arguments to update many Sources.
+     * @example
+     * // Update many Sources
+     * const source = await prisma.source.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Sources and only return the `id`
+     * const sourceWithIdOnly = await prisma.source.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SourceUpdateManyAndReturnArgs>(args: SelectSubset<T, SourceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Source.
+     * @param {SourceUpsertArgs} args - Arguments to update or create a Source.
+     * @example
+     * // Update or create a Source
+     * const source = await prisma.source.upsert({
+     *   create: {
+     *     // ... data to create a Source
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Source we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SourceUpsertArgs>(args: SelectSubset<T, SourceUpsertArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Sources.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceCountArgs} args - Arguments to filter Sources to count.
+     * @example
+     * // Count the number of Sources
+     * const count = await prisma.source.count({
+     *   where: {
+     *     // ... the filter for the Sources we want to count
+     *   }
+     * })
+    **/
+    count<T extends SourceCountArgs>(
+      args?: Subset<T, SourceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SourceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Source.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SourceAggregateArgs>(args: Subset<T, SourceAggregateArgs>): Prisma.PrismaPromise<GetSourceAggregateType<T>>
+
+    /**
+     * Group by Source.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SourceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SourceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SourceGroupByArgs['orderBy'] }
+        : { orderBy?: SourceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SourceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSourceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Source model
+   */
+  readonly fields: SourceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Source.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SourceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    owner<T extends Source$ownerArgs<ExtArgs> = {}>(args?: Subset<T, Source$ownerArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    provenance<T extends Source$provenanceArgs<ExtArgs> = {}>(args?: Subset<T, Source$provenanceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Source model
+   */
+  interface SourceFieldRefs {
+    readonly id: FieldRef<"Source", 'String'>
+    readonly ownerId: FieldRef<"Source", 'String'>
+    readonly title: FieldRef<"Source", 'String'>
+    readonly origin: FieldRef<"Source", 'SourceOrigin'>
+    readonly authorityClass: FieldRef<"Source", 'AuthorityClass'>
+    readonly reviewStatus: FieldRef<"Source", 'ReviewStatus'>
+    readonly reviewedBy: FieldRef<"Source", 'String'>
+    readonly reviewedAt: FieldRef<"Source", 'DateTime'>
+    readonly courseCode: FieldRef<"Source", 'String'>
+    readonly instructorName: FieldRef<"Source", 'String'>
+    readonly lectureTitle: FieldRef<"Source", 'String'>
+    readonly weekNumber: FieldRef<"Source", 'Int'>
+    readonly academicSession: FieldRef<"Source", 'String'>
+    readonly r2Key: FieldRef<"Source", 'String'>
+    readonly checksum: FieldRef<"Source", 'String'>
+    readonly version: FieldRef<"Source", 'Int'>
+    readonly supersededById: FieldRef<"Source", 'String'>
+    readonly indexedAt: FieldRef<"Source", 'DateTime'>
+    readonly createdAt: FieldRef<"Source", 'DateTime'>
+    readonly updatedAt: FieldRef<"Source", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Source findUnique
+   */
+  export type SourceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter, which Source to fetch.
+     */
+    where: SourceWhereUniqueInput
+  }
+
+  /**
+   * Source findUniqueOrThrow
+   */
+  export type SourceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter, which Source to fetch.
+     */
+    where: SourceWhereUniqueInput
+  }
+
+  /**
+   * Source findFirst
+   */
+  export type SourceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter, which Source to fetch.
+     */
+    where?: SourceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sources to fetch.
+     */
+    orderBy?: SourceOrderByWithRelationInput | SourceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Sources.
+     */
+    cursor?: SourceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sources from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sources.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sources.
+     */
+    distinct?: SourceScalarFieldEnum | SourceScalarFieldEnum[]
+  }
+
+  /**
+   * Source findFirstOrThrow
+   */
+  export type SourceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter, which Source to fetch.
+     */
+    where?: SourceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sources to fetch.
+     */
+    orderBy?: SourceOrderByWithRelationInput | SourceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Sources.
+     */
+    cursor?: SourceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sources from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sources.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sources.
+     */
+    distinct?: SourceScalarFieldEnum | SourceScalarFieldEnum[]
+  }
+
+  /**
+   * Source findMany
+   */
+  export type SourceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter, which Sources to fetch.
+     */
+    where?: SourceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Sources to fetch.
+     */
+    orderBy?: SourceOrderByWithRelationInput | SourceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Sources.
+     */
+    cursor?: SourceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Sources from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Sources.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Sources.
+     */
+    distinct?: SourceScalarFieldEnum | SourceScalarFieldEnum[]
+  }
+
+  /**
+   * Source create
+   */
+  export type SourceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Source.
+     */
+    data: XOR<SourceCreateInput, SourceUncheckedCreateInput>
+  }
+
+  /**
+   * Source createMany
+   */
+  export type SourceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Sources.
+     */
+    data: SourceCreateManyInput | SourceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Source createManyAndReturn
+   */
+  export type SourceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * The data used to create many Sources.
+     */
+    data: SourceCreateManyInput | SourceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Source update
+   */
+  export type SourceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Source.
+     */
+    data: XOR<SourceUpdateInput, SourceUncheckedUpdateInput>
+    /**
+     * Choose, which Source to update.
+     */
+    where: SourceWhereUniqueInput
+  }
+
+  /**
+   * Source updateMany
+   */
+  export type SourceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Sources.
+     */
+    data: XOR<SourceUpdateManyMutationInput, SourceUncheckedUpdateManyInput>
+    /**
+     * Filter which Sources to update
+     */
+    where?: SourceWhereInput
+    /**
+     * Limit how many Sources to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Source updateManyAndReturn
+   */
+  export type SourceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * The data used to update Sources.
+     */
+    data: XOR<SourceUpdateManyMutationInput, SourceUncheckedUpdateManyInput>
+    /**
+     * Filter which Sources to update
+     */
+    where?: SourceWhereInput
+    /**
+     * Limit how many Sources to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Source upsert
+   */
+  export type SourceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Source to update in case it exists.
+     */
+    where: SourceWhereUniqueInput
+    /**
+     * In case the Source found by the `where` argument doesn't exist, create a new Source with this data.
+     */
+    create: XOR<SourceCreateInput, SourceUncheckedCreateInput>
+    /**
+     * In case the Source was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SourceUpdateInput, SourceUncheckedUpdateInput>
+  }
+
+  /**
+   * Source delete
+   */
+  export type SourceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    /**
+     * Filter which Source to delete.
+     */
+    where: SourceWhereUniqueInput
+  }
+
+  /**
+   * Source deleteMany
+   */
+  export type SourceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Sources to delete
+     */
+    where?: SourceWhereInput
+    /**
+     * Limit how many Sources to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Source.owner
+   */
+  export type Source$ownerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Source.provenance
+   */
+  export type Source$provenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    where?: ResponseProvenanceWhereInput
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    cursor?: ResponseProvenanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
+   * Source without action
+   */
+  export type SourceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ResponseProvenance
+   */
+
+  export type AggregateResponseProvenance = {
+    _count: ResponseProvenanceCountAggregateOutputType | null
+    _avg: ResponseProvenanceAvgAggregateOutputType | null
+    _sum: ResponseProvenanceSumAggregateOutputType | null
+    _min: ResponseProvenanceMinAggregateOutputType | null
+    _max: ResponseProvenanceMaxAggregateOutputType | null
+  }
+
+  export type ResponseProvenanceAvgAggregateOutputType = {
+    overlapScore: number | null
+  }
+
+  export type ResponseProvenanceSumAggregateOutputType = {
+    overlapScore: number | null
+  }
+
+  export type ResponseProvenanceMinAggregateOutputType = {
+    id: string | null
+    generationId: string | null
+    sectionPath: string | null
+    claim: string | null
+    authorityClass: $Enums.AuthorityClass | null
+    sourceId: string | null
+    chunkRef: string | null
+    supportingQuote: string | null
+    verification: $Enums.VerificationStatus | null
+    overlapScore: number | null
+    conflictGroupId: string | null
+    userVisibleLabel: string | null
+    createdAt: Date | null
+    messageId: string | null
+  }
+
+  export type ResponseProvenanceMaxAggregateOutputType = {
+    id: string | null
+    generationId: string | null
+    sectionPath: string | null
+    claim: string | null
+    authorityClass: $Enums.AuthorityClass | null
+    sourceId: string | null
+    chunkRef: string | null
+    supportingQuote: string | null
+    verification: $Enums.VerificationStatus | null
+    overlapScore: number | null
+    conflictGroupId: string | null
+    userVisibleLabel: string | null
+    createdAt: Date | null
+    messageId: string | null
+  }
+
+  export type ResponseProvenanceCountAggregateOutputType = {
+    id: number
+    generationId: number
+    sectionPath: number
+    claim: number
+    authorityClass: number
+    sourceId: number
+    chunkRef: number
+    supportingQuote: number
+    verification: number
+    overlapScore: number
+    conflictGroupId: number
+    userVisibleLabel: number
+    createdAt: number
+    messageId: number
+    _all: number
+  }
+
+
+  export type ResponseProvenanceAvgAggregateInputType = {
+    overlapScore?: true
+  }
+
+  export type ResponseProvenanceSumAggregateInputType = {
+    overlapScore?: true
+  }
+
+  export type ResponseProvenanceMinAggregateInputType = {
+    id?: true
+    generationId?: true
+    sectionPath?: true
+    claim?: true
+    authorityClass?: true
+    sourceId?: true
+    chunkRef?: true
+    supportingQuote?: true
+    verification?: true
+    overlapScore?: true
+    conflictGroupId?: true
+    userVisibleLabel?: true
+    createdAt?: true
+    messageId?: true
+  }
+
+  export type ResponseProvenanceMaxAggregateInputType = {
+    id?: true
+    generationId?: true
+    sectionPath?: true
+    claim?: true
+    authorityClass?: true
+    sourceId?: true
+    chunkRef?: true
+    supportingQuote?: true
+    verification?: true
+    overlapScore?: true
+    conflictGroupId?: true
+    userVisibleLabel?: true
+    createdAt?: true
+    messageId?: true
+  }
+
+  export type ResponseProvenanceCountAggregateInputType = {
+    id?: true
+    generationId?: true
+    sectionPath?: true
+    claim?: true
+    authorityClass?: true
+    sourceId?: true
+    chunkRef?: true
+    supportingQuote?: true
+    verification?: true
+    overlapScore?: true
+    conflictGroupId?: true
+    userVisibleLabel?: true
+    createdAt?: true
+    messageId?: true
+    _all?: true
+  }
+
+  export type ResponseProvenanceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResponseProvenance to aggregate.
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseProvenances to fetch.
+     */
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ResponseProvenanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseProvenances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseProvenances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ResponseProvenances
+    **/
+    _count?: true | ResponseProvenanceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ResponseProvenanceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ResponseProvenanceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ResponseProvenanceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ResponseProvenanceMaxAggregateInputType
+  }
+
+  export type GetResponseProvenanceAggregateType<T extends ResponseProvenanceAggregateArgs> = {
+        [P in keyof T & keyof AggregateResponseProvenance]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateResponseProvenance[P]>
+      : GetScalarType<T[P], AggregateResponseProvenance[P]>
+  }
+
+
+
+
+  export type ResponseProvenanceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResponseProvenanceWhereInput
+    orderBy?: ResponseProvenanceOrderByWithAggregationInput | ResponseProvenanceOrderByWithAggregationInput[]
+    by: ResponseProvenanceScalarFieldEnum[] | ResponseProvenanceScalarFieldEnum
+    having?: ResponseProvenanceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ResponseProvenanceCountAggregateInputType | true
+    _avg?: ResponseProvenanceAvgAggregateInputType
+    _sum?: ResponseProvenanceSumAggregateInputType
+    _min?: ResponseProvenanceMinAggregateInputType
+    _max?: ResponseProvenanceMaxAggregateInputType
+  }
+
+  export type ResponseProvenanceGroupByOutputType = {
+    id: string
+    generationId: string
+    sectionPath: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId: string | null
+    chunkRef: string | null
+    supportingQuote: string | null
+    verification: $Enums.VerificationStatus
+    overlapScore: number | null
+    conflictGroupId: string | null
+    userVisibleLabel: string
+    createdAt: Date
+    messageId: string | null
+    _count: ResponseProvenanceCountAggregateOutputType | null
+    _avg: ResponseProvenanceAvgAggregateOutputType | null
+    _sum: ResponseProvenanceSumAggregateOutputType | null
+    _min: ResponseProvenanceMinAggregateOutputType | null
+    _max: ResponseProvenanceMaxAggregateOutputType | null
+  }
+
+  type GetResponseProvenanceGroupByPayload<T extends ResponseProvenanceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ResponseProvenanceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ResponseProvenanceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ResponseProvenanceGroupByOutputType[P]>
+            : GetScalarType<T[P], ResponseProvenanceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ResponseProvenanceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    generationId?: boolean
+    sectionPath?: boolean
+    claim?: boolean
+    authorityClass?: boolean
+    sourceId?: boolean
+    chunkRef?: boolean
+    supportingQuote?: boolean
+    verification?: boolean
+    overlapScore?: boolean
+    conflictGroupId?: boolean
+    userVisibleLabel?: boolean
+    createdAt?: boolean
+    messageId?: boolean
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }, ExtArgs["result"]["responseProvenance"]>
+
+  export type ResponseProvenanceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    generationId?: boolean
+    sectionPath?: boolean
+    claim?: boolean
+    authorityClass?: boolean
+    sourceId?: boolean
+    chunkRef?: boolean
+    supportingQuote?: boolean
+    verification?: boolean
+    overlapScore?: boolean
+    conflictGroupId?: boolean
+    userVisibleLabel?: boolean
+    createdAt?: boolean
+    messageId?: boolean
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }, ExtArgs["result"]["responseProvenance"]>
+
+  export type ResponseProvenanceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    generationId?: boolean
+    sectionPath?: boolean
+    claim?: boolean
+    authorityClass?: boolean
+    sourceId?: boolean
+    chunkRef?: boolean
+    supportingQuote?: boolean
+    verification?: boolean
+    overlapScore?: boolean
+    conflictGroupId?: boolean
+    userVisibleLabel?: boolean
+    createdAt?: boolean
+    messageId?: boolean
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }, ExtArgs["result"]["responseProvenance"]>
+
+  export type ResponseProvenanceSelectScalar = {
+    id?: boolean
+    generationId?: boolean
+    sectionPath?: boolean
+    claim?: boolean
+    authorityClass?: boolean
+    sourceId?: boolean
+    chunkRef?: boolean
+    supportingQuote?: boolean
+    verification?: boolean
+    overlapScore?: boolean
+    conflictGroupId?: boolean
+    userVisibleLabel?: boolean
+    createdAt?: boolean
+    messageId?: boolean
+  }
+
+  export type ResponseProvenanceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "generationId" | "sectionPath" | "claim" | "authorityClass" | "sourceId" | "chunkRef" | "supportingQuote" | "verification" | "overlapScore" | "conflictGroupId" | "userVisibleLabel" | "createdAt" | "messageId", ExtArgs["result"]["responseProvenance"]>
+  export type ResponseProvenanceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }
+  export type ResponseProvenanceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }
+  export type ResponseProvenanceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    generation?: boolean | GenerationDefaultArgs<ExtArgs>
+    source?: boolean | ResponseProvenance$sourceArgs<ExtArgs>
+    message?: boolean | ResponseProvenance$messageArgs<ExtArgs>
+  }
+
+  export type $ResponseProvenancePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ResponseProvenance"
+    objects: {
+      generation: Prisma.$GenerationPayload<ExtArgs>
+      source: Prisma.$SourcePayload<ExtArgs> | null
+      message: Prisma.$MessagePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      generationId: string
+      sectionPath: string | null
+      claim: string
+      authorityClass: $Enums.AuthorityClass
+      sourceId: string | null
+      chunkRef: string | null
+      supportingQuote: string | null
+      verification: $Enums.VerificationStatus
+      overlapScore: number | null
+      conflictGroupId: string | null
+      userVisibleLabel: string
+      createdAt: Date
+      messageId: string | null
+    }, ExtArgs["result"]["responseProvenance"]>
+    composites: {}
+  }
+
+  type ResponseProvenanceGetPayload<S extends boolean | null | undefined | ResponseProvenanceDefaultArgs> = $Result.GetResult<Prisma.$ResponseProvenancePayload, S>
+
+  type ResponseProvenanceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ResponseProvenanceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ResponseProvenanceCountAggregateInputType | true
+    }
+
+  export interface ResponseProvenanceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ResponseProvenance'], meta: { name: 'ResponseProvenance' } }
+    /**
+     * Find zero or one ResponseProvenance that matches the filter.
+     * @param {ResponseProvenanceFindUniqueArgs} args - Arguments to find a ResponseProvenance
+     * @example
+     * // Get one ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ResponseProvenanceFindUniqueArgs>(args: SelectSubset<T, ResponseProvenanceFindUniqueArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ResponseProvenance that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ResponseProvenanceFindUniqueOrThrowArgs} args - Arguments to find a ResponseProvenance
+     * @example
+     * // Get one ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ResponseProvenanceFindUniqueOrThrowArgs>(args: SelectSubset<T, ResponseProvenanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResponseProvenance that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceFindFirstArgs} args - Arguments to find a ResponseProvenance
+     * @example
+     * // Get one ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ResponseProvenanceFindFirstArgs>(args?: SelectSubset<T, ResponseProvenanceFindFirstArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ResponseProvenance that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceFindFirstOrThrowArgs} args - Arguments to find a ResponseProvenance
+     * @example
+     * // Get one ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ResponseProvenanceFindFirstOrThrowArgs>(args?: SelectSubset<T, ResponseProvenanceFindFirstOrThrowArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ResponseProvenances that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ResponseProvenances
+     * const responseProvenances = await prisma.responseProvenance.findMany()
+     * 
+     * // Get first 10 ResponseProvenances
+     * const responseProvenances = await prisma.responseProvenance.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const responseProvenanceWithIdOnly = await prisma.responseProvenance.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ResponseProvenanceFindManyArgs>(args?: SelectSubset<T, ResponseProvenanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ResponseProvenance.
+     * @param {ResponseProvenanceCreateArgs} args - Arguments to create a ResponseProvenance.
+     * @example
+     * // Create one ResponseProvenance
+     * const ResponseProvenance = await prisma.responseProvenance.create({
+     *   data: {
+     *     // ... data to create a ResponseProvenance
+     *   }
+     * })
+     * 
+     */
+    create<T extends ResponseProvenanceCreateArgs>(args: SelectSubset<T, ResponseProvenanceCreateArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ResponseProvenances.
+     * @param {ResponseProvenanceCreateManyArgs} args - Arguments to create many ResponseProvenances.
+     * @example
+     * // Create many ResponseProvenances
+     * const responseProvenance = await prisma.responseProvenance.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ResponseProvenanceCreateManyArgs>(args?: SelectSubset<T, ResponseProvenanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ResponseProvenances and returns the data saved in the database.
+     * @param {ResponseProvenanceCreateManyAndReturnArgs} args - Arguments to create many ResponseProvenances.
+     * @example
+     * // Create many ResponseProvenances
+     * const responseProvenance = await prisma.responseProvenance.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ResponseProvenances and only return the `id`
+     * const responseProvenanceWithIdOnly = await prisma.responseProvenance.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ResponseProvenanceCreateManyAndReturnArgs>(args?: SelectSubset<T, ResponseProvenanceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ResponseProvenance.
+     * @param {ResponseProvenanceDeleteArgs} args - Arguments to delete one ResponseProvenance.
+     * @example
+     * // Delete one ResponseProvenance
+     * const ResponseProvenance = await prisma.responseProvenance.delete({
+     *   where: {
+     *     // ... filter to delete one ResponseProvenance
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ResponseProvenanceDeleteArgs>(args: SelectSubset<T, ResponseProvenanceDeleteArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ResponseProvenance.
+     * @param {ResponseProvenanceUpdateArgs} args - Arguments to update one ResponseProvenance.
+     * @example
+     * // Update one ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ResponseProvenanceUpdateArgs>(args: SelectSubset<T, ResponseProvenanceUpdateArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ResponseProvenances.
+     * @param {ResponseProvenanceDeleteManyArgs} args - Arguments to filter ResponseProvenances to delete.
+     * @example
+     * // Delete a few ResponseProvenances
+     * const { count } = await prisma.responseProvenance.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ResponseProvenanceDeleteManyArgs>(args?: SelectSubset<T, ResponseProvenanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ResponseProvenances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ResponseProvenances
+     * const responseProvenance = await prisma.responseProvenance.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ResponseProvenanceUpdateManyArgs>(args: SelectSubset<T, ResponseProvenanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ResponseProvenances and returns the data updated in the database.
+     * @param {ResponseProvenanceUpdateManyAndReturnArgs} args - Arguments to update many ResponseProvenances.
+     * @example
+     * // Update many ResponseProvenances
+     * const responseProvenance = await prisma.responseProvenance.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ResponseProvenances and only return the `id`
+     * const responseProvenanceWithIdOnly = await prisma.responseProvenance.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ResponseProvenanceUpdateManyAndReturnArgs>(args: SelectSubset<T, ResponseProvenanceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ResponseProvenance.
+     * @param {ResponseProvenanceUpsertArgs} args - Arguments to update or create a ResponseProvenance.
+     * @example
+     * // Update or create a ResponseProvenance
+     * const responseProvenance = await prisma.responseProvenance.upsert({
+     *   create: {
+     *     // ... data to create a ResponseProvenance
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ResponseProvenance we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ResponseProvenanceUpsertArgs>(args: SelectSubset<T, ResponseProvenanceUpsertArgs<ExtArgs>>): Prisma__ResponseProvenanceClient<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ResponseProvenances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceCountArgs} args - Arguments to filter ResponseProvenances to count.
+     * @example
+     * // Count the number of ResponseProvenances
+     * const count = await prisma.responseProvenance.count({
+     *   where: {
+     *     // ... the filter for the ResponseProvenances we want to count
+     *   }
+     * })
+    **/
+    count<T extends ResponseProvenanceCountArgs>(
+      args?: Subset<T, ResponseProvenanceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ResponseProvenanceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ResponseProvenance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ResponseProvenanceAggregateArgs>(args: Subset<T, ResponseProvenanceAggregateArgs>): Prisma.PrismaPromise<GetResponseProvenanceAggregateType<T>>
+
+    /**
+     * Group by ResponseProvenance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResponseProvenanceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ResponseProvenanceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ResponseProvenanceGroupByArgs['orderBy'] }
+        : { orderBy?: ResponseProvenanceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ResponseProvenanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetResponseProvenanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ResponseProvenance model
+   */
+  readonly fields: ResponseProvenanceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ResponseProvenance.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ResponseProvenanceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    generation<T extends GenerationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, GenerationDefaultArgs<ExtArgs>>): Prisma__GenerationClient<$Result.GetResult<Prisma.$GenerationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    source<T extends ResponseProvenance$sourceArgs<ExtArgs> = {}>(args?: Subset<T, ResponseProvenance$sourceArgs<ExtArgs>>): Prisma__SourceClient<$Result.GetResult<Prisma.$SourcePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    message<T extends ResponseProvenance$messageArgs<ExtArgs> = {}>(args?: Subset<T, ResponseProvenance$messageArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ResponseProvenance model
+   */
+  interface ResponseProvenanceFieldRefs {
+    readonly id: FieldRef<"ResponseProvenance", 'String'>
+    readonly generationId: FieldRef<"ResponseProvenance", 'String'>
+    readonly sectionPath: FieldRef<"ResponseProvenance", 'String'>
+    readonly claim: FieldRef<"ResponseProvenance", 'String'>
+    readonly authorityClass: FieldRef<"ResponseProvenance", 'AuthorityClass'>
+    readonly sourceId: FieldRef<"ResponseProvenance", 'String'>
+    readonly chunkRef: FieldRef<"ResponseProvenance", 'String'>
+    readonly supportingQuote: FieldRef<"ResponseProvenance", 'String'>
+    readonly verification: FieldRef<"ResponseProvenance", 'VerificationStatus'>
+    readonly overlapScore: FieldRef<"ResponseProvenance", 'Float'>
+    readonly conflictGroupId: FieldRef<"ResponseProvenance", 'String'>
+    readonly userVisibleLabel: FieldRef<"ResponseProvenance", 'String'>
+    readonly createdAt: FieldRef<"ResponseProvenance", 'DateTime'>
+    readonly messageId: FieldRef<"ResponseProvenance", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ResponseProvenance findUnique
+   */
+  export type ResponseProvenanceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter, which ResponseProvenance to fetch.
+     */
+    where: ResponseProvenanceWhereUniqueInput
+  }
+
+  /**
+   * ResponseProvenance findUniqueOrThrow
+   */
+  export type ResponseProvenanceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter, which ResponseProvenance to fetch.
+     */
+    where: ResponseProvenanceWhereUniqueInput
+  }
+
+  /**
+   * ResponseProvenance findFirst
+   */
+  export type ResponseProvenanceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter, which ResponseProvenance to fetch.
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseProvenances to fetch.
+     */
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResponseProvenances.
+     */
+    cursor?: ResponseProvenanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseProvenances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseProvenances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseProvenances.
+     */
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseProvenance findFirstOrThrow
+   */
+  export type ResponseProvenanceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter, which ResponseProvenance to fetch.
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseProvenances to fetch.
+     */
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResponseProvenances.
+     */
+    cursor?: ResponseProvenanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseProvenances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseProvenances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseProvenances.
+     */
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseProvenance findMany
+   */
+  export type ResponseProvenanceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter, which ResponseProvenances to fetch.
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResponseProvenances to fetch.
+     */
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ResponseProvenances.
+     */
+    cursor?: ResponseProvenanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResponseProvenances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResponseProvenances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResponseProvenances.
+     */
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
+   * ResponseProvenance create
+   */
+  export type ResponseProvenanceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ResponseProvenance.
+     */
+    data: XOR<ResponseProvenanceCreateInput, ResponseProvenanceUncheckedCreateInput>
+  }
+
+  /**
+   * ResponseProvenance createMany
+   */
+  export type ResponseProvenanceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ResponseProvenances.
+     */
+    data: ResponseProvenanceCreateManyInput | ResponseProvenanceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ResponseProvenance createManyAndReturn
+   */
+  export type ResponseProvenanceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * The data used to create many ResponseProvenances.
+     */
+    data: ResponseProvenanceCreateManyInput | ResponseProvenanceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ResponseProvenance update
+   */
+  export type ResponseProvenanceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ResponseProvenance.
+     */
+    data: XOR<ResponseProvenanceUpdateInput, ResponseProvenanceUncheckedUpdateInput>
+    /**
+     * Choose, which ResponseProvenance to update.
+     */
+    where: ResponseProvenanceWhereUniqueInput
+  }
+
+  /**
+   * ResponseProvenance updateMany
+   */
+  export type ResponseProvenanceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ResponseProvenances.
+     */
+    data: XOR<ResponseProvenanceUpdateManyMutationInput, ResponseProvenanceUncheckedUpdateManyInput>
+    /**
+     * Filter which ResponseProvenances to update
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * Limit how many ResponseProvenances to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResponseProvenance updateManyAndReturn
+   */
+  export type ResponseProvenanceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * The data used to update ResponseProvenances.
+     */
+    data: XOR<ResponseProvenanceUpdateManyMutationInput, ResponseProvenanceUncheckedUpdateManyInput>
+    /**
+     * Filter which ResponseProvenances to update
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * Limit how many ResponseProvenances to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ResponseProvenance upsert
+   */
+  export type ResponseProvenanceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ResponseProvenance to update in case it exists.
+     */
+    where: ResponseProvenanceWhereUniqueInput
+    /**
+     * In case the ResponseProvenance found by the `where` argument doesn't exist, create a new ResponseProvenance with this data.
+     */
+    create: XOR<ResponseProvenanceCreateInput, ResponseProvenanceUncheckedCreateInput>
+    /**
+     * In case the ResponseProvenance was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ResponseProvenanceUpdateInput, ResponseProvenanceUncheckedUpdateInput>
+  }
+
+  /**
+   * ResponseProvenance delete
+   */
+  export type ResponseProvenanceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    /**
+     * Filter which ResponseProvenance to delete.
+     */
+    where: ResponseProvenanceWhereUniqueInput
+  }
+
+  /**
+   * ResponseProvenance deleteMany
+   */
+  export type ResponseProvenanceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResponseProvenances to delete
+     */
+    where?: ResponseProvenanceWhereInput
+    /**
+     * Limit how many ResponseProvenances to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ResponseProvenance.source
+   */
+  export type ResponseProvenance$sourceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Source
+     */
+    select?: SourceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Source
+     */
+    omit?: SourceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SourceInclude<ExtArgs> | null
+    where?: SourceWhereInput
+  }
+
+  /**
+   * ResponseProvenance.message
+   */
+  export type ResponseProvenance$messageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    where?: MessageWhereInput
+  }
+
+  /**
+   * ResponseProvenance without action
+   */
+  export type ResponseProvenanceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DemandSignal
+   */
+
+  export type AggregateDemandSignal = {
+    _count: DemandSignalCountAggregateOutputType | null
+    _min: DemandSignalMinAggregateOutputType | null
+    _max: DemandSignalMaxAggregateOutputType | null
+  }
+
+  export type DemandSignalMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type DemandSignalMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    reason: string | null
+    createdAt: Date | null
+  }
+
+  export type DemandSignalCountAggregateOutputType = {
+    id: number
+    userId: number
+    reason: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type DemandSignalMinAggregateInputType = {
+    id?: true
+    userId?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type DemandSignalMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    reason?: true
+    createdAt?: true
+  }
+
+  export type DemandSignalCountAggregateInputType = {
+    id?: true
+    userId?: true
+    reason?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type DemandSignalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DemandSignal to aggregate.
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemandSignals to fetch.
+     */
+    orderBy?: DemandSignalOrderByWithRelationInput | DemandSignalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DemandSignalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemandSignals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemandSignals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DemandSignals
+    **/
+    _count?: true | DemandSignalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DemandSignalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DemandSignalMaxAggregateInputType
+  }
+
+  export type GetDemandSignalAggregateType<T extends DemandSignalAggregateArgs> = {
+        [P in keyof T & keyof AggregateDemandSignal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDemandSignal[P]>
+      : GetScalarType<T[P], AggregateDemandSignal[P]>
+  }
+
+
+
+
+  export type DemandSignalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DemandSignalWhereInput
+    orderBy?: DemandSignalOrderByWithAggregationInput | DemandSignalOrderByWithAggregationInput[]
+    by: DemandSignalScalarFieldEnum[] | DemandSignalScalarFieldEnum
+    having?: DemandSignalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DemandSignalCountAggregateInputType | true
+    _min?: DemandSignalMinAggregateInputType
+    _max?: DemandSignalMaxAggregateInputType
+  }
+
+  export type DemandSignalGroupByOutputType = {
+    id: string
+    userId: string | null
+    reason: string
+    createdAt: Date
+    _count: DemandSignalCountAggregateOutputType | null
+    _min: DemandSignalMinAggregateOutputType | null
+    _max: DemandSignalMaxAggregateOutputType | null
+  }
+
+  type GetDemandSignalGroupByPayload<T extends DemandSignalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DemandSignalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DemandSignalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DemandSignalGroupByOutputType[P]>
+            : GetScalarType<T[P], DemandSignalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DemandSignalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["demandSignal"]>
+
+  export type DemandSignalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["demandSignal"]>
+
+  export type DemandSignalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["demandSignal"]>
+
+  export type DemandSignalSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    reason?: boolean
+    createdAt?: boolean
+  }
+
+  export type DemandSignalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "reason" | "createdAt", ExtArgs["result"]["demandSignal"]>
+
+  export type $DemandSignalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DemandSignal"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string | null
+      reason: string
+      createdAt: Date
+    }, ExtArgs["result"]["demandSignal"]>
+    composites: {}
+  }
+
+  type DemandSignalGetPayload<S extends boolean | null | undefined | DemandSignalDefaultArgs> = $Result.GetResult<Prisma.$DemandSignalPayload, S>
+
+  type DemandSignalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DemandSignalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DemandSignalCountAggregateInputType | true
+    }
+
+  export interface DemandSignalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DemandSignal'], meta: { name: 'DemandSignal' } }
+    /**
+     * Find zero or one DemandSignal that matches the filter.
+     * @param {DemandSignalFindUniqueArgs} args - Arguments to find a DemandSignal
+     * @example
+     * // Get one DemandSignal
+     * const demandSignal = await prisma.demandSignal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DemandSignalFindUniqueArgs>(args: SelectSubset<T, DemandSignalFindUniqueArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DemandSignal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DemandSignalFindUniqueOrThrowArgs} args - Arguments to find a DemandSignal
+     * @example
+     * // Get one DemandSignal
+     * const demandSignal = await prisma.demandSignal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DemandSignalFindUniqueOrThrowArgs>(args: SelectSubset<T, DemandSignalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DemandSignal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalFindFirstArgs} args - Arguments to find a DemandSignal
+     * @example
+     * // Get one DemandSignal
+     * const demandSignal = await prisma.demandSignal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DemandSignalFindFirstArgs>(args?: SelectSubset<T, DemandSignalFindFirstArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DemandSignal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalFindFirstOrThrowArgs} args - Arguments to find a DemandSignal
+     * @example
+     * // Get one DemandSignal
+     * const demandSignal = await prisma.demandSignal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DemandSignalFindFirstOrThrowArgs>(args?: SelectSubset<T, DemandSignalFindFirstOrThrowArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DemandSignals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DemandSignals
+     * const demandSignals = await prisma.demandSignal.findMany()
+     * 
+     * // Get first 10 DemandSignals
+     * const demandSignals = await prisma.demandSignal.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const demandSignalWithIdOnly = await prisma.demandSignal.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DemandSignalFindManyArgs>(args?: SelectSubset<T, DemandSignalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DemandSignal.
+     * @param {DemandSignalCreateArgs} args - Arguments to create a DemandSignal.
+     * @example
+     * // Create one DemandSignal
+     * const DemandSignal = await prisma.demandSignal.create({
+     *   data: {
+     *     // ... data to create a DemandSignal
+     *   }
+     * })
+     * 
+     */
+    create<T extends DemandSignalCreateArgs>(args: SelectSubset<T, DemandSignalCreateArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DemandSignals.
+     * @param {DemandSignalCreateManyArgs} args - Arguments to create many DemandSignals.
+     * @example
+     * // Create many DemandSignals
+     * const demandSignal = await prisma.demandSignal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DemandSignalCreateManyArgs>(args?: SelectSubset<T, DemandSignalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DemandSignals and returns the data saved in the database.
+     * @param {DemandSignalCreateManyAndReturnArgs} args - Arguments to create many DemandSignals.
+     * @example
+     * // Create many DemandSignals
+     * const demandSignal = await prisma.demandSignal.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DemandSignals and only return the `id`
+     * const demandSignalWithIdOnly = await prisma.demandSignal.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DemandSignalCreateManyAndReturnArgs>(args?: SelectSubset<T, DemandSignalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DemandSignal.
+     * @param {DemandSignalDeleteArgs} args - Arguments to delete one DemandSignal.
+     * @example
+     * // Delete one DemandSignal
+     * const DemandSignal = await prisma.demandSignal.delete({
+     *   where: {
+     *     // ... filter to delete one DemandSignal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DemandSignalDeleteArgs>(args: SelectSubset<T, DemandSignalDeleteArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DemandSignal.
+     * @param {DemandSignalUpdateArgs} args - Arguments to update one DemandSignal.
+     * @example
+     * // Update one DemandSignal
+     * const demandSignal = await prisma.demandSignal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DemandSignalUpdateArgs>(args: SelectSubset<T, DemandSignalUpdateArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DemandSignals.
+     * @param {DemandSignalDeleteManyArgs} args - Arguments to filter DemandSignals to delete.
+     * @example
+     * // Delete a few DemandSignals
+     * const { count } = await prisma.demandSignal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DemandSignalDeleteManyArgs>(args?: SelectSubset<T, DemandSignalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DemandSignals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DemandSignals
+     * const demandSignal = await prisma.demandSignal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DemandSignalUpdateManyArgs>(args: SelectSubset<T, DemandSignalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DemandSignals and returns the data updated in the database.
+     * @param {DemandSignalUpdateManyAndReturnArgs} args - Arguments to update many DemandSignals.
+     * @example
+     * // Update many DemandSignals
+     * const demandSignal = await prisma.demandSignal.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DemandSignals and only return the `id`
+     * const demandSignalWithIdOnly = await prisma.demandSignal.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DemandSignalUpdateManyAndReturnArgs>(args: SelectSubset<T, DemandSignalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DemandSignal.
+     * @param {DemandSignalUpsertArgs} args - Arguments to update or create a DemandSignal.
+     * @example
+     * // Update or create a DemandSignal
+     * const demandSignal = await prisma.demandSignal.upsert({
+     *   create: {
+     *     // ... data to create a DemandSignal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DemandSignal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DemandSignalUpsertArgs>(args: SelectSubset<T, DemandSignalUpsertArgs<ExtArgs>>): Prisma__DemandSignalClient<$Result.GetResult<Prisma.$DemandSignalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DemandSignals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalCountArgs} args - Arguments to filter DemandSignals to count.
+     * @example
+     * // Count the number of DemandSignals
+     * const count = await prisma.demandSignal.count({
+     *   where: {
+     *     // ... the filter for the DemandSignals we want to count
+     *   }
+     * })
+    **/
+    count<T extends DemandSignalCountArgs>(
+      args?: Subset<T, DemandSignalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DemandSignalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DemandSignal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DemandSignalAggregateArgs>(args: Subset<T, DemandSignalAggregateArgs>): Prisma.PrismaPromise<GetDemandSignalAggregateType<T>>
+
+    /**
+     * Group by DemandSignal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DemandSignalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DemandSignalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DemandSignalGroupByArgs['orderBy'] }
+        : { orderBy?: DemandSignalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DemandSignalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDemandSignalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DemandSignal model
+   */
+  readonly fields: DemandSignalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DemandSignal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DemandSignalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DemandSignal model
+   */
+  interface DemandSignalFieldRefs {
+    readonly id: FieldRef<"DemandSignal", 'String'>
+    readonly userId: FieldRef<"DemandSignal", 'String'>
+    readonly reason: FieldRef<"DemandSignal", 'String'>
+    readonly createdAt: FieldRef<"DemandSignal", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DemandSignal findUnique
+   */
+  export type DemandSignalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter, which DemandSignal to fetch.
+     */
+    where: DemandSignalWhereUniqueInput
+  }
+
+  /**
+   * DemandSignal findUniqueOrThrow
+   */
+  export type DemandSignalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter, which DemandSignal to fetch.
+     */
+    where: DemandSignalWhereUniqueInput
+  }
+
+  /**
+   * DemandSignal findFirst
+   */
+  export type DemandSignalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter, which DemandSignal to fetch.
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemandSignals to fetch.
+     */
+    orderBy?: DemandSignalOrderByWithRelationInput | DemandSignalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DemandSignals.
+     */
+    cursor?: DemandSignalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemandSignals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemandSignals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DemandSignals.
+     */
+    distinct?: DemandSignalScalarFieldEnum | DemandSignalScalarFieldEnum[]
+  }
+
+  /**
+   * DemandSignal findFirstOrThrow
+   */
+  export type DemandSignalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter, which DemandSignal to fetch.
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemandSignals to fetch.
+     */
+    orderBy?: DemandSignalOrderByWithRelationInput | DemandSignalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DemandSignals.
+     */
+    cursor?: DemandSignalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemandSignals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemandSignals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DemandSignals.
+     */
+    distinct?: DemandSignalScalarFieldEnum | DemandSignalScalarFieldEnum[]
+  }
+
+  /**
+   * DemandSignal findMany
+   */
+  export type DemandSignalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter, which DemandSignals to fetch.
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DemandSignals to fetch.
+     */
+    orderBy?: DemandSignalOrderByWithRelationInput | DemandSignalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DemandSignals.
+     */
+    cursor?: DemandSignalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DemandSignals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DemandSignals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DemandSignals.
+     */
+    distinct?: DemandSignalScalarFieldEnum | DemandSignalScalarFieldEnum[]
+  }
+
+  /**
+   * DemandSignal create
+   */
+  export type DemandSignalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * The data needed to create a DemandSignal.
+     */
+    data: XOR<DemandSignalCreateInput, DemandSignalUncheckedCreateInput>
+  }
+
+  /**
+   * DemandSignal createMany
+   */
+  export type DemandSignalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DemandSignals.
+     */
+    data: DemandSignalCreateManyInput | DemandSignalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DemandSignal createManyAndReturn
+   */
+  export type DemandSignalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * The data used to create many DemandSignals.
+     */
+    data: DemandSignalCreateManyInput | DemandSignalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DemandSignal update
+   */
+  export type DemandSignalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * The data needed to update a DemandSignal.
+     */
+    data: XOR<DemandSignalUpdateInput, DemandSignalUncheckedUpdateInput>
+    /**
+     * Choose, which DemandSignal to update.
+     */
+    where: DemandSignalWhereUniqueInput
+  }
+
+  /**
+   * DemandSignal updateMany
+   */
+  export type DemandSignalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DemandSignals.
+     */
+    data: XOR<DemandSignalUpdateManyMutationInput, DemandSignalUncheckedUpdateManyInput>
+    /**
+     * Filter which DemandSignals to update
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * Limit how many DemandSignals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DemandSignal updateManyAndReturn
+   */
+  export type DemandSignalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * The data used to update DemandSignals.
+     */
+    data: XOR<DemandSignalUpdateManyMutationInput, DemandSignalUncheckedUpdateManyInput>
+    /**
+     * Filter which DemandSignals to update
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * Limit how many DemandSignals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DemandSignal upsert
+   */
+  export type DemandSignalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * The filter to search for the DemandSignal to update in case it exists.
+     */
+    where: DemandSignalWhereUniqueInput
+    /**
+     * In case the DemandSignal found by the `where` argument doesn't exist, create a new DemandSignal with this data.
+     */
+    create: XOR<DemandSignalCreateInput, DemandSignalUncheckedCreateInput>
+    /**
+     * In case the DemandSignal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DemandSignalUpdateInput, DemandSignalUncheckedUpdateInput>
+  }
+
+  /**
+   * DemandSignal delete
+   */
+  export type DemandSignalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
+    /**
+     * Filter which DemandSignal to delete.
+     */
+    where: DemandSignalWhereUniqueInput
+  }
+
+  /**
+   * DemandSignal deleteMany
+   */
+  export type DemandSignalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DemandSignals to delete
+     */
+    where?: DemandSignalWhereInput
+    /**
+     * Limit how many DemandSignals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DemandSignal without action
+   */
+  export type DemandSignalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DemandSignal
+     */
+    select?: DemandSignalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DemandSignal
+     */
+    omit?: DemandSignalOmit<ExtArgs> | null
   }
 
 
@@ -9391,6 +13842,2325 @@ export namespace Prisma {
 
 
   /**
+   * Model Conversation
+   */
+
+  export type AggregateConversation = {
+    _count: ConversationCountAggregateOutputType | null
+    _min: ConversationMinAggregateOutputType | null
+    _max: ConversationMaxAggregateOutputType | null
+  }
+
+  export type ConversationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    courseCode: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    title: string | null
+    courseCode: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ConversationCountAggregateOutputType = {
+    id: number
+    userId: number
+    title: number
+    courseCode: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ConversationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    courseCode?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    courseCode?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ConversationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    title?: true
+    courseCode?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ConversationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Conversation to aggregate.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Conversations
+    **/
+    _count?: true | ConversationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ConversationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ConversationMaxAggregateInputType
+  }
+
+  export type GetConversationAggregateType<T extends ConversationAggregateArgs> = {
+        [P in keyof T & keyof AggregateConversation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateConversation[P]>
+      : GetScalarType<T[P], AggregateConversation[P]>
+  }
+
+
+
+
+  export type ConversationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ConversationWhereInput
+    orderBy?: ConversationOrderByWithAggregationInput | ConversationOrderByWithAggregationInput[]
+    by: ConversationScalarFieldEnum[] | ConversationScalarFieldEnum
+    having?: ConversationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ConversationCountAggregateInputType | true
+    _min?: ConversationMinAggregateInputType
+    _max?: ConversationMaxAggregateInputType
+  }
+
+  export type ConversationGroupByOutputType = {
+    id: string
+    userId: string
+    title: string | null
+    courseCode: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ConversationCountAggregateOutputType | null
+    _min: ConversationMinAggregateOutputType | null
+    _max: ConversationMaxAggregateOutputType | null
+  }
+
+  type GetConversationGroupByPayload<T extends ConversationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ConversationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ConversationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ConversationGroupByOutputType[P]>
+            : GetScalarType<T[P], ConversationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ConversationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    courseCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversation"]>
+
+  export type ConversationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    courseCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversation"]>
+
+  export type ConversationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    courseCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["conversation"]>
+
+  export type ConversationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    title?: boolean
+    courseCode?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ConversationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "title" | "courseCode" | "createdAt" | "updatedAt", ExtArgs["result"]["conversation"]>
+  export type ConversationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    messages?: boolean | Conversation$messagesArgs<ExtArgs>
+    _count?: boolean | ConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ConversationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ConversationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ConversationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Conversation"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      messages: Prisma.$MessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      title: string | null
+      courseCode: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["conversation"]>
+    composites: {}
+  }
+
+  type ConversationGetPayload<S extends boolean | null | undefined | ConversationDefaultArgs> = $Result.GetResult<Prisma.$ConversationPayload, S>
+
+  type ConversationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ConversationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ConversationCountAggregateInputType | true
+    }
+
+  export interface ConversationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Conversation'], meta: { name: 'Conversation' } }
+    /**
+     * Find zero or one Conversation that matches the filter.
+     * @param {ConversationFindUniqueArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ConversationFindUniqueArgs>(args: SelectSubset<T, ConversationFindUniqueArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Conversation that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ConversationFindUniqueOrThrowArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ConversationFindUniqueOrThrowArgs>(args: SelectSubset<T, ConversationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Conversation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindFirstArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ConversationFindFirstArgs>(args?: SelectSubset<T, ConversationFindFirstArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Conversation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindFirstOrThrowArgs} args - Arguments to find a Conversation
+     * @example
+     * // Get one Conversation
+     * const conversation = await prisma.conversation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ConversationFindFirstOrThrowArgs>(args?: SelectSubset<T, ConversationFindFirstOrThrowArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Conversations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Conversations
+     * const conversations = await prisma.conversation.findMany()
+     * 
+     * // Get first 10 Conversations
+     * const conversations = await prisma.conversation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const conversationWithIdOnly = await prisma.conversation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ConversationFindManyArgs>(args?: SelectSubset<T, ConversationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Conversation.
+     * @param {ConversationCreateArgs} args - Arguments to create a Conversation.
+     * @example
+     * // Create one Conversation
+     * const Conversation = await prisma.conversation.create({
+     *   data: {
+     *     // ... data to create a Conversation
+     *   }
+     * })
+     * 
+     */
+    create<T extends ConversationCreateArgs>(args: SelectSubset<T, ConversationCreateArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Conversations.
+     * @param {ConversationCreateManyArgs} args - Arguments to create many Conversations.
+     * @example
+     * // Create many Conversations
+     * const conversation = await prisma.conversation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ConversationCreateManyArgs>(args?: SelectSubset<T, ConversationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Conversations and returns the data saved in the database.
+     * @param {ConversationCreateManyAndReturnArgs} args - Arguments to create many Conversations.
+     * @example
+     * // Create many Conversations
+     * const conversation = await prisma.conversation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Conversations and only return the `id`
+     * const conversationWithIdOnly = await prisma.conversation.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ConversationCreateManyAndReturnArgs>(args?: SelectSubset<T, ConversationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Conversation.
+     * @param {ConversationDeleteArgs} args - Arguments to delete one Conversation.
+     * @example
+     * // Delete one Conversation
+     * const Conversation = await prisma.conversation.delete({
+     *   where: {
+     *     // ... filter to delete one Conversation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ConversationDeleteArgs>(args: SelectSubset<T, ConversationDeleteArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Conversation.
+     * @param {ConversationUpdateArgs} args - Arguments to update one Conversation.
+     * @example
+     * // Update one Conversation
+     * const conversation = await prisma.conversation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ConversationUpdateArgs>(args: SelectSubset<T, ConversationUpdateArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Conversations.
+     * @param {ConversationDeleteManyArgs} args - Arguments to filter Conversations to delete.
+     * @example
+     * // Delete a few Conversations
+     * const { count } = await prisma.conversation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ConversationDeleteManyArgs>(args?: SelectSubset<T, ConversationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Conversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Conversations
+     * const conversation = await prisma.conversation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ConversationUpdateManyArgs>(args: SelectSubset<T, ConversationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Conversations and returns the data updated in the database.
+     * @param {ConversationUpdateManyAndReturnArgs} args - Arguments to update many Conversations.
+     * @example
+     * // Update many Conversations
+     * const conversation = await prisma.conversation.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Conversations and only return the `id`
+     * const conversationWithIdOnly = await prisma.conversation.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ConversationUpdateManyAndReturnArgs>(args: SelectSubset<T, ConversationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Conversation.
+     * @param {ConversationUpsertArgs} args - Arguments to update or create a Conversation.
+     * @example
+     * // Update or create a Conversation
+     * const conversation = await prisma.conversation.upsert({
+     *   create: {
+     *     // ... data to create a Conversation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Conversation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ConversationUpsertArgs>(args: SelectSubset<T, ConversationUpsertArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Conversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationCountArgs} args - Arguments to filter Conversations to count.
+     * @example
+     * // Count the number of Conversations
+     * const count = await prisma.conversation.count({
+     *   where: {
+     *     // ... the filter for the Conversations we want to count
+     *   }
+     * })
+    **/
+    count<T extends ConversationCountArgs>(
+      args?: Subset<T, ConversationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ConversationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Conversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ConversationAggregateArgs>(args: Subset<T, ConversationAggregateArgs>): Prisma.PrismaPromise<GetConversationAggregateType<T>>
+
+    /**
+     * Group by Conversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ConversationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ConversationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ConversationGroupByArgs['orderBy'] }
+        : { orderBy?: ConversationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ConversationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetConversationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Conversation model
+   */
+  readonly fields: ConversationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Conversation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ConversationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    messages<T extends Conversation$messagesArgs<ExtArgs> = {}>(args?: Subset<T, Conversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Conversation model
+   */
+  interface ConversationFieldRefs {
+    readonly id: FieldRef<"Conversation", 'String'>
+    readonly userId: FieldRef<"Conversation", 'String'>
+    readonly title: FieldRef<"Conversation", 'String'>
+    readonly courseCode: FieldRef<"Conversation", 'String'>
+    readonly createdAt: FieldRef<"Conversation", 'DateTime'>
+    readonly updatedAt: FieldRef<"Conversation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Conversation findUnique
+   */
+  export type ConversationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation findUniqueOrThrow
+   */
+  export type ConversationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation findFirst
+   */
+  export type ConversationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Conversations.
+     */
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation findFirstOrThrow
+   */
+  export type ConversationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversation to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Conversations.
+     */
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation findMany
+   */
+  export type ConversationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which Conversations to fetch.
+     */
+    where?: ConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Conversations to fetch.
+     */
+    orderBy?: ConversationOrderByWithRelationInput | ConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Conversations.
+     */
+    cursor?: ConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Conversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Conversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Conversations.
+     */
+    distinct?: ConversationScalarFieldEnum | ConversationScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation create
+   */
+  export type ConversationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Conversation.
+     */
+    data: XOR<ConversationCreateInput, ConversationUncheckedCreateInput>
+  }
+
+  /**
+   * Conversation createMany
+   */
+  export type ConversationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Conversations.
+     */
+    data: ConversationCreateManyInput | ConversationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Conversation createManyAndReturn
+   */
+  export type ConversationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Conversations.
+     */
+    data: ConversationCreateManyInput | ConversationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Conversation update
+   */
+  export type ConversationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Conversation.
+     */
+    data: XOR<ConversationUpdateInput, ConversationUncheckedUpdateInput>
+    /**
+     * Choose, which Conversation to update.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation updateMany
+   */
+  export type ConversationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Conversations.
+     */
+    data: XOR<ConversationUpdateManyMutationInput, ConversationUncheckedUpdateManyInput>
+    /**
+     * Filter which Conversations to update
+     */
+    where?: ConversationWhereInput
+    /**
+     * Limit how many Conversations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Conversation updateManyAndReturn
+   */
+  export type ConversationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * The data used to update Conversations.
+     */
+    data: XOR<ConversationUpdateManyMutationInput, ConversationUncheckedUpdateManyInput>
+    /**
+     * Filter which Conversations to update
+     */
+    where?: ConversationWhereInput
+    /**
+     * Limit how many Conversations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Conversation upsert
+   */
+  export type ConversationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Conversation to update in case it exists.
+     */
+    where: ConversationWhereUniqueInput
+    /**
+     * In case the Conversation found by the `where` argument doesn't exist, create a new Conversation with this data.
+     */
+    create: XOR<ConversationCreateInput, ConversationUncheckedCreateInput>
+    /**
+     * In case the Conversation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ConversationUpdateInput, ConversationUncheckedUpdateInput>
+  }
+
+  /**
+   * Conversation delete
+   */
+  export type ConversationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+    /**
+     * Filter which Conversation to delete.
+     */
+    where: ConversationWhereUniqueInput
+  }
+
+  /**
+   * Conversation deleteMany
+   */
+  export type ConversationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Conversations to delete
+     */
+    where?: ConversationWhereInput
+    /**
+     * Limit how many Conversations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Conversation.messages
+   */
+  export type Conversation$messagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    where?: MessageWhereInput
+    orderBy?: MessageOrderByWithRelationInput | MessageOrderByWithRelationInput[]
+    cursor?: MessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Conversation without action
+   */
+  export type ConversationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Conversation
+     */
+    select?: ConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Conversation
+     */
+    omit?: ConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ConversationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Message
+   */
+
+  export type AggregateMessage = {
+    _count: MessageCountAggregateOutputType | null
+    _avg: MessageAvgAggregateOutputType | null
+    _sum: MessageSumAggregateOutputType | null
+    _min: MessageMinAggregateOutputType | null
+    _max: MessageMaxAggregateOutputType | null
+  }
+
+  export type MessageAvgAggregateOutputType = {
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
+  }
+
+  export type MessageSumAggregateOutputType = {
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
+  }
+
+  export type MessageMinAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    role: string | null
+    content: string | null
+    status: $Enums.Status | null
+    evidenceState: string | null
+    modelId: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
+    createdAt: Date | null
+  }
+
+  export type MessageMaxAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    role: string | null
+    content: string | null
+    status: $Enums.Status | null
+    evidenceState: string | null
+    modelId: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
+    createdAt: Date | null
+  }
+
+  export type MessageCountAggregateOutputType = {
+    id: number
+    conversationId: number
+    role: number
+    content: number
+    status: number
+    evidenceState: number
+    modelId: number
+    inputTokens: number
+    outputTokens: number
+    costUsd: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MessageAvgAggregateInputType = {
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
+  }
+
+  export type MessageSumAggregateInputType = {
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
+  }
+
+  export type MessageMinAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    status?: true
+    evidenceState?: true
+    modelId?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
+    createdAt?: true
+  }
+
+  export type MessageMaxAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    status?: true
+    evidenceState?: true
+    modelId?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
+    createdAt?: true
+  }
+
+  export type MessageCountAggregateInputType = {
+    id?: true
+    conversationId?: true
+    role?: true
+    content?: true
+    status?: true
+    evidenceState?: true
+    modelId?: true
+    inputTokens?: true
+    outputTokens?: true
+    costUsd?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Message to aggregate.
+     */
+    where?: MessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Messages to fetch.
+     */
+    orderBy?: MessageOrderByWithRelationInput | MessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Messages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Messages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Messages
+    **/
+    _count?: true | MessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MessageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MessageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MessageMaxAggregateInputType
+  }
+
+  export type GetMessageAggregateType<T extends MessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMessage[P]>
+      : GetScalarType<T[P], AggregateMessage[P]>
+  }
+
+
+
+
+  export type MessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MessageWhereInput
+    orderBy?: MessageOrderByWithAggregationInput | MessageOrderByWithAggregationInput[]
+    by: MessageScalarFieldEnum[] | MessageScalarFieldEnum
+    having?: MessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MessageCountAggregateInputType | true
+    _avg?: MessageAvgAggregateInputType
+    _sum?: MessageSumAggregateInputType
+    _min?: MessageMinAggregateInputType
+    _max?: MessageMaxAggregateInputType
+  }
+
+  export type MessageGroupByOutputType = {
+    id: string
+    conversationId: string
+    role: string
+    content: string
+    status: $Enums.Status
+    evidenceState: string | null
+    modelId: string | null
+    inputTokens: number | null
+    outputTokens: number | null
+    costUsd: Decimal | null
+    createdAt: Date
+    _count: MessageCountAggregateOutputType | null
+    _avg: MessageAvgAggregateOutputType | null
+    _sum: MessageSumAggregateOutputType | null
+    _min: MessageMinAggregateOutputType | null
+    _max: MessageMaxAggregateOutputType | null
+  }
+
+  type GetMessageGroupByPayload<T extends MessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MessageGroupByOutputType[P]>
+            : GetScalarType<T[P], MessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    status?: boolean
+    evidenceState?: boolean
+    modelId?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
+    createdAt?: boolean
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+    provenance?: boolean | Message$provenanceArgs<ExtArgs>
+    _count?: boolean | MessageCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["message"]>
+
+  export type MessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    status?: boolean
+    evidenceState?: boolean
+    modelId?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
+    createdAt?: boolean
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["message"]>
+
+  export type MessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    status?: boolean
+    evidenceState?: boolean
+    modelId?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
+    createdAt?: boolean
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["message"]>
+
+  export type MessageSelectScalar = {
+    id?: boolean
+    conversationId?: boolean
+    role?: boolean
+    content?: boolean
+    status?: boolean
+    evidenceState?: boolean
+    modelId?: boolean
+    inputTokens?: boolean
+    outputTokens?: boolean
+    costUsd?: boolean
+    createdAt?: boolean
+  }
+
+  export type MessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "conversationId" | "role" | "content" | "status" | "evidenceState" | "modelId" | "inputTokens" | "outputTokens" | "costUsd" | "createdAt", ExtArgs["result"]["message"]>
+  export type MessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+    provenance?: boolean | Message$provenanceArgs<ExtArgs>
+    _count?: boolean | MessageCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type MessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }
+  export type MessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | ConversationDefaultArgs<ExtArgs>
+  }
+
+  export type $MessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Message"
+    objects: {
+      conversation: Prisma.$ConversationPayload<ExtArgs>
+      provenance: Prisma.$ResponseProvenancePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      conversationId: string
+      role: string
+      content: string
+      status: $Enums.Status
+      evidenceState: string | null
+      modelId: string | null
+      inputTokens: number | null
+      outputTokens: number | null
+      costUsd: Prisma.Decimal | null
+      createdAt: Date
+    }, ExtArgs["result"]["message"]>
+    composites: {}
+  }
+
+  type MessageGetPayload<S extends boolean | null | undefined | MessageDefaultArgs> = $Result.GetResult<Prisma.$MessagePayload, S>
+
+  type MessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MessageCountAggregateInputType | true
+    }
+
+  export interface MessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Message'], meta: { name: 'Message' } }
+    /**
+     * Find zero or one Message that matches the filter.
+     * @param {MessageFindUniqueArgs} args - Arguments to find a Message
+     * @example
+     * // Get one Message
+     * const message = await prisma.message.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MessageFindUniqueArgs>(args: SelectSubset<T, MessageFindUniqueArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Message that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MessageFindUniqueOrThrowArgs} args - Arguments to find a Message
+     * @example
+     * // Get one Message
+     * const message = await prisma.message.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MessageFindUniqueOrThrowArgs>(args: SelectSubset<T, MessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Message that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageFindFirstArgs} args - Arguments to find a Message
+     * @example
+     * // Get one Message
+     * const message = await prisma.message.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MessageFindFirstArgs>(args?: SelectSubset<T, MessageFindFirstArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Message that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageFindFirstOrThrowArgs} args - Arguments to find a Message
+     * @example
+     * // Get one Message
+     * const message = await prisma.message.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MessageFindFirstOrThrowArgs>(args?: SelectSubset<T, MessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Messages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Messages
+     * const messages = await prisma.message.findMany()
+     * 
+     * // Get first 10 Messages
+     * const messages = await prisma.message.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const messageWithIdOnly = await prisma.message.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MessageFindManyArgs>(args?: SelectSubset<T, MessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Message.
+     * @param {MessageCreateArgs} args - Arguments to create a Message.
+     * @example
+     * // Create one Message
+     * const Message = await prisma.message.create({
+     *   data: {
+     *     // ... data to create a Message
+     *   }
+     * })
+     * 
+     */
+    create<T extends MessageCreateArgs>(args: SelectSubset<T, MessageCreateArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Messages.
+     * @param {MessageCreateManyArgs} args - Arguments to create many Messages.
+     * @example
+     * // Create many Messages
+     * const message = await prisma.message.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MessageCreateManyArgs>(args?: SelectSubset<T, MessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Messages and returns the data saved in the database.
+     * @param {MessageCreateManyAndReturnArgs} args - Arguments to create many Messages.
+     * @example
+     * // Create many Messages
+     * const message = await prisma.message.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Messages and only return the `id`
+     * const messageWithIdOnly = await prisma.message.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MessageCreateManyAndReturnArgs>(args?: SelectSubset<T, MessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Message.
+     * @param {MessageDeleteArgs} args - Arguments to delete one Message.
+     * @example
+     * // Delete one Message
+     * const Message = await prisma.message.delete({
+     *   where: {
+     *     // ... filter to delete one Message
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MessageDeleteArgs>(args: SelectSubset<T, MessageDeleteArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Message.
+     * @param {MessageUpdateArgs} args - Arguments to update one Message.
+     * @example
+     * // Update one Message
+     * const message = await prisma.message.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MessageUpdateArgs>(args: SelectSubset<T, MessageUpdateArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Messages.
+     * @param {MessageDeleteManyArgs} args - Arguments to filter Messages to delete.
+     * @example
+     * // Delete a few Messages
+     * const { count } = await prisma.message.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MessageDeleteManyArgs>(args?: SelectSubset<T, MessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Messages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Messages
+     * const message = await prisma.message.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MessageUpdateManyArgs>(args: SelectSubset<T, MessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Messages and returns the data updated in the database.
+     * @param {MessageUpdateManyAndReturnArgs} args - Arguments to update many Messages.
+     * @example
+     * // Update many Messages
+     * const message = await prisma.message.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Messages and only return the `id`
+     * const messageWithIdOnly = await prisma.message.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MessageUpdateManyAndReturnArgs>(args: SelectSubset<T, MessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Message.
+     * @param {MessageUpsertArgs} args - Arguments to update or create a Message.
+     * @example
+     * // Update or create a Message
+     * const message = await prisma.message.upsert({
+     *   create: {
+     *     // ... data to create a Message
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Message we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MessageUpsertArgs>(args: SelectSubset<T, MessageUpsertArgs<ExtArgs>>): Prisma__MessageClient<$Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Messages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageCountArgs} args - Arguments to filter Messages to count.
+     * @example
+     * // Count the number of Messages
+     * const count = await prisma.message.count({
+     *   where: {
+     *     // ... the filter for the Messages we want to count
+     *   }
+     * })
+    **/
+    count<T extends MessageCountArgs>(
+      args?: Subset<T, MessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Message.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MessageAggregateArgs>(args: Subset<T, MessageAggregateArgs>): Prisma.PrismaPromise<GetMessageAggregateType<T>>
+
+    /**
+     * Group by Message.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MessageGroupByArgs['orderBy'] }
+        : { orderBy?: MessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Message model
+   */
+  readonly fields: MessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Message.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    conversation<T extends ConversationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ConversationDefaultArgs<ExtArgs>>): Prisma__ConversationClient<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    provenance<T extends Message$provenanceArgs<ExtArgs> = {}>(args?: Subset<T, Message$provenanceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResponseProvenancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Message model
+   */
+  interface MessageFieldRefs {
+    readonly id: FieldRef<"Message", 'String'>
+    readonly conversationId: FieldRef<"Message", 'String'>
+    readonly role: FieldRef<"Message", 'String'>
+    readonly content: FieldRef<"Message", 'String'>
+    readonly status: FieldRef<"Message", 'Status'>
+    readonly evidenceState: FieldRef<"Message", 'String'>
+    readonly modelId: FieldRef<"Message", 'String'>
+    readonly inputTokens: FieldRef<"Message", 'Int'>
+    readonly outputTokens: FieldRef<"Message", 'Int'>
+    readonly costUsd: FieldRef<"Message", 'Decimal'>
+    readonly createdAt: FieldRef<"Message", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Message findUnique
+   */
+  export type MessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter, which Message to fetch.
+     */
+    where: MessageWhereUniqueInput
+  }
+
+  /**
+   * Message findUniqueOrThrow
+   */
+  export type MessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter, which Message to fetch.
+     */
+    where: MessageWhereUniqueInput
+  }
+
+  /**
+   * Message findFirst
+   */
+  export type MessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter, which Message to fetch.
+     */
+    where?: MessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Messages to fetch.
+     */
+    orderBy?: MessageOrderByWithRelationInput | MessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Messages.
+     */
+    cursor?: MessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Messages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Messages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Messages.
+     */
+    distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Message findFirstOrThrow
+   */
+  export type MessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter, which Message to fetch.
+     */
+    where?: MessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Messages to fetch.
+     */
+    orderBy?: MessageOrderByWithRelationInput | MessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Messages.
+     */
+    cursor?: MessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Messages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Messages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Messages.
+     */
+    distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Message findMany
+   */
+  export type MessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter, which Messages to fetch.
+     */
+    where?: MessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Messages to fetch.
+     */
+    orderBy?: MessageOrderByWithRelationInput | MessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Messages.
+     */
+    cursor?: MessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Messages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Messages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Messages.
+     */
+    distinct?: MessageScalarFieldEnum | MessageScalarFieldEnum[]
+  }
+
+  /**
+   * Message create
+   */
+  export type MessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Message.
+     */
+    data: XOR<MessageCreateInput, MessageUncheckedCreateInput>
+  }
+
+  /**
+   * Message createMany
+   */
+  export type MessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Messages.
+     */
+    data: MessageCreateManyInput | MessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Message createManyAndReturn
+   */
+  export type MessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * The data used to create many Messages.
+     */
+    data: MessageCreateManyInput | MessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Message update
+   */
+  export type MessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Message.
+     */
+    data: XOR<MessageUpdateInput, MessageUncheckedUpdateInput>
+    /**
+     * Choose, which Message to update.
+     */
+    where: MessageWhereUniqueInput
+  }
+
+  /**
+   * Message updateMany
+   */
+  export type MessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Messages.
+     */
+    data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyInput>
+    /**
+     * Filter which Messages to update
+     */
+    where?: MessageWhereInput
+    /**
+     * Limit how many Messages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Message updateManyAndReturn
+   */
+  export type MessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * The data used to update Messages.
+     */
+    data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyInput>
+    /**
+     * Filter which Messages to update
+     */
+    where?: MessageWhereInput
+    /**
+     * Limit how many Messages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Message upsert
+   */
+  export type MessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Message to update in case it exists.
+     */
+    where: MessageWhereUniqueInput
+    /**
+     * In case the Message found by the `where` argument doesn't exist, create a new Message with this data.
+     */
+    create: XOR<MessageCreateInput, MessageUncheckedCreateInput>
+    /**
+     * In case the Message was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MessageUpdateInput, MessageUncheckedUpdateInput>
+  }
+
+  /**
+   * Message delete
+   */
+  export type MessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+    /**
+     * Filter which Message to delete.
+     */
+    where: MessageWhereUniqueInput
+  }
+
+  /**
+   * Message deleteMany
+   */
+  export type MessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Messages to delete
+     */
+    where?: MessageWhereInput
+    /**
+     * Limit how many Messages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Message.provenance
+   */
+  export type Message$provenanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResponseProvenance
+     */
+    select?: ResponseProvenanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ResponseProvenance
+     */
+    omit?: ResponseProvenanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResponseProvenanceInclude<ExtArgs> | null
+    where?: ResponseProvenanceWhereInput
+    orderBy?: ResponseProvenanceOrderByWithRelationInput | ResponseProvenanceOrderByWithRelationInput[]
+    cursor?: ResponseProvenanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ResponseProvenanceScalarFieldEnum | ResponseProvenanceScalarFieldEnum[]
+  }
+
+  /**
+   * Message without action
+   */
+  export type MessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Message
+     */
+    select?: MessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Message
+     */
+    omit?: MessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MessageInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -9452,6 +16222,7 @@ export namespace Prisma {
   export const ConsentRecordScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
+    anonymousId: 'anonymousId',
     document: 'document',
     version: 'version',
     accepted: 'accepted',
@@ -9477,10 +16248,71 @@ export namespace Prisma {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     generatedContent: 'generatedContent',
-    status: 'status'
+    status: 'status',
+    modelId: 'modelId',
+    evidenceState: 'evidenceState',
+    inputTokens: 'inputTokens',
+    outputTokens: 'outputTokens',
+    costUsd: 'costUsd'
   };
 
   export type GenerationScalarFieldEnum = (typeof GenerationScalarFieldEnum)[keyof typeof GenerationScalarFieldEnum]
+
+
+  export const SourceScalarFieldEnum: {
+    id: 'id',
+    ownerId: 'ownerId',
+    title: 'title',
+    origin: 'origin',
+    authorityClass: 'authorityClass',
+    reviewStatus: 'reviewStatus',
+    reviewedBy: 'reviewedBy',
+    reviewedAt: 'reviewedAt',
+    courseCode: 'courseCode',
+    instructorName: 'instructorName',
+    lectureTitle: 'lectureTitle',
+    weekNumber: 'weekNumber',
+    academicSession: 'academicSession',
+    r2Key: 'r2Key',
+    checksum: 'checksum',
+    version: 'version',
+    supersededById: 'supersededById',
+    indexedAt: 'indexedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SourceScalarFieldEnum = (typeof SourceScalarFieldEnum)[keyof typeof SourceScalarFieldEnum]
+
+
+  export const ResponseProvenanceScalarFieldEnum: {
+    id: 'id',
+    generationId: 'generationId',
+    sectionPath: 'sectionPath',
+    claim: 'claim',
+    authorityClass: 'authorityClass',
+    sourceId: 'sourceId',
+    chunkRef: 'chunkRef',
+    supportingQuote: 'supportingQuote',
+    verification: 'verification',
+    overlapScore: 'overlapScore',
+    conflictGroupId: 'conflictGroupId',
+    userVisibleLabel: 'userVisibleLabel',
+    createdAt: 'createdAt',
+    messageId: 'messageId'
+  };
+
+  export type ResponseProvenanceScalarFieldEnum = (typeof ResponseProvenanceScalarFieldEnum)[keyof typeof ResponseProvenanceScalarFieldEnum]
+
+
+  export const DemandSignalScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    reason: 'reason',
+    createdAt: 'createdAt'
+  };
+
+  export type DemandSignalScalarFieldEnum = (typeof DemandSignalScalarFieldEnum)[keyof typeof DemandSignalScalarFieldEnum]
 
 
   export const WaitlistScalarFieldEnum: {
@@ -9503,6 +16335,35 @@ export namespace Prisma {
   };
 
   export type PDFTemplateScalarFieldEnum = (typeof PDFTemplateScalarFieldEnum)[keyof typeof PDFTemplateScalarFieldEnum]
+
+
+  export const ConversationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    title: 'title',
+    courseCode: 'courseCode',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ConversationScalarFieldEnum = (typeof ConversationScalarFieldEnum)[keyof typeof ConversationScalarFieldEnum]
+
+
+  export const MessageScalarFieldEnum: {
+    id: 'id',
+    conversationId: 'conversationId',
+    role: 'role',
+    content: 'content',
+    status: 'status',
+    evidenceState: 'evidenceState',
+    modelId: 'modelId',
+    inputTokens: 'inputTokens',
+    outputTokens: 'outputTokens',
+    costUsd: 'costUsd',
+    createdAt: 'createdAt'
+  };
+
+  export type MessageScalarFieldEnum = (typeof MessageScalarFieldEnum)[keyof typeof MessageScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -9684,6 +16545,76 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SourceOrigin'
+   */
+  export type EnumSourceOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceOrigin'>
+    
+
+
+  /**
+   * Reference to a field of type 'SourceOrigin[]'
+   */
+  export type ListEnumSourceOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SourceOrigin[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AuthorityClass'
+   */
+  export type EnumAuthorityClassFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthorityClass'>
+    
+
+
+  /**
+   * Reference to a field of type 'AuthorityClass[]'
+   */
+  export type ListEnumAuthorityClassFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuthorityClass[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReviewStatus'
+   */
+  export type EnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReviewStatus[]'
+   */
+  export type ListEnumReviewStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReviewStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'VerificationStatus'
+   */
+  export type EnumVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VerificationStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'VerificationStatus[]'
+   */
+  export type ListEnumVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VerificationStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -9778,6 +16709,8 @@ export namespace Prisma {
     generations?: GenerationListRelationFilter
     consents?: ConsentRecordListRelationFilter
     guardian?: XOR<GuardianConsentNullableScalarRelationFilter, GuardianConsentWhereInput> | null
+    sources?: SourceListRelationFilter
+    conversations?: ConversationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -9800,6 +16733,8 @@ export namespace Prisma {
     generations?: GenerationOrderByRelationAggregateInput
     consents?: ConsentRecordOrderByRelationAggregateInput
     guardian?: GuardianConsentOrderByWithRelationInput
+    sources?: SourceOrderByRelationAggregateInput
+    conversations?: ConversationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -9825,6 +16760,8 @@ export namespace Prisma {
     generations?: GenerationListRelationFilter
     consents?: ConsentRecordListRelationFilter
     guardian?: XOR<GuardianConsentNullableScalarRelationFilter, GuardianConsentWhereInput> | null
+    sources?: SourceListRelationFilter
+    conversations?: ConversationListRelationFilter
   }, "clerkId" | "email" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -9941,19 +16878,21 @@ export namespace Prisma {
     OR?: ConsentRecordWhereInput[]
     NOT?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
     id?: StringFilter<"ConsentRecord"> | string
-    userId?: StringFilter<"ConsentRecord"> | string
+    userId?: StringNullableFilter<"ConsentRecord"> | string | null
+    anonymousId?: StringNullableFilter<"ConsentRecord"> | string | null
     document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
     version?: StringFilter<"ConsentRecord"> | string
     accepted?: BoolFilter<"ConsentRecord"> | boolean
     acceptedAt?: DateTimeFilter<"ConsentRecord"> | Date | string
     ipHash?: StringNullableFilter<"ConsentRecord"> | string | null
     userAgent?: StringNullableFilter<"ConsentRecord"> | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
   export type ConsentRecordOrderByWithRelationInput = {
     id?: SortOrder
-    userId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    anonymousId?: SortOrderInput | SortOrder
     document?: SortOrder
     version?: SortOrder
     accepted?: SortOrder
@@ -9968,19 +16907,21 @@ export namespace Prisma {
     AND?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
     OR?: ConsentRecordWhereInput[]
     NOT?: ConsentRecordWhereInput | ConsentRecordWhereInput[]
-    userId?: StringFilter<"ConsentRecord"> | string
+    userId?: StringNullableFilter<"ConsentRecord"> | string | null
+    anonymousId?: StringNullableFilter<"ConsentRecord"> | string | null
     document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
     version?: StringFilter<"ConsentRecord"> | string
     accepted?: BoolFilter<"ConsentRecord"> | boolean
     acceptedAt?: DateTimeFilter<"ConsentRecord"> | Date | string
     ipHash?: StringNullableFilter<"ConsentRecord"> | string | null
     userAgent?: StringNullableFilter<"ConsentRecord"> | string | null
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }, "id">
 
   export type ConsentRecordOrderByWithAggregationInput = {
     id?: SortOrder
-    userId?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    anonymousId?: SortOrderInput | SortOrder
     document?: SortOrder
     version?: SortOrder
     accepted?: SortOrder
@@ -9997,7 +16938,8 @@ export namespace Prisma {
     OR?: ConsentRecordScalarWhereWithAggregatesInput[]
     NOT?: ConsentRecordScalarWhereWithAggregatesInput | ConsentRecordScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"ConsentRecord"> | string
-    userId?: StringWithAggregatesFilter<"ConsentRecord"> | string
+    userId?: StringNullableWithAggregatesFilter<"ConsentRecord"> | string | null
+    anonymousId?: StringNullableWithAggregatesFilter<"ConsentRecord"> | string | null
     document?: EnumConsentDocumentWithAggregatesFilter<"ConsentRecord"> | $Enums.ConsentDocument
     version?: StringWithAggregatesFilter<"ConsentRecord"> | string
     accepted?: BoolWithAggregatesFilter<"ConsentRecord"> | boolean
@@ -10024,7 +16966,13 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"Generation"> | Date | string | null
     generatedContent?: StringFilter<"Generation"> | string
     status?: EnumStatusFilter<"Generation"> | $Enums.Status
+    modelId?: StringNullableFilter<"Generation"> | string | null
+    evidenceState?: StringNullableFilter<"Generation"> | string | null
+    inputTokens?: IntNullableFilter<"Generation"> | number | null
+    outputTokens?: IntNullableFilter<"Generation"> | number | null
+    costUsd?: DecimalNullableFilter<"Generation"> | Decimal | DecimalJsLike | number | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    provenance?: ResponseProvenanceListRelationFilter
   }
 
   export type GenerationOrderByWithRelationInput = {
@@ -10042,7 +16990,13 @@ export namespace Prisma {
     updatedAt?: SortOrderInput | SortOrder
     generatedContent?: SortOrder
     status?: SortOrder
+    modelId?: SortOrderInput | SortOrder
+    evidenceState?: SortOrderInput | SortOrder
+    inputTokens?: SortOrderInput | SortOrder
+    outputTokens?: SortOrderInput | SortOrder
+    costUsd?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
+    provenance?: ResponseProvenanceOrderByRelationAggregateInput
   }
 
   export type GenerationWhereUniqueInput = Prisma.AtLeast<{
@@ -10063,7 +17017,13 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"Generation"> | Date | string | null
     generatedContent?: StringFilter<"Generation"> | string
     status?: EnumStatusFilter<"Generation"> | $Enums.Status
+    modelId?: StringNullableFilter<"Generation"> | string | null
+    evidenceState?: StringNullableFilter<"Generation"> | string | null
+    inputTokens?: IntNullableFilter<"Generation"> | number | null
+    outputTokens?: IntNullableFilter<"Generation"> | number | null
+    costUsd?: DecimalNullableFilter<"Generation"> | Decimal | DecimalJsLike | number | string | null
     user?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    provenance?: ResponseProvenanceListRelationFilter
   }, "id">
 
   export type GenerationOrderByWithAggregationInput = {
@@ -10081,6 +17041,11 @@ export namespace Prisma {
     updatedAt?: SortOrderInput | SortOrder
     generatedContent?: SortOrder
     status?: SortOrder
+    modelId?: SortOrderInput | SortOrder
+    evidenceState?: SortOrderInput | SortOrder
+    inputTokens?: SortOrderInput | SortOrder
+    outputTokens?: SortOrderInput | SortOrder
+    costUsd?: SortOrderInput | SortOrder
     _count?: GenerationCountOrderByAggregateInput
     _avg?: GenerationAvgOrderByAggregateInput
     _max?: GenerationMaxOrderByAggregateInput
@@ -10106,6 +17071,302 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableWithAggregatesFilter<"Generation"> | Date | string | null
     generatedContent?: StringWithAggregatesFilter<"Generation"> | string
     status?: EnumStatusWithAggregatesFilter<"Generation"> | $Enums.Status
+    modelId?: StringNullableWithAggregatesFilter<"Generation"> | string | null
+    evidenceState?: StringNullableWithAggregatesFilter<"Generation"> | string | null
+    inputTokens?: IntNullableWithAggregatesFilter<"Generation"> | number | null
+    outputTokens?: IntNullableWithAggregatesFilter<"Generation"> | number | null
+    costUsd?: DecimalNullableWithAggregatesFilter<"Generation"> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type SourceWhereInput = {
+    AND?: SourceWhereInput | SourceWhereInput[]
+    OR?: SourceWhereInput[]
+    NOT?: SourceWhereInput | SourceWhereInput[]
+    id?: StringFilter<"Source"> | string
+    ownerId?: StringNullableFilter<"Source"> | string | null
+    title?: StringFilter<"Source"> | string
+    origin?: EnumSourceOriginFilter<"Source"> | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFilter<"Source"> | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFilter<"Source"> | $Enums.ReviewStatus
+    reviewedBy?: StringNullableFilter<"Source"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    courseCode?: StringNullableFilter<"Source"> | string | null
+    instructorName?: StringNullableFilter<"Source"> | string | null
+    lectureTitle?: StringNullableFilter<"Source"> | string | null
+    weekNumber?: IntNullableFilter<"Source"> | number | null
+    academicSession?: StringNullableFilter<"Source"> | string | null
+    r2Key?: StringFilter<"Source"> | string
+    checksum?: StringFilter<"Source"> | string
+    version?: IntFilter<"Source"> | number
+    supersededById?: StringNullableFilter<"Source"> | string | null
+    indexedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    createdAt?: DateTimeFilter<"Source"> | Date | string
+    updatedAt?: DateTimeFilter<"Source"> | Date | string
+    owner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    provenance?: ResponseProvenanceListRelationFilter
+  }
+
+  export type SourceOrderByWithRelationInput = {
+    id?: SortOrder
+    ownerId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    origin?: SortOrder
+    authorityClass?: SortOrder
+    reviewStatus?: SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    courseCode?: SortOrderInput | SortOrder
+    instructorName?: SortOrderInput | SortOrder
+    lectureTitle?: SortOrderInput | SortOrder
+    weekNumber?: SortOrderInput | SortOrder
+    academicSession?: SortOrderInput | SortOrder
+    r2Key?: SortOrder
+    checksum?: SortOrder
+    version?: SortOrder
+    supersededById?: SortOrderInput | SortOrder
+    indexedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    owner?: UserOrderByWithRelationInput
+    provenance?: ResponseProvenanceOrderByRelationAggregateInput
+  }
+
+  export type SourceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    r2Key?: string
+    ownerId_checksum?: SourceOwnerIdChecksumCompoundUniqueInput
+    AND?: SourceWhereInput | SourceWhereInput[]
+    OR?: SourceWhereInput[]
+    NOT?: SourceWhereInput | SourceWhereInput[]
+    ownerId?: StringNullableFilter<"Source"> | string | null
+    title?: StringFilter<"Source"> | string
+    origin?: EnumSourceOriginFilter<"Source"> | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFilter<"Source"> | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFilter<"Source"> | $Enums.ReviewStatus
+    reviewedBy?: StringNullableFilter<"Source"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    courseCode?: StringNullableFilter<"Source"> | string | null
+    instructorName?: StringNullableFilter<"Source"> | string | null
+    lectureTitle?: StringNullableFilter<"Source"> | string | null
+    weekNumber?: IntNullableFilter<"Source"> | number | null
+    academicSession?: StringNullableFilter<"Source"> | string | null
+    checksum?: StringFilter<"Source"> | string
+    version?: IntFilter<"Source"> | number
+    supersededById?: StringNullableFilter<"Source"> | string | null
+    indexedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    createdAt?: DateTimeFilter<"Source"> | Date | string
+    updatedAt?: DateTimeFilter<"Source"> | Date | string
+    owner?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    provenance?: ResponseProvenanceListRelationFilter
+  }, "id" | "r2Key" | "ownerId_checksum">
+
+  export type SourceOrderByWithAggregationInput = {
+    id?: SortOrder
+    ownerId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    origin?: SortOrder
+    authorityClass?: SortOrder
+    reviewStatus?: SortOrder
+    reviewedBy?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    courseCode?: SortOrderInput | SortOrder
+    instructorName?: SortOrderInput | SortOrder
+    lectureTitle?: SortOrderInput | SortOrder
+    weekNumber?: SortOrderInput | SortOrder
+    academicSession?: SortOrderInput | SortOrder
+    r2Key?: SortOrder
+    checksum?: SortOrder
+    version?: SortOrder
+    supersededById?: SortOrderInput | SortOrder
+    indexedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SourceCountOrderByAggregateInput
+    _avg?: SourceAvgOrderByAggregateInput
+    _max?: SourceMaxOrderByAggregateInput
+    _min?: SourceMinOrderByAggregateInput
+    _sum?: SourceSumOrderByAggregateInput
+  }
+
+  export type SourceScalarWhereWithAggregatesInput = {
+    AND?: SourceScalarWhereWithAggregatesInput | SourceScalarWhereWithAggregatesInput[]
+    OR?: SourceScalarWhereWithAggregatesInput[]
+    NOT?: SourceScalarWhereWithAggregatesInput | SourceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Source"> | string
+    ownerId?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    title?: StringWithAggregatesFilter<"Source"> | string
+    origin?: EnumSourceOriginWithAggregatesFilter<"Source"> | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassWithAggregatesFilter<"Source"> | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusWithAggregatesFilter<"Source"> | $Enums.ReviewStatus
+    reviewedBy?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"Source"> | Date | string | null
+    courseCode?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    instructorName?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    lectureTitle?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    weekNumber?: IntNullableWithAggregatesFilter<"Source"> | number | null
+    academicSession?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    r2Key?: StringWithAggregatesFilter<"Source"> | string
+    checksum?: StringWithAggregatesFilter<"Source"> | string
+    version?: IntWithAggregatesFilter<"Source"> | number
+    supersededById?: StringNullableWithAggregatesFilter<"Source"> | string | null
+    indexedAt?: DateTimeNullableWithAggregatesFilter<"Source"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Source"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Source"> | Date | string
+  }
+
+  export type ResponseProvenanceWhereInput = {
+    AND?: ResponseProvenanceWhereInput | ResponseProvenanceWhereInput[]
+    OR?: ResponseProvenanceWhereInput[]
+    NOT?: ResponseProvenanceWhereInput | ResponseProvenanceWhereInput[]
+    id?: StringFilter<"ResponseProvenance"> | string
+    generationId?: UuidFilter<"ResponseProvenance"> | string
+    sectionPath?: StringNullableFilter<"ResponseProvenance"> | string | null
+    claim?: StringFilter<"ResponseProvenance"> | string
+    authorityClass?: EnumAuthorityClassFilter<"ResponseProvenance"> | $Enums.AuthorityClass
+    sourceId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    chunkRef?: StringNullableFilter<"ResponseProvenance"> | string | null
+    supportingQuote?: StringNullableFilter<"ResponseProvenance"> | string | null
+    verification?: EnumVerificationStatusFilter<"ResponseProvenance"> | $Enums.VerificationStatus
+    overlapScore?: FloatNullableFilter<"ResponseProvenance"> | number | null
+    conflictGroupId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    userVisibleLabel?: StringFilter<"ResponseProvenance"> | string
+    createdAt?: DateTimeFilter<"ResponseProvenance"> | Date | string
+    messageId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    generation?: XOR<GenerationScalarRelationFilter, GenerationWhereInput>
+    source?: XOR<SourceNullableScalarRelationFilter, SourceWhereInput> | null
+    message?: XOR<MessageNullableScalarRelationFilter, MessageWhereInput> | null
+  }
+
+  export type ResponseProvenanceOrderByWithRelationInput = {
+    id?: SortOrder
+    generationId?: SortOrder
+    sectionPath?: SortOrderInput | SortOrder
+    claim?: SortOrder
+    authorityClass?: SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    chunkRef?: SortOrderInput | SortOrder
+    supportingQuote?: SortOrderInput | SortOrder
+    verification?: SortOrder
+    overlapScore?: SortOrderInput | SortOrder
+    conflictGroupId?: SortOrderInput | SortOrder
+    userVisibleLabel?: SortOrder
+    createdAt?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    generation?: GenerationOrderByWithRelationInput
+    source?: SourceOrderByWithRelationInput
+    message?: MessageOrderByWithRelationInput
+  }
+
+  export type ResponseProvenanceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ResponseProvenanceWhereInput | ResponseProvenanceWhereInput[]
+    OR?: ResponseProvenanceWhereInput[]
+    NOT?: ResponseProvenanceWhereInput | ResponseProvenanceWhereInput[]
+    generationId?: UuidFilter<"ResponseProvenance"> | string
+    sectionPath?: StringNullableFilter<"ResponseProvenance"> | string | null
+    claim?: StringFilter<"ResponseProvenance"> | string
+    authorityClass?: EnumAuthorityClassFilter<"ResponseProvenance"> | $Enums.AuthorityClass
+    sourceId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    chunkRef?: StringNullableFilter<"ResponseProvenance"> | string | null
+    supportingQuote?: StringNullableFilter<"ResponseProvenance"> | string | null
+    verification?: EnumVerificationStatusFilter<"ResponseProvenance"> | $Enums.VerificationStatus
+    overlapScore?: FloatNullableFilter<"ResponseProvenance"> | number | null
+    conflictGroupId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    userVisibleLabel?: StringFilter<"ResponseProvenance"> | string
+    createdAt?: DateTimeFilter<"ResponseProvenance"> | Date | string
+    messageId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    generation?: XOR<GenerationScalarRelationFilter, GenerationWhereInput>
+    source?: XOR<SourceNullableScalarRelationFilter, SourceWhereInput> | null
+    message?: XOR<MessageNullableScalarRelationFilter, MessageWhereInput> | null
+  }, "id">
+
+  export type ResponseProvenanceOrderByWithAggregationInput = {
+    id?: SortOrder
+    generationId?: SortOrder
+    sectionPath?: SortOrderInput | SortOrder
+    claim?: SortOrder
+    authorityClass?: SortOrder
+    sourceId?: SortOrderInput | SortOrder
+    chunkRef?: SortOrderInput | SortOrder
+    supportingQuote?: SortOrderInput | SortOrder
+    verification?: SortOrder
+    overlapScore?: SortOrderInput | SortOrder
+    conflictGroupId?: SortOrderInput | SortOrder
+    userVisibleLabel?: SortOrder
+    createdAt?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    _count?: ResponseProvenanceCountOrderByAggregateInput
+    _avg?: ResponseProvenanceAvgOrderByAggregateInput
+    _max?: ResponseProvenanceMaxOrderByAggregateInput
+    _min?: ResponseProvenanceMinOrderByAggregateInput
+    _sum?: ResponseProvenanceSumOrderByAggregateInput
+  }
+
+  export type ResponseProvenanceScalarWhereWithAggregatesInput = {
+    AND?: ResponseProvenanceScalarWhereWithAggregatesInput | ResponseProvenanceScalarWhereWithAggregatesInput[]
+    OR?: ResponseProvenanceScalarWhereWithAggregatesInput[]
+    NOT?: ResponseProvenanceScalarWhereWithAggregatesInput | ResponseProvenanceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ResponseProvenance"> | string
+    generationId?: UuidWithAggregatesFilter<"ResponseProvenance"> | string
+    sectionPath?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+    claim?: StringWithAggregatesFilter<"ResponseProvenance"> | string
+    authorityClass?: EnumAuthorityClassWithAggregatesFilter<"ResponseProvenance"> | $Enums.AuthorityClass
+    sourceId?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+    chunkRef?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+    supportingQuote?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+    verification?: EnumVerificationStatusWithAggregatesFilter<"ResponseProvenance"> | $Enums.VerificationStatus
+    overlapScore?: FloatNullableWithAggregatesFilter<"ResponseProvenance"> | number | null
+    conflictGroupId?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+    userVisibleLabel?: StringWithAggregatesFilter<"ResponseProvenance"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ResponseProvenance"> | Date | string
+    messageId?: StringNullableWithAggregatesFilter<"ResponseProvenance"> | string | null
+  }
+
+  export type DemandSignalWhereInput = {
+    AND?: DemandSignalWhereInput | DemandSignalWhereInput[]
+    OR?: DemandSignalWhereInput[]
+    NOT?: DemandSignalWhereInput | DemandSignalWhereInput[]
+    id?: StringFilter<"DemandSignal"> | string
+    userId?: StringNullableFilter<"DemandSignal"> | string | null
+    reason?: StringFilter<"DemandSignal"> | string
+    createdAt?: DateTimeFilter<"DemandSignal"> | Date | string
+  }
+
+  export type DemandSignalOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DemandSignalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DemandSignalWhereInput | DemandSignalWhereInput[]
+    OR?: DemandSignalWhereInput[]
+    NOT?: DemandSignalWhereInput | DemandSignalWhereInput[]
+    userId?: StringNullableFilter<"DemandSignal"> | string | null
+    reason?: StringFilter<"DemandSignal"> | string
+    createdAt?: DateTimeFilter<"DemandSignal"> | Date | string
+  }, "id">
+
+  export type DemandSignalOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrderInput | SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+    _count?: DemandSignalCountOrderByAggregateInput
+    _max?: DemandSignalMaxOrderByAggregateInput
+    _min?: DemandSignalMinOrderByAggregateInput
+  }
+
+  export type DemandSignalScalarWhereWithAggregatesInput = {
+    AND?: DemandSignalScalarWhereWithAggregatesInput | DemandSignalScalarWhereWithAggregatesInput[]
+    OR?: DemandSignalScalarWhereWithAggregatesInput[]
+    NOT?: DemandSignalScalarWhereWithAggregatesInput | DemandSignalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DemandSignal"> | string
+    userId?: StringNullableWithAggregatesFilter<"DemandSignal"> | string | null
+    reason?: StringWithAggregatesFilter<"DemandSignal"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"DemandSignal"> | Date | string
   }
 
   export type WaitlistWhereInput = {
@@ -10212,6 +17473,159 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"PDFTemplate"> | Date | string
   }
 
+  export type ConversationWhereInput = {
+    AND?: ConversationWhereInput | ConversationWhereInput[]
+    OR?: ConversationWhereInput[]
+    NOT?: ConversationWhereInput | ConversationWhereInput[]
+    id?: StringFilter<"Conversation"> | string
+    userId?: StringFilter<"Conversation"> | string
+    title?: StringNullableFilter<"Conversation"> | string | null
+    courseCode?: StringNullableFilter<"Conversation"> | string | null
+    createdAt?: DateTimeFilter<"Conversation"> | Date | string
+    updatedAt?: DateTimeFilter<"Conversation"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    messages?: MessageListRelationFilter
+  }
+
+  export type ConversationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrderInput | SortOrder
+    courseCode?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    messages?: MessageOrderByRelationAggregateInput
+  }
+
+  export type ConversationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ConversationWhereInput | ConversationWhereInput[]
+    OR?: ConversationWhereInput[]
+    NOT?: ConversationWhereInput | ConversationWhereInput[]
+    userId?: StringFilter<"Conversation"> | string
+    title?: StringNullableFilter<"Conversation"> | string | null
+    courseCode?: StringNullableFilter<"Conversation"> | string | null
+    createdAt?: DateTimeFilter<"Conversation"> | Date | string
+    updatedAt?: DateTimeFilter<"Conversation"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    messages?: MessageListRelationFilter
+  }, "id">
+
+  export type ConversationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrderInput | SortOrder
+    courseCode?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ConversationCountOrderByAggregateInput
+    _max?: ConversationMaxOrderByAggregateInput
+    _min?: ConversationMinOrderByAggregateInput
+  }
+
+  export type ConversationScalarWhereWithAggregatesInput = {
+    AND?: ConversationScalarWhereWithAggregatesInput | ConversationScalarWhereWithAggregatesInput[]
+    OR?: ConversationScalarWhereWithAggregatesInput[]
+    NOT?: ConversationScalarWhereWithAggregatesInput | ConversationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Conversation"> | string
+    userId?: StringWithAggregatesFilter<"Conversation"> | string
+    title?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    courseCode?: StringNullableWithAggregatesFilter<"Conversation"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Conversation"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Conversation"> | Date | string
+  }
+
+  export type MessageWhereInput = {
+    AND?: MessageWhereInput | MessageWhereInput[]
+    OR?: MessageWhereInput[]
+    NOT?: MessageWhereInput | MessageWhereInput[]
+    id?: StringFilter<"Message"> | string
+    conversationId?: StringFilter<"Message"> | string
+    role?: StringFilter<"Message"> | string
+    content?: StringFilter<"Message"> | string
+    status?: EnumStatusFilter<"Message"> | $Enums.Status
+    evidenceState?: StringNullableFilter<"Message"> | string | null
+    modelId?: StringNullableFilter<"Message"> | string | null
+    inputTokens?: IntNullableFilter<"Message"> | number | null
+    outputTokens?: IntNullableFilter<"Message"> | number | null
+    costUsd?: DecimalNullableFilter<"Message"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFilter<"Message"> | Date | string
+    conversation?: XOR<ConversationScalarRelationFilter, ConversationWhereInput>
+    provenance?: ResponseProvenanceListRelationFilter
+  }
+
+  export type MessageOrderByWithRelationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    evidenceState?: SortOrderInput | SortOrder
+    modelId?: SortOrderInput | SortOrder
+    inputTokens?: SortOrderInput | SortOrder
+    outputTokens?: SortOrderInput | SortOrder
+    costUsd?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    conversation?: ConversationOrderByWithRelationInput
+    provenance?: ResponseProvenanceOrderByRelationAggregateInput
+  }
+
+  export type MessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MessageWhereInput | MessageWhereInput[]
+    OR?: MessageWhereInput[]
+    NOT?: MessageWhereInput | MessageWhereInput[]
+    conversationId?: StringFilter<"Message"> | string
+    role?: StringFilter<"Message"> | string
+    content?: StringFilter<"Message"> | string
+    status?: EnumStatusFilter<"Message"> | $Enums.Status
+    evidenceState?: StringNullableFilter<"Message"> | string | null
+    modelId?: StringNullableFilter<"Message"> | string | null
+    inputTokens?: IntNullableFilter<"Message"> | number | null
+    outputTokens?: IntNullableFilter<"Message"> | number | null
+    costUsd?: DecimalNullableFilter<"Message"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFilter<"Message"> | Date | string
+    conversation?: XOR<ConversationScalarRelationFilter, ConversationWhereInput>
+    provenance?: ResponseProvenanceListRelationFilter
+  }, "id">
+
+  export type MessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    evidenceState?: SortOrderInput | SortOrder
+    modelId?: SortOrderInput | SortOrder
+    inputTokens?: SortOrderInput | SortOrder
+    outputTokens?: SortOrderInput | SortOrder
+    costUsd?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: MessageCountOrderByAggregateInput
+    _avg?: MessageAvgOrderByAggregateInput
+    _max?: MessageMaxOrderByAggregateInput
+    _min?: MessageMinOrderByAggregateInput
+    _sum?: MessageSumOrderByAggregateInput
+  }
+
+  export type MessageScalarWhereWithAggregatesInput = {
+    AND?: MessageScalarWhereWithAggregatesInput | MessageScalarWhereWithAggregatesInput[]
+    OR?: MessageScalarWhereWithAggregatesInput[]
+    NOT?: MessageScalarWhereWithAggregatesInput | MessageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Message"> | string
+    conversationId?: StringWithAggregatesFilter<"Message"> | string
+    role?: StringWithAggregatesFilter<"Message"> | string
+    content?: StringWithAggregatesFilter<"Message"> | string
+    status?: EnumStatusWithAggregatesFilter<"Message"> | $Enums.Status
+    evidenceState?: StringNullableWithAggregatesFilter<"Message"> | string | null
+    modelId?: StringNullableWithAggregatesFilter<"Message"> | string | null
+    inputTokens?: IntNullableWithAggregatesFilter<"Message"> | number | null
+    outputTokens?: IntNullableWithAggregatesFilter<"Message"> | number | null
+    costUsd?: DecimalNullableWithAggregatesFilter<"Message"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Message"> | Date | string
+  }
+
   export type AcademicSessionCreateInput = {
     id?: string
     label: string
@@ -10291,6 +17705,8 @@ export namespace Prisma {
     generations?: GenerationCreateNestedManyWithoutUserInput
     consents?: ConsentRecordCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -10312,6 +17728,8 @@ export namespace Prisma {
     generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
     consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -10333,6 +17751,8 @@ export namespace Prisma {
     generations?: GenerationUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -10354,6 +17774,8 @@ export namespace Prisma {
     generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -10480,18 +17902,20 @@ export namespace Prisma {
 
   export type ConsentRecordCreateInput = {
     id?: string
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
     acceptedAt?: Date | string
     ipHash?: string | null
     userAgent?: string | null
-    user: UserCreateNestedOneWithoutConsentsInput
+    user?: UserCreateNestedOneWithoutConsentsInput
   }
 
   export type ConsentRecordUncheckedCreateInput = {
     id?: string
-    userId: string
+    userId?: string | null
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
@@ -10502,18 +17926,20 @@ export namespace Prisma {
 
   export type ConsentRecordUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
     acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ipHash?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
-    user?: UserUpdateOneRequiredWithoutConsentsNestedInput
+    user?: UserUpdateOneWithoutConsentsNestedInput
   }
 
   export type ConsentRecordUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
@@ -10524,7 +17950,8 @@ export namespace Prisma {
 
   export type ConsentRecordCreateManyInput = {
     id?: string
-    userId: string
+    userId?: string | null
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
@@ -10535,6 +17962,7 @@ export namespace Prisma {
 
   export type ConsentRecordUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
@@ -10545,7 +17973,8 @@ export namespace Prisma {
 
   export type ConsentRecordUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
@@ -10567,8 +17996,14 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
     user?: UserCreateNestedOneWithoutGenerationsInput
+    provenance?: ResponseProvenanceCreateNestedManyWithoutGenerationInput
   }
 
   export type GenerationUncheckedCreateInput = {
@@ -10585,7 +18020,13 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutGenerationInput
   }
 
   export type GenerationUpdateInput = {
@@ -10602,7 +18043,13 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     user?: UserUpdateOneWithoutGenerationsNestedInput
+    provenance?: ResponseProvenanceUpdateManyWithoutGenerationNestedInput
   }
 
   export type GenerationUncheckedUpdateInput = {
@@ -10620,6 +18067,12 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutGenerationNestedInput
   }
 
   export type GenerationCreateManyInput = {
@@ -10636,7 +18089,12 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type GenerationUpdateManyMutationInput = {
@@ -10653,6 +18111,11 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type GenerationUncheckedUpdateManyInput = {
@@ -10670,6 +18133,340 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type SourceCreateInput = {
+    id?: string
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner?: UserCreateNestedOneWithoutSourcesInput
+    provenance?: ResponseProvenanceCreateNestedManyWithoutSourceInput
+  }
+
+  export type SourceUncheckedCreateInput = {
+    id?: string
+    ownerId?: string | null
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutSourceInput
+  }
+
+  export type SourceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneWithoutSourcesNestedInput
+    provenance?: ResponseProvenanceUpdateManyWithoutSourceNestedInput
+  }
+
+  export type SourceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutSourceNestedInput
+  }
+
+  export type SourceCreateManyInput = {
+    id?: string
+    ownerId?: string | null
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SourceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SourceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceCreateInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    generation: GenerationCreateNestedOneWithoutProvenanceInput
+    source?: SourceCreateNestedOneWithoutProvenanceInput
+    message?: MessageCreateNestedOneWithoutProvenanceInput
+  }
+
+  export type ResponseProvenanceUncheckedCreateInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    generation?: GenerationUpdateOneRequiredWithoutProvenanceNestedInput
+    source?: SourceUpdateOneWithoutProvenanceNestedInput
+    message?: MessageUpdateOneWithoutProvenanceNestedInput
+  }
+
+  export type ResponseProvenanceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ResponseProvenanceCreateManyInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type DemandSignalCreateInput = {
+    id?: string
+    userId?: string | null
+    reason: string
+    createdAt?: Date | string
+  }
+
+  export type DemandSignalUncheckedCreateInput = {
+    id?: string
+    userId?: string | null
+    reason: string
+    createdAt?: Date | string
+  }
+
+  export type DemandSignalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemandSignalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemandSignalCreateManyInput = {
+    id?: string
+    userId?: string | null
+    reason: string
+    createdAt?: Date | string
+  }
+
+  export type DemandSignalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DemandSignalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: NullableStringFieldUpdateOperationsInput | string | null
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WaitlistCreateInput = {
@@ -10782,6 +18579,173 @@ export namespace Prisma {
     config?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationCreateInput = {
+    id?: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutConversationsInput
+    messages?: MessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutConversationsNestedInput
+    messages?: MessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationCreateManyInput = {
+    id?: string
+    userId: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessageCreateInput = {
+    id?: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    conversation: ConversationCreateNestedOneWithoutMessagesInput
+    provenance?: ResponseProvenanceCreateNestedManyWithoutMessageInput
+  }
+
+  export type MessageUncheckedCreateInput = {
+    id?: string
+    conversationId: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutMessageInput
+  }
+
+  export type MessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversation?: ConversationUpdateOneRequiredWithoutMessagesNestedInput
+    provenance?: ResponseProvenanceUpdateManyWithoutMessageNestedInput
+  }
+
+  export type MessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutMessageNestedInput
+  }
+
+  export type MessageCreateManyInput = {
+    id?: string
+    conversationId: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+  }
+
+  export type MessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -10962,6 +18926,18 @@ export namespace Prisma {
     isNot?: GuardianConsentWhereInput | null
   }
 
+  export type SourceListRelationFilter = {
+    every?: SourceWhereInput
+    some?: SourceWhereInput
+    none?: SourceWhereInput
+  }
+
+  export type ConversationListRelationFilter = {
+    every?: ConversationWhereInput
+    some?: ConversationWhereInput
+    none?: ConversationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -10972,6 +18948,14 @@ export namespace Prisma {
   }
 
   export type ConsentRecordOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SourceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ConversationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -11164,9 +19148,15 @@ export namespace Prisma {
     not?: NestedEnumConsentDocumentFilter<$PrismaModel> | $Enums.ConsentDocument
   }
 
+  export type UserNullableScalarRelationFilter = {
+    is?: UserWhereInput | null
+    isNot?: UserWhereInput | null
+  }
+
   export type ConsentRecordCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    anonymousId?: SortOrder
     document?: SortOrder
     version?: SortOrder
     accepted?: SortOrder
@@ -11178,6 +19168,7 @@ export namespace Prisma {
   export type ConsentRecordMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    anonymousId?: SortOrder
     document?: SortOrder
     version?: SortOrder
     accepted?: SortOrder
@@ -11189,6 +19180,7 @@ export namespace Prisma {
   export type ConsentRecordMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
+    anonymousId?: SortOrder
     document?: SortOrder
     version?: SortOrder
     accepted?: SortOrder
@@ -11265,9 +19257,25 @@ export namespace Prisma {
     not?: NestedEnumStatusFilter<$PrismaModel> | $Enums.Status
   }
 
-  export type UserNullableScalarRelationFilter = {
-    is?: UserWhereInput | null
-    isNot?: UserWhereInput | null
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type ResponseProvenanceListRelationFilter = {
+    every?: ResponseProvenanceWhereInput
+    some?: ResponseProvenanceWhereInput
+    none?: ResponseProvenanceWhereInput
+  }
+
+  export type ResponseProvenanceOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type GenerationCountOrderByAggregateInput = {
@@ -11285,11 +19293,19 @@ export namespace Prisma {
     updatedAt?: SortOrder
     generatedContent?: SortOrder
     status?: SortOrder
+    modelId?: SortOrder
+    evidenceState?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type GenerationAvgOrderByAggregateInput = {
     refinementCount?: SortOrder
     maxRefinements?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type GenerationMaxOrderByAggregateInput = {
@@ -11306,6 +19322,11 @@ export namespace Prisma {
     updatedAt?: SortOrder
     generatedContent?: SortOrder
     status?: SortOrder
+    modelId?: SortOrder
+    evidenceState?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type GenerationMinOrderByAggregateInput = {
@@ -11322,11 +19343,19 @@ export namespace Prisma {
     updatedAt?: SortOrder
     generatedContent?: SortOrder
     status?: SortOrder
+    modelId?: SortOrder
+    evidenceState?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type GenerationSumOrderByAggregateInput = {
     refinementCount?: SortOrder
     maxRefinements?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type UuidWithAggregatesFilter<$PrismaModel = never> = {
@@ -11404,6 +19433,296 @@ export namespace Prisma {
     _max?: NestedEnumStatusFilter<$PrismaModel>
   }
 
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type EnumSourceOriginFilter<$PrismaModel = never> = {
+    equals?: $Enums.SourceOrigin | EnumSourceOriginFieldRefInput<$PrismaModel>
+    in?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    not?: NestedEnumSourceOriginFilter<$PrismaModel> | $Enums.SourceOrigin
+  }
+
+  export type EnumAuthorityClassFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuthorityClass | EnumAuthorityClassFieldRefInput<$PrismaModel>
+    in?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuthorityClassFilter<$PrismaModel> | $Enums.AuthorityClass
+  }
+
+  export type EnumReviewStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReviewStatus | EnumReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+  }
+
+  export type SourceOwnerIdChecksumCompoundUniqueInput = {
+    ownerId: string
+    checksum: string
+  }
+
+  export type SourceCountOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    title?: SortOrder
+    origin?: SortOrder
+    authorityClass?: SortOrder
+    reviewStatus?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+    courseCode?: SortOrder
+    instructorName?: SortOrder
+    lectureTitle?: SortOrder
+    weekNumber?: SortOrder
+    academicSession?: SortOrder
+    r2Key?: SortOrder
+    checksum?: SortOrder
+    version?: SortOrder
+    supersededById?: SortOrder
+    indexedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SourceAvgOrderByAggregateInput = {
+    weekNumber?: SortOrder
+    version?: SortOrder
+  }
+
+  export type SourceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    title?: SortOrder
+    origin?: SortOrder
+    authorityClass?: SortOrder
+    reviewStatus?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+    courseCode?: SortOrder
+    instructorName?: SortOrder
+    lectureTitle?: SortOrder
+    weekNumber?: SortOrder
+    academicSession?: SortOrder
+    r2Key?: SortOrder
+    checksum?: SortOrder
+    version?: SortOrder
+    supersededById?: SortOrder
+    indexedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SourceMinOrderByAggregateInput = {
+    id?: SortOrder
+    ownerId?: SortOrder
+    title?: SortOrder
+    origin?: SortOrder
+    authorityClass?: SortOrder
+    reviewStatus?: SortOrder
+    reviewedBy?: SortOrder
+    reviewedAt?: SortOrder
+    courseCode?: SortOrder
+    instructorName?: SortOrder
+    lectureTitle?: SortOrder
+    weekNumber?: SortOrder
+    academicSession?: SortOrder
+    r2Key?: SortOrder
+    checksum?: SortOrder
+    version?: SortOrder
+    supersededById?: SortOrder
+    indexedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SourceSumOrderByAggregateInput = {
+    weekNumber?: SortOrder
+    version?: SortOrder
+  }
+
+  export type EnumSourceOriginWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SourceOrigin | EnumSourceOriginFieldRefInput<$PrismaModel>
+    in?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    not?: NestedEnumSourceOriginWithAggregatesFilter<$PrismaModel> | $Enums.SourceOrigin
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSourceOriginFilter<$PrismaModel>
+    _max?: NestedEnumSourceOriginFilter<$PrismaModel>
+  }
+
+  export type EnumAuthorityClassWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuthorityClass | EnumAuthorityClassFieldRefInput<$PrismaModel>
+    in?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuthorityClassWithAggregatesFilter<$PrismaModel> | $Enums.AuthorityClass
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAuthorityClassFilter<$PrismaModel>
+    _max?: NestedEnumAuthorityClassFilter<$PrismaModel>
+  }
+
+  export type EnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReviewStatus | EnumReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReviewStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReviewStatusFilter<$PrismaModel>
+    _max?: NestedEnumReviewStatusFilter<$PrismaModel>
+  }
+
+  export type EnumVerificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VerificationStatus | EnumVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVerificationStatusFilter<$PrismaModel> | $Enums.VerificationStatus
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type GenerationScalarRelationFilter = {
+    is?: GenerationWhereInput
+    isNot?: GenerationWhereInput
+  }
+
+  export type SourceNullableScalarRelationFilter = {
+    is?: SourceWhereInput | null
+    isNot?: SourceWhereInput | null
+  }
+
+  export type MessageNullableScalarRelationFilter = {
+    is?: MessageWhereInput | null
+    isNot?: MessageWhereInput | null
+  }
+
+  export type ResponseProvenanceCountOrderByAggregateInput = {
+    id?: SortOrder
+    generationId?: SortOrder
+    sectionPath?: SortOrder
+    claim?: SortOrder
+    authorityClass?: SortOrder
+    sourceId?: SortOrder
+    chunkRef?: SortOrder
+    supportingQuote?: SortOrder
+    verification?: SortOrder
+    overlapScore?: SortOrder
+    conflictGroupId?: SortOrder
+    userVisibleLabel?: SortOrder
+    createdAt?: SortOrder
+    messageId?: SortOrder
+  }
+
+  export type ResponseProvenanceAvgOrderByAggregateInput = {
+    overlapScore?: SortOrder
+  }
+
+  export type ResponseProvenanceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    generationId?: SortOrder
+    sectionPath?: SortOrder
+    claim?: SortOrder
+    authorityClass?: SortOrder
+    sourceId?: SortOrder
+    chunkRef?: SortOrder
+    supportingQuote?: SortOrder
+    verification?: SortOrder
+    overlapScore?: SortOrder
+    conflictGroupId?: SortOrder
+    userVisibleLabel?: SortOrder
+    createdAt?: SortOrder
+    messageId?: SortOrder
+  }
+
+  export type ResponseProvenanceMinOrderByAggregateInput = {
+    id?: SortOrder
+    generationId?: SortOrder
+    sectionPath?: SortOrder
+    claim?: SortOrder
+    authorityClass?: SortOrder
+    sourceId?: SortOrder
+    chunkRef?: SortOrder
+    supportingQuote?: SortOrder
+    verification?: SortOrder
+    overlapScore?: SortOrder
+    conflictGroupId?: SortOrder
+    userVisibleLabel?: SortOrder
+    createdAt?: SortOrder
+    messageId?: SortOrder
+  }
+
+  export type ResponseProvenanceSumOrderByAggregateInput = {
+    overlapScore?: SortOrder
+  }
+
+  export type EnumVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VerificationStatus | EnumVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.VerificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVerificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumVerificationStatusFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type DemandSignalCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DemandSignalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type DemandSignalMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    reason?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type WaitlistCountOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
@@ -11448,6 +19767,102 @@ export namespace Prisma {
     description?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type MessageListRelationFilter = {
+    every?: MessageWhereInput
+    some?: MessageWhereInput
+    none?: MessageWhereInput
+  }
+
+  export type MessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ConversationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    courseCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    courseCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    title?: SortOrder
+    courseCode?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ConversationScalarRelationFilter = {
+    is?: ConversationWhereInput
+    isNot?: ConversationWhereInput
+  }
+
+  export type MessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    evidenceState?: SortOrder
+    modelId?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MessageAvgOrderByAggregateInput = {
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
+  }
+
+  export type MessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    evidenceState?: SortOrder
+    modelId?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    role?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    evidenceState?: SortOrder
+    modelId?: SortOrder
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MessageSumOrderByAggregateInput = {
+    inputTokens?: SortOrder
+    outputTokens?: SortOrder
+    costUsd?: SortOrder
   }
 
   export type UserCreateNestedManyWithoutLevelSessionInput = {
@@ -11530,6 +19945,20 @@ export namespace Prisma {
     connect?: GuardianConsentWhereUniqueInput
   }
 
+  export type SourceCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput> | SourceCreateWithoutOwnerInput[] | SourceUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: SourceCreateOrConnectWithoutOwnerInput | SourceCreateOrConnectWithoutOwnerInput[]
+    createMany?: SourceCreateManyOwnerInputEnvelope
+    connect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+  }
+
+  export type ConversationCreateNestedManyWithoutUserInput = {
+    create?: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput> | ConversationCreateWithoutUserInput[] | ConversationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutUserInput | ConversationCreateOrConnectWithoutUserInput[]
+    createMany?: ConversationCreateManyUserInputEnvelope
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+  }
+
   export type GenerationUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<GenerationCreateWithoutUserInput, GenerationUncheckedCreateWithoutUserInput> | GenerationCreateWithoutUserInput[] | GenerationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: GenerationCreateOrConnectWithoutUserInput | GenerationCreateOrConnectWithoutUserInput[]
@@ -11548,6 +19977,20 @@ export namespace Prisma {
     create?: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
     connectOrCreate?: GuardianConsentCreateOrConnectWithoutUserInput
     connect?: GuardianConsentWhereUniqueInput
+  }
+
+  export type SourceUncheckedCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput> | SourceCreateWithoutOwnerInput[] | SourceUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: SourceCreateOrConnectWithoutOwnerInput | SourceCreateOrConnectWithoutOwnerInput[]
+    createMany?: SourceCreateManyOwnerInputEnvelope
+    connect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+  }
+
+  export type ConversationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput> | ConversationCreateWithoutUserInput[] | ConversationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutUserInput | ConversationCreateOrConnectWithoutUserInput[]
+    createMany?: ConversationCreateManyUserInputEnvelope
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -11622,6 +20065,34 @@ export namespace Prisma {
     update?: XOR<XOR<GuardianConsentUpdateToOneWithWhereWithoutUserInput, GuardianConsentUpdateWithoutUserInput>, GuardianConsentUncheckedUpdateWithoutUserInput>
   }
 
+  export type SourceUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput> | SourceCreateWithoutOwnerInput[] | SourceUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: SourceCreateOrConnectWithoutOwnerInput | SourceCreateOrConnectWithoutOwnerInput[]
+    upsert?: SourceUpsertWithWhereUniqueWithoutOwnerInput | SourceUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: SourceCreateManyOwnerInputEnvelope
+    set?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    disconnect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    delete?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    connect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    update?: SourceUpdateWithWhereUniqueWithoutOwnerInput | SourceUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: SourceUpdateManyWithWhereWithoutOwnerInput | SourceUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: SourceScalarWhereInput | SourceScalarWhereInput[]
+  }
+
+  export type ConversationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput> | ConversationCreateWithoutUserInput[] | ConversationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutUserInput | ConversationCreateOrConnectWithoutUserInput[]
+    upsert?: ConversationUpsertWithWhereUniqueWithoutUserInput | ConversationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ConversationCreateManyUserInputEnvelope
+    set?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    disconnect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    delete?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    update?: ConversationUpdateWithWhereUniqueWithoutUserInput | ConversationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ConversationUpdateManyWithWhereWithoutUserInput | ConversationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+  }
+
   export type GenerationUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<GenerationCreateWithoutUserInput, GenerationUncheckedCreateWithoutUserInput> | GenerationCreateWithoutUserInput[] | GenerationUncheckedCreateWithoutUserInput[]
     connectOrCreate?: GenerationCreateOrConnectWithoutUserInput | GenerationCreateOrConnectWithoutUserInput[]
@@ -11660,6 +20131,34 @@ export namespace Prisma {
     update?: XOR<XOR<GuardianConsentUpdateToOneWithWhereWithoutUserInput, GuardianConsentUpdateWithoutUserInput>, GuardianConsentUncheckedUpdateWithoutUserInput>
   }
 
+  export type SourceUncheckedUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput> | SourceCreateWithoutOwnerInput[] | SourceUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: SourceCreateOrConnectWithoutOwnerInput | SourceCreateOrConnectWithoutOwnerInput[]
+    upsert?: SourceUpsertWithWhereUniqueWithoutOwnerInput | SourceUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: SourceCreateManyOwnerInputEnvelope
+    set?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    disconnect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    delete?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    connect?: SourceWhereUniqueInput | SourceWhereUniqueInput[]
+    update?: SourceUpdateWithWhereUniqueWithoutOwnerInput | SourceUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: SourceUpdateManyWithWhereWithoutOwnerInput | SourceUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: SourceScalarWhereInput | SourceScalarWhereInput[]
+  }
+
+  export type ConversationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput> | ConversationCreateWithoutUserInput[] | ConversationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ConversationCreateOrConnectWithoutUserInput | ConversationCreateOrConnectWithoutUserInput[]
+    upsert?: ConversationUpsertWithWhereUniqueWithoutUserInput | ConversationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ConversationCreateManyUserInputEnvelope
+    set?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    disconnect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    delete?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    connect?: ConversationWhereUniqueInput | ConversationWhereUniqueInput[]
+    update?: ConversationUpdateWithWhereUniqueWithoutUserInput | ConversationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ConversationUpdateManyWithWhereWithoutUserInput | ConversationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutGuardianInput = {
     create?: XOR<UserCreateWithoutGuardianInput, UserUncheckedCreateWithoutGuardianInput>
     connectOrCreate?: UserCreateOrConnectWithoutGuardianInput
@@ -11688,10 +20187,12 @@ export namespace Prisma {
     set?: $Enums.ConsentDocument
   }
 
-  export type UserUpdateOneRequiredWithoutConsentsNestedInput = {
+  export type UserUpdateOneWithoutConsentsNestedInput = {
     create?: XOR<UserCreateWithoutConsentsInput, UserUncheckedCreateWithoutConsentsInput>
     connectOrCreate?: UserCreateOrConnectWithoutConsentsInput
     upsert?: UserUpsertWithoutConsentsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutConsentsInput, UserUpdateWithoutConsentsInput>, UserUncheckedUpdateWithoutConsentsInput>
   }
@@ -11700,6 +20201,20 @@ export namespace Prisma {
     create?: XOR<UserCreateWithoutGenerationsInput, UserUncheckedCreateWithoutGenerationsInput>
     connectOrCreate?: UserCreateOrConnectWithoutGenerationsInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type ResponseProvenanceCreateNestedManyWithoutGenerationInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput> | ResponseProvenanceCreateWithoutGenerationInput[] | ResponseProvenanceUncheckedCreateWithoutGenerationInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutGenerationInput | ResponseProvenanceCreateOrConnectWithoutGenerationInput[]
+    createMany?: ResponseProvenanceCreateManyGenerationInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+  }
+
+  export type ResponseProvenanceUncheckedCreateNestedManyWithoutGenerationInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput> | ResponseProvenanceCreateWithoutGenerationInput[] | ResponseProvenanceUncheckedCreateWithoutGenerationInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutGenerationInput | ResponseProvenanceCreateOrConnectWithoutGenerationInput[]
+    createMany?: ResponseProvenanceCreateManyGenerationInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
   }
 
   export type NullableBoolFieldUpdateOperationsInput = {
@@ -11718,6 +20233,14 @@ export namespace Prisma {
     set?: $Enums.Status
   }
 
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
   export type UserUpdateOneWithoutGenerationsNestedInput = {
     create?: XOR<UserCreateWithoutGenerationsInput, UserUncheckedCreateWithoutGenerationsInput>
     connectOrCreate?: UserCreateOrConnectWithoutGenerationsInput
@@ -11726,6 +20249,274 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGenerationsInput, UserUpdateWithoutGenerationsInput>, UserUncheckedUpdateWithoutGenerationsInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithoutGenerationNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput> | ResponseProvenanceCreateWithoutGenerationInput[] | ResponseProvenanceUncheckedCreateWithoutGenerationInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutGenerationInput | ResponseProvenanceCreateOrConnectWithoutGenerationInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutGenerationInput | ResponseProvenanceUpsertWithWhereUniqueWithoutGenerationInput[]
+    createMany?: ResponseProvenanceCreateManyGenerationInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutGenerationInput | ResponseProvenanceUpdateWithWhereUniqueWithoutGenerationInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutGenerationInput | ResponseProvenanceUpdateManyWithWhereWithoutGenerationInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutGenerationNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput> | ResponseProvenanceCreateWithoutGenerationInput[] | ResponseProvenanceUncheckedCreateWithoutGenerationInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutGenerationInput | ResponseProvenanceCreateOrConnectWithoutGenerationInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutGenerationInput | ResponseProvenanceUpsertWithWhereUniqueWithoutGenerationInput[]
+    createMany?: ResponseProvenanceCreateManyGenerationInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutGenerationInput | ResponseProvenanceUpdateWithWhereUniqueWithoutGenerationInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutGenerationInput | ResponseProvenanceUpdateManyWithWhereWithoutGenerationInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutSourcesInput = {
+    create?: XOR<UserCreateWithoutSourcesInput, UserUncheckedCreateWithoutSourcesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSourcesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ResponseProvenanceCreateNestedManyWithoutSourceInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput> | ResponseProvenanceCreateWithoutSourceInput[] | ResponseProvenanceUncheckedCreateWithoutSourceInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutSourceInput | ResponseProvenanceCreateOrConnectWithoutSourceInput[]
+    createMany?: ResponseProvenanceCreateManySourceInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+  }
+
+  export type ResponseProvenanceUncheckedCreateNestedManyWithoutSourceInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput> | ResponseProvenanceCreateWithoutSourceInput[] | ResponseProvenanceUncheckedCreateWithoutSourceInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutSourceInput | ResponseProvenanceCreateOrConnectWithoutSourceInput[]
+    createMany?: ResponseProvenanceCreateManySourceInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+  }
+
+  export type EnumSourceOriginFieldUpdateOperationsInput = {
+    set?: $Enums.SourceOrigin
+  }
+
+  export type EnumAuthorityClassFieldUpdateOperationsInput = {
+    set?: $Enums.AuthorityClass
+  }
+
+  export type EnumReviewStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ReviewStatus
+  }
+
+  export type UserUpdateOneWithoutSourcesNestedInput = {
+    create?: XOR<UserCreateWithoutSourcesInput, UserUncheckedCreateWithoutSourcesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutSourcesInput
+    upsert?: UserUpsertWithoutSourcesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSourcesInput, UserUpdateWithoutSourcesInput>, UserUncheckedUpdateWithoutSourcesInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithoutSourceNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput> | ResponseProvenanceCreateWithoutSourceInput[] | ResponseProvenanceUncheckedCreateWithoutSourceInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutSourceInput | ResponseProvenanceCreateOrConnectWithoutSourceInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutSourceInput | ResponseProvenanceUpsertWithWhereUniqueWithoutSourceInput[]
+    createMany?: ResponseProvenanceCreateManySourceInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutSourceInput | ResponseProvenanceUpdateWithWhereUniqueWithoutSourceInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutSourceInput | ResponseProvenanceUpdateManyWithWhereWithoutSourceInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutSourceNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput> | ResponseProvenanceCreateWithoutSourceInput[] | ResponseProvenanceUncheckedCreateWithoutSourceInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutSourceInput | ResponseProvenanceCreateOrConnectWithoutSourceInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutSourceInput | ResponseProvenanceUpsertWithWhereUniqueWithoutSourceInput[]
+    createMany?: ResponseProvenanceCreateManySourceInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutSourceInput | ResponseProvenanceUpdateWithWhereUniqueWithoutSourceInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutSourceInput | ResponseProvenanceUpdateManyWithWhereWithoutSourceInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+  }
+
+  export type GenerationCreateNestedOneWithoutProvenanceInput = {
+    create?: XOR<GenerationCreateWithoutProvenanceInput, GenerationUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: GenerationCreateOrConnectWithoutProvenanceInput
+    connect?: GenerationWhereUniqueInput
+  }
+
+  export type SourceCreateNestedOneWithoutProvenanceInput = {
+    create?: XOR<SourceCreateWithoutProvenanceInput, SourceUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: SourceCreateOrConnectWithoutProvenanceInput
+    connect?: SourceWhereUniqueInput
+  }
+
+  export type MessageCreateNestedOneWithoutProvenanceInput = {
+    create?: XOR<MessageCreateWithoutProvenanceInput, MessageUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: MessageCreateOrConnectWithoutProvenanceInput
+    connect?: MessageWhereUniqueInput
+  }
+
+  export type EnumVerificationStatusFieldUpdateOperationsInput = {
+    set?: $Enums.VerificationStatus
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type GenerationUpdateOneRequiredWithoutProvenanceNestedInput = {
+    create?: XOR<GenerationCreateWithoutProvenanceInput, GenerationUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: GenerationCreateOrConnectWithoutProvenanceInput
+    upsert?: GenerationUpsertWithoutProvenanceInput
+    connect?: GenerationWhereUniqueInput
+    update?: XOR<XOR<GenerationUpdateToOneWithWhereWithoutProvenanceInput, GenerationUpdateWithoutProvenanceInput>, GenerationUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type SourceUpdateOneWithoutProvenanceNestedInput = {
+    create?: XOR<SourceCreateWithoutProvenanceInput, SourceUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: SourceCreateOrConnectWithoutProvenanceInput
+    upsert?: SourceUpsertWithoutProvenanceInput
+    disconnect?: SourceWhereInput | boolean
+    delete?: SourceWhereInput | boolean
+    connect?: SourceWhereUniqueInput
+    update?: XOR<XOR<SourceUpdateToOneWithWhereWithoutProvenanceInput, SourceUpdateWithoutProvenanceInput>, SourceUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type MessageUpdateOneWithoutProvenanceNestedInput = {
+    create?: XOR<MessageCreateWithoutProvenanceInput, MessageUncheckedCreateWithoutProvenanceInput>
+    connectOrCreate?: MessageCreateOrConnectWithoutProvenanceInput
+    upsert?: MessageUpsertWithoutProvenanceInput
+    disconnect?: MessageWhereInput | boolean
+    delete?: MessageWhereInput | boolean
+    connect?: MessageWhereUniqueInput
+    update?: XOR<XOR<MessageUpdateToOneWithWhereWithoutProvenanceInput, MessageUpdateWithoutProvenanceInput>, MessageUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type UserCreateNestedOneWithoutConversationsInput = {
+    create?: XOR<UserCreateWithoutConversationsInput, UserUncheckedCreateWithoutConversationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutConversationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MessageCreateNestedManyWithoutConversationInput = {
+    create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
+    createMany?: MessageCreateManyConversationInputEnvelope
+    connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+  }
+
+  export type MessageUncheckedCreateNestedManyWithoutConversationInput = {
+    create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
+    createMany?: MessageCreateManyConversationInputEnvelope
+    connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutConversationsNestedInput = {
+    create?: XOR<UserCreateWithoutConversationsInput, UserUncheckedCreateWithoutConversationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutConversationsInput
+    upsert?: UserUpsertWithoutConversationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutConversationsInput, UserUpdateWithoutConversationsInput>, UserUncheckedUpdateWithoutConversationsInput>
+  }
+
+  export type MessageUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
+    upsert?: MessageUpsertWithWhereUniqueWithoutConversationInput | MessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: MessageCreateManyConversationInputEnvelope
+    set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    update?: MessageUpdateWithWhereUniqueWithoutConversationInput | MessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: MessageUpdateManyWithWhereWithoutConversationInput | MessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type MessageUncheckedUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput> | MessageCreateWithoutConversationInput[] | MessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: MessageCreateOrConnectWithoutConversationInput | MessageCreateOrConnectWithoutConversationInput[]
+    upsert?: MessageUpsertWithWhereUniqueWithoutConversationInput | MessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: MessageCreateManyConversationInputEnvelope
+    set?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    disconnect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    delete?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    connect?: MessageWhereUniqueInput | MessageWhereUniqueInput[]
+    update?: MessageUpdateWithWhereUniqueWithoutConversationInput | MessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: MessageUpdateManyWithWhereWithoutConversationInput | MessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: MessageScalarWhereInput | MessageScalarWhereInput[]
+  }
+
+  export type ConversationCreateNestedOneWithoutMessagesInput = {
+    create?: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutMessagesInput
+    connect?: ConversationWhereUniqueInput
+  }
+
+  export type ResponseProvenanceCreateNestedManyWithoutMessageInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput> | ResponseProvenanceCreateWithoutMessageInput[] | ResponseProvenanceUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutMessageInput | ResponseProvenanceCreateOrConnectWithoutMessageInput[]
+    createMany?: ResponseProvenanceCreateManyMessageInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+  }
+
+  export type ResponseProvenanceUncheckedCreateNestedManyWithoutMessageInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput> | ResponseProvenanceCreateWithoutMessageInput[] | ResponseProvenanceUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutMessageInput | ResponseProvenanceCreateOrConnectWithoutMessageInput[]
+    createMany?: ResponseProvenanceCreateManyMessageInputEnvelope
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+  }
+
+  export type ConversationUpdateOneRequiredWithoutMessagesNestedInput = {
+    create?: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: ConversationCreateOrConnectWithoutMessagesInput
+    upsert?: ConversationUpsertWithoutMessagesInput
+    connect?: ConversationWhereUniqueInput
+    update?: XOR<XOR<ConversationUpdateToOneWithWhereWithoutMessagesInput, ConversationUpdateWithoutMessagesInput>, ConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput> | ResponseProvenanceCreateWithoutMessageInput[] | ResponseProvenanceUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutMessageInput | ResponseProvenanceCreateOrConnectWithoutMessageInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutMessageInput | ResponseProvenanceUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: ResponseProvenanceCreateManyMessageInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutMessageInput | ResponseProvenanceUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutMessageInput | ResponseProvenanceUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutMessageNestedInput = {
+    create?: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput> | ResponseProvenanceCreateWithoutMessageInput[] | ResponseProvenanceUncheckedCreateWithoutMessageInput[]
+    connectOrCreate?: ResponseProvenanceCreateOrConnectWithoutMessageInput | ResponseProvenanceCreateOrConnectWithoutMessageInput[]
+    upsert?: ResponseProvenanceUpsertWithWhereUniqueWithoutMessageInput | ResponseProvenanceUpsertWithWhereUniqueWithoutMessageInput[]
+    createMany?: ResponseProvenanceCreateManyMessageInputEnvelope
+    set?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    disconnect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    delete?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    connect?: ResponseProvenanceWhereUniqueInput | ResponseProvenanceWhereUniqueInput[]
+    update?: ResponseProvenanceUpdateWithWhereUniqueWithoutMessageInput | ResponseProvenanceUpdateWithWhereUniqueWithoutMessageInput[]
+    updateMany?: ResponseProvenanceUpdateManyWithWhereWithoutMessageInput | ResponseProvenanceUpdateManyWithWhereWithoutMessageInput[]
+    deleteMany?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -11993,6 +20784,17 @@ export namespace Prisma {
     not?: NestedEnumStatusFilter<$PrismaModel> | $Enums.Status
   }
 
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
   export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -12075,6 +20877,106 @@ export namespace Prisma {
     _max?: NestedEnumStatusFilter<$PrismaModel>
   }
 
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSourceOriginFilter<$PrismaModel = never> = {
+    equals?: $Enums.SourceOrigin | EnumSourceOriginFieldRefInput<$PrismaModel>
+    in?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    not?: NestedEnumSourceOriginFilter<$PrismaModel> | $Enums.SourceOrigin
+  }
+
+  export type NestedEnumAuthorityClassFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuthorityClass | EnumAuthorityClassFieldRefInput<$PrismaModel>
+    in?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuthorityClassFilter<$PrismaModel> | $Enums.AuthorityClass
+  }
+
+  export type NestedEnumReviewStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReviewStatus | EnumReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReviewStatusFilter<$PrismaModel> | $Enums.ReviewStatus
+  }
+
+  export type NestedEnumSourceOriginWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SourceOrigin | EnumSourceOriginFieldRefInput<$PrismaModel>
+    in?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SourceOrigin[] | ListEnumSourceOriginFieldRefInput<$PrismaModel>
+    not?: NestedEnumSourceOriginWithAggregatesFilter<$PrismaModel> | $Enums.SourceOrigin
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSourceOriginFilter<$PrismaModel>
+    _max?: NestedEnumSourceOriginFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAuthorityClassWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuthorityClass | EnumAuthorityClassFieldRefInput<$PrismaModel>
+    in?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuthorityClass[] | ListEnumAuthorityClassFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuthorityClassWithAggregatesFilter<$PrismaModel> | $Enums.AuthorityClass
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAuthorityClassFilter<$PrismaModel>
+    _max?: NestedEnumAuthorityClassFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReviewStatus | EnumReviewStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReviewStatus[] | ListEnumReviewStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumReviewStatusWithAggregatesFilter<$PrismaModel> | $Enums.ReviewStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReviewStatusFilter<$PrismaModel>
+    _max?: NestedEnumReviewStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumVerificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.VerificationStatus | EnumVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVerificationStatusFilter<$PrismaModel> | $Enums.VerificationStatus
+  }
+
+  export type NestedEnumVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.VerificationStatus | EnumVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.VerificationStatus[] | ListEnumVerificationStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.VerificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumVerificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumVerificationStatusFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type UserCreateWithoutLevelSessionInput = {
     clerkId: string
     email: string
@@ -12093,6 +20995,8 @@ export namespace Prisma {
     generations?: GenerationCreateNestedManyWithoutUserInput
     consents?: ConsentRecordCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutLevelSessionInput = {
@@ -12113,6 +21017,8 @@ export namespace Prisma {
     generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
     consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutLevelSessionInput = {
@@ -12196,7 +21102,13 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceCreateNestedManyWithoutGenerationInput
   }
 
   export type GenerationUncheckedCreateWithoutUserInput = {
@@ -12212,7 +21124,13 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutGenerationInput
   }
 
   export type GenerationCreateOrConnectWithoutUserInput = {
@@ -12227,6 +21145,7 @@ export namespace Prisma {
 
   export type ConsentRecordCreateWithoutUserInput = {
     id?: string
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
@@ -12237,6 +21156,7 @@ export namespace Prisma {
 
   export type ConsentRecordUncheckedCreateWithoutUserInput = {
     id?: string
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
@@ -12276,6 +21196,90 @@ export namespace Prisma {
   export type GuardianConsentCreateOrConnectWithoutUserInput = {
     where: GuardianConsentWhereUniqueInput
     create: XOR<GuardianConsentCreateWithoutUserInput, GuardianConsentUncheckedCreateWithoutUserInput>
+  }
+
+  export type SourceCreateWithoutOwnerInput = {
+    id?: string
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    provenance?: ResponseProvenanceCreateNestedManyWithoutSourceInput
+  }
+
+  export type SourceUncheckedCreateWithoutOwnerInput = {
+    id?: string
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutSourceInput
+  }
+
+  export type SourceCreateOrConnectWithoutOwnerInput = {
+    where: SourceWhereUniqueInput
+    create: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type SourceCreateManyOwnerInputEnvelope = {
+    data: SourceCreateManyOwnerInput | SourceCreateManyOwnerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ConversationCreateWithoutUserInput = {
+    id?: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationUncheckedCreateWithoutUserInput = {
+    id?: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: MessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type ConversationCreateOrConnectWithoutUserInput = {
+    where: ConversationWhereUniqueInput
+    create: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput>
+  }
+
+  export type ConversationCreateManyUserInputEnvelope = {
+    data: ConversationCreateManyUserInput | ConversationCreateManyUserInput[]
+    skipDuplicates?: boolean
   }
 
   export type AcademicSessionUpsertWithoutUsersInput = {
@@ -12339,6 +21343,11 @@ export namespace Prisma {
     updatedAt?: DateTimeNullableFilter<"Generation"> | Date | string | null
     generatedContent?: StringFilter<"Generation"> | string
     status?: EnumStatusFilter<"Generation"> | $Enums.Status
+    modelId?: StringNullableFilter<"Generation"> | string | null
+    evidenceState?: StringNullableFilter<"Generation"> | string | null
+    inputTokens?: IntNullableFilter<"Generation"> | number | null
+    outputTokens?: IntNullableFilter<"Generation"> | number | null
+    costUsd?: DecimalNullableFilter<"Generation"> | Decimal | DecimalJsLike | number | string | null
   }
 
   export type ConsentRecordUpsertWithWhereUniqueWithoutUserInput = {
@@ -12362,7 +21371,8 @@ export namespace Prisma {
     OR?: ConsentRecordScalarWhereInput[]
     NOT?: ConsentRecordScalarWhereInput | ConsentRecordScalarWhereInput[]
     id?: StringFilter<"ConsentRecord"> | string
-    userId?: StringFilter<"ConsentRecord"> | string
+    userId?: StringNullableFilter<"ConsentRecord"> | string | null
+    anonymousId?: StringNullableFilter<"ConsentRecord"> | string | null
     document?: EnumConsentDocumentFilter<"ConsentRecord"> | $Enums.ConsentDocument
     version?: StringFilter<"ConsentRecord"> | string
     accepted?: BoolFilter<"ConsentRecord"> | boolean
@@ -12400,6 +21410,76 @@ export namespace Prisma {
     respondedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type SourceUpsertWithWhereUniqueWithoutOwnerInput = {
+    where: SourceWhereUniqueInput
+    update: XOR<SourceUpdateWithoutOwnerInput, SourceUncheckedUpdateWithoutOwnerInput>
+    create: XOR<SourceCreateWithoutOwnerInput, SourceUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type SourceUpdateWithWhereUniqueWithoutOwnerInput = {
+    where: SourceWhereUniqueInput
+    data: XOR<SourceUpdateWithoutOwnerInput, SourceUncheckedUpdateWithoutOwnerInput>
+  }
+
+  export type SourceUpdateManyWithWhereWithoutOwnerInput = {
+    where: SourceScalarWhereInput
+    data: XOR<SourceUpdateManyMutationInput, SourceUncheckedUpdateManyWithoutOwnerInput>
+  }
+
+  export type SourceScalarWhereInput = {
+    AND?: SourceScalarWhereInput | SourceScalarWhereInput[]
+    OR?: SourceScalarWhereInput[]
+    NOT?: SourceScalarWhereInput | SourceScalarWhereInput[]
+    id?: StringFilter<"Source"> | string
+    ownerId?: StringNullableFilter<"Source"> | string | null
+    title?: StringFilter<"Source"> | string
+    origin?: EnumSourceOriginFilter<"Source"> | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFilter<"Source"> | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFilter<"Source"> | $Enums.ReviewStatus
+    reviewedBy?: StringNullableFilter<"Source"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    courseCode?: StringNullableFilter<"Source"> | string | null
+    instructorName?: StringNullableFilter<"Source"> | string | null
+    lectureTitle?: StringNullableFilter<"Source"> | string | null
+    weekNumber?: IntNullableFilter<"Source"> | number | null
+    academicSession?: StringNullableFilter<"Source"> | string | null
+    r2Key?: StringFilter<"Source"> | string
+    checksum?: StringFilter<"Source"> | string
+    version?: IntFilter<"Source"> | number
+    supersededById?: StringNullableFilter<"Source"> | string | null
+    indexedAt?: DateTimeNullableFilter<"Source"> | Date | string | null
+    createdAt?: DateTimeFilter<"Source"> | Date | string
+    updatedAt?: DateTimeFilter<"Source"> | Date | string
+  }
+
+  export type ConversationUpsertWithWhereUniqueWithoutUserInput = {
+    where: ConversationWhereUniqueInput
+    update: XOR<ConversationUpdateWithoutUserInput, ConversationUncheckedUpdateWithoutUserInput>
+    create: XOR<ConversationCreateWithoutUserInput, ConversationUncheckedCreateWithoutUserInput>
+  }
+
+  export type ConversationUpdateWithWhereUniqueWithoutUserInput = {
+    where: ConversationWhereUniqueInput
+    data: XOR<ConversationUpdateWithoutUserInput, ConversationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ConversationUpdateManyWithWhereWithoutUserInput = {
+    where: ConversationScalarWhereInput
+    data: XOR<ConversationUpdateManyMutationInput, ConversationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ConversationScalarWhereInput = {
+    AND?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+    OR?: ConversationScalarWhereInput[]
+    NOT?: ConversationScalarWhereInput | ConversationScalarWhereInput[]
+    id?: StringFilter<"Conversation"> | string
+    userId?: StringFilter<"Conversation"> | string
+    title?: StringNullableFilter<"Conversation"> | string | null
+    courseCode?: StringNullableFilter<"Conversation"> | string | null
+    createdAt?: DateTimeFilter<"Conversation"> | Date | string
+    updatedAt?: DateTimeFilter<"Conversation"> | Date | string
+  }
+
   export type UserCreateWithoutGuardianInput = {
     clerkId: string
     email: string
@@ -12418,6 +21498,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
     generations?: GenerationCreateNestedManyWithoutUserInput
     consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutGuardianInput = {
@@ -12438,6 +21520,8 @@ export namespace Prisma {
     createdAt?: Date | string | null
     generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
     consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutGuardianInput = {
@@ -12474,6 +21558,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
     generations?: GenerationUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGuardianInput = {
@@ -12494,6 +21580,8 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutConsentsInput = {
@@ -12514,6 +21602,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
     generations?: GenerationCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutConsentsInput = {
@@ -12534,6 +21624,8 @@ export namespace Prisma {
     createdAt?: Date | string | null
     generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutConsentsInput = {
@@ -12570,6 +21662,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
     generations?: GenerationUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutConsentsInput = {
@@ -12590,6 +21684,8 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutGenerationsInput = {
@@ -12610,6 +21706,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
     consents?: ConsentRecordCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutGenerationsInput = {
@@ -12630,11 +21728,55 @@ export namespace Prisma {
     createdAt?: Date | string | null
     consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
     guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutGenerationsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutGenerationsInput, UserUncheckedCreateWithoutGenerationsInput>
+  }
+
+  export type ResponseProvenanceCreateWithoutGenerationInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    source?: SourceCreateNestedOneWithoutProvenanceInput
+    message?: MessageCreateNestedOneWithoutProvenanceInput
+  }
+
+  export type ResponseProvenanceUncheckedCreateWithoutGenerationInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceCreateOrConnectWithoutGenerationInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    create: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput>
+  }
+
+  export type ResponseProvenanceCreateManyGenerationInputEnvelope = {
+    data: ResponseProvenanceCreateManyGenerationInput | ResponseProvenanceCreateManyGenerationInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutGenerationsInput = {
@@ -12666,6 +21808,8 @@ export namespace Prisma {
     levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
     consents?: ConsentRecordUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutGenerationsInput = {
@@ -12686,6 +21830,775 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ResponseProvenanceUpsertWithWhereUniqueWithoutGenerationInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    update: XOR<ResponseProvenanceUpdateWithoutGenerationInput, ResponseProvenanceUncheckedUpdateWithoutGenerationInput>
+    create: XOR<ResponseProvenanceCreateWithoutGenerationInput, ResponseProvenanceUncheckedCreateWithoutGenerationInput>
+  }
+
+  export type ResponseProvenanceUpdateWithWhereUniqueWithoutGenerationInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    data: XOR<ResponseProvenanceUpdateWithoutGenerationInput, ResponseProvenanceUncheckedUpdateWithoutGenerationInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithWhereWithoutGenerationInput = {
+    where: ResponseProvenanceScalarWhereInput
+    data: XOR<ResponseProvenanceUpdateManyMutationInput, ResponseProvenanceUncheckedUpdateManyWithoutGenerationInput>
+  }
+
+  export type ResponseProvenanceScalarWhereInput = {
+    AND?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+    OR?: ResponseProvenanceScalarWhereInput[]
+    NOT?: ResponseProvenanceScalarWhereInput | ResponseProvenanceScalarWhereInput[]
+    id?: StringFilter<"ResponseProvenance"> | string
+    generationId?: UuidFilter<"ResponseProvenance"> | string
+    sectionPath?: StringNullableFilter<"ResponseProvenance"> | string | null
+    claim?: StringFilter<"ResponseProvenance"> | string
+    authorityClass?: EnumAuthorityClassFilter<"ResponseProvenance"> | $Enums.AuthorityClass
+    sourceId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    chunkRef?: StringNullableFilter<"ResponseProvenance"> | string | null
+    supportingQuote?: StringNullableFilter<"ResponseProvenance"> | string | null
+    verification?: EnumVerificationStatusFilter<"ResponseProvenance"> | $Enums.VerificationStatus
+    overlapScore?: FloatNullableFilter<"ResponseProvenance"> | number | null
+    conflictGroupId?: StringNullableFilter<"ResponseProvenance"> | string | null
+    userVisibleLabel?: StringFilter<"ResponseProvenance"> | string
+    createdAt?: DateTimeFilter<"ResponseProvenance"> | Date | string
+    messageId?: StringNullableFilter<"ResponseProvenance"> | string | null
+  }
+
+  export type UserCreateWithoutSourcesInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
+    generations?: GenerationCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    conversations?: ConversationCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutSourcesInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    conversations?: ConversationUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutSourcesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutSourcesInput, UserUncheckedCreateWithoutSourcesInput>
+  }
+
+  export type ResponseProvenanceCreateWithoutSourceInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    generation: GenerationCreateNestedOneWithoutProvenanceInput
+    message?: MessageCreateNestedOneWithoutProvenanceInput
+  }
+
+  export type ResponseProvenanceUncheckedCreateWithoutSourceInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceCreateOrConnectWithoutSourceInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    create: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput>
+  }
+
+  export type ResponseProvenanceCreateManySourceInputEnvelope = {
+    data: ResponseProvenanceCreateManySourceInput | ResponseProvenanceCreateManySourceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutSourcesInput = {
+    update: XOR<UserUpdateWithoutSourcesInput, UserUncheckedUpdateWithoutSourcesInput>
+    create: XOR<UserCreateWithoutSourcesInput, UserUncheckedCreateWithoutSourcesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutSourcesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutSourcesInput, UserUncheckedUpdateWithoutSourcesInput>
+  }
+
+  export type UserUpdateWithoutSourcesInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
+    generations?: GenerationUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutSourcesInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ResponseProvenanceUpsertWithWhereUniqueWithoutSourceInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    update: XOR<ResponseProvenanceUpdateWithoutSourceInput, ResponseProvenanceUncheckedUpdateWithoutSourceInput>
+    create: XOR<ResponseProvenanceCreateWithoutSourceInput, ResponseProvenanceUncheckedCreateWithoutSourceInput>
+  }
+
+  export type ResponseProvenanceUpdateWithWhereUniqueWithoutSourceInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    data: XOR<ResponseProvenanceUpdateWithoutSourceInput, ResponseProvenanceUncheckedUpdateWithoutSourceInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithWhereWithoutSourceInput = {
+    where: ResponseProvenanceScalarWhereInput
+    data: XOR<ResponseProvenanceUpdateManyMutationInput, ResponseProvenanceUncheckedUpdateManyWithoutSourceInput>
+  }
+
+  export type GenerationCreateWithoutProvenanceInput = {
+    id?: string
+    title?: string | null
+    prompt: string
+    intent: string
+    relateToDepartment?: boolean | null
+    formatting: JsonNullValueInput | InputJsonValue
+    refinementCount?: number | null
+    maxRefinements?: number | null
+    isCurrent?: boolean | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    generatedContent: string
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    user?: UserCreateNestedOneWithoutGenerationsInput
+  }
+
+  export type GenerationUncheckedCreateWithoutProvenanceInput = {
+    id?: string
+    studentId?: string | null
+    title?: string | null
+    prompt: string
+    intent: string
+    relateToDepartment?: boolean | null
+    formatting: JsonNullValueInput | InputJsonValue
+    refinementCount?: number | null
+    maxRefinements?: number | null
+    isCurrent?: boolean | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    generatedContent: string
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type GenerationCreateOrConnectWithoutProvenanceInput = {
+    where: GenerationWhereUniqueInput
+    create: XOR<GenerationCreateWithoutProvenanceInput, GenerationUncheckedCreateWithoutProvenanceInput>
+  }
+
+  export type SourceCreateWithoutProvenanceInput = {
+    id?: string
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner?: UserCreateNestedOneWithoutSourcesInput
+  }
+
+  export type SourceUncheckedCreateWithoutProvenanceInput = {
+    id?: string
+    ownerId?: string | null
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SourceCreateOrConnectWithoutProvenanceInput = {
+    where: SourceWhereUniqueInput
+    create: XOR<SourceCreateWithoutProvenanceInput, SourceUncheckedCreateWithoutProvenanceInput>
+  }
+
+  export type MessageCreateWithoutProvenanceInput = {
+    id?: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    conversation: ConversationCreateNestedOneWithoutMessagesInput
+  }
+
+  export type MessageUncheckedCreateWithoutProvenanceInput = {
+    id?: string
+    conversationId: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+  }
+
+  export type MessageCreateOrConnectWithoutProvenanceInput = {
+    where: MessageWhereUniqueInput
+    create: XOR<MessageCreateWithoutProvenanceInput, MessageUncheckedCreateWithoutProvenanceInput>
+  }
+
+  export type GenerationUpsertWithoutProvenanceInput = {
+    update: XOR<GenerationUpdateWithoutProvenanceInput, GenerationUncheckedUpdateWithoutProvenanceInput>
+    create: XOR<GenerationCreateWithoutProvenanceInput, GenerationUncheckedCreateWithoutProvenanceInput>
+    where?: GenerationWhereInput
+  }
+
+  export type GenerationUpdateToOneWithWhereWithoutProvenanceInput = {
+    where?: GenerationWhereInput
+    data: XOR<GenerationUpdateWithoutProvenanceInput, GenerationUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type GenerationUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    prompt?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    relateToDepartment?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    formatting?: JsonNullValueInput | InputJsonValue
+    refinementCount?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRefinements?: NullableIntFieldUpdateOperationsInput | number | null
+    isCurrent?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generatedContent?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    user?: UserUpdateOneWithoutGenerationsNestedInput
+  }
+
+  export type GenerationUncheckedUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    prompt?: StringFieldUpdateOperationsInput | string
+    intent?: StringFieldUpdateOperationsInput | string
+    relateToDepartment?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    formatting?: JsonNullValueInput | InputJsonValue
+    refinementCount?: NullableIntFieldUpdateOperationsInput | number | null
+    maxRefinements?: NullableIntFieldUpdateOperationsInput | number | null
+    isCurrent?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generatedContent?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type SourceUpsertWithoutProvenanceInput = {
+    update: XOR<SourceUpdateWithoutProvenanceInput, SourceUncheckedUpdateWithoutProvenanceInput>
+    create: XOR<SourceCreateWithoutProvenanceInput, SourceUncheckedCreateWithoutProvenanceInput>
+    where?: SourceWhereInput
+  }
+
+  export type SourceUpdateToOneWithWhereWithoutProvenanceInput = {
+    where?: SourceWhereInput
+    data: XOR<SourceUpdateWithoutProvenanceInput, SourceUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type SourceUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneWithoutSourcesNestedInput
+  }
+
+  export type SourceUncheckedUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    ownerId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MessageUpsertWithoutProvenanceInput = {
+    update: XOR<MessageUpdateWithoutProvenanceInput, MessageUncheckedUpdateWithoutProvenanceInput>
+    create: XOR<MessageCreateWithoutProvenanceInput, MessageUncheckedCreateWithoutProvenanceInput>
+    where?: MessageWhereInput
+  }
+
+  export type MessageUpdateToOneWithWhereWithoutProvenanceInput = {
+    where?: MessageWhereInput
+    data: XOR<MessageUpdateWithoutProvenanceInput, MessageUncheckedUpdateWithoutProvenanceInput>
+  }
+
+  export type MessageUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversation?: ConversationUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type MessageUncheckedUpdateWithoutProvenanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutConversationsInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    levelSession?: AcademicSessionCreateNestedOneWithoutUsersInput
+    generations?: GenerationCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentCreateNestedOneWithoutUserInput
+    sources?: SourceCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserUncheckedCreateWithoutConversationsInput = {
+    clerkId: string
+    email: string
+    username: string
+    university?: string | null
+    department: string
+    level: $Enums.AcademicLevel
+    levelSessionId?: string | null
+    levelConfirmedAt?: Date | string | null
+    dateOfBirth: Date | string
+    ageCategory: $Enums.AgeCategory
+    guardianRequired?: boolean
+    planTier?: string | null
+    generationsUsed?: number
+    isWaitlisted?: boolean
+    createdAt?: Date | string | null
+    generations?: GenerationUncheckedCreateNestedManyWithoutUserInput
+    consents?: ConsentRecordUncheckedCreateNestedManyWithoutUserInput
+    guardian?: GuardianConsentUncheckedCreateNestedOneWithoutUserInput
+    sources?: SourceUncheckedCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserCreateOrConnectWithoutConversationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutConversationsInput, UserUncheckedCreateWithoutConversationsInput>
+  }
+
+  export type MessageCreateWithoutConversationInput = {
+    id?: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    provenance?: ResponseProvenanceCreateNestedManyWithoutMessageInput
+  }
+
+  export type MessageUncheckedCreateWithoutConversationInput = {
+    id?: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+    provenance?: ResponseProvenanceUncheckedCreateNestedManyWithoutMessageInput
+  }
+
+  export type MessageCreateOrConnectWithoutConversationInput = {
+    where: MessageWhereUniqueInput
+    create: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type MessageCreateManyConversationInputEnvelope = {
+    data: MessageCreateManyConversationInput | MessageCreateManyConversationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutConversationsInput = {
+    update: XOR<UserUpdateWithoutConversationsInput, UserUncheckedUpdateWithoutConversationsInput>
+    create: XOR<UserCreateWithoutConversationsInput, UserUncheckedCreateWithoutConversationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutConversationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutConversationsInput, UserUncheckedUpdateWithoutConversationsInput>
+  }
+
+  export type UserUpdateWithoutConversationsInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    levelSession?: AcademicSessionUpdateOneWithoutUsersNestedInput
+    generations?: GenerationUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutConversationsInput = {
+    clerkId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    university?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: StringFieldUpdateOperationsInput | string
+    level?: EnumAcademicLevelFieldUpdateOperationsInput | $Enums.AcademicLevel
+    levelSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    levelConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    ageCategory?: EnumAgeCategoryFieldUpdateOperationsInput | $Enums.AgeCategory
+    guardianRequired?: BoolFieldUpdateOperationsInput | boolean
+    planTier?: NullableStringFieldUpdateOperationsInput | string | null
+    generationsUsed?: IntFieldUpdateOperationsInput | number
+    isWaitlisted?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
+    consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
+    guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type MessageUpsertWithWhereUniqueWithoutConversationInput = {
+    where: MessageWhereUniqueInput
+    update: XOR<MessageUpdateWithoutConversationInput, MessageUncheckedUpdateWithoutConversationInput>
+    create: XOR<MessageCreateWithoutConversationInput, MessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type MessageUpdateWithWhereUniqueWithoutConversationInput = {
+    where: MessageWhereUniqueInput
+    data: XOR<MessageUpdateWithoutConversationInput, MessageUncheckedUpdateWithoutConversationInput>
+  }
+
+  export type MessageUpdateManyWithWhereWithoutConversationInput = {
+    where: MessageScalarWhereInput
+    data: XOR<MessageUpdateManyMutationInput, MessageUncheckedUpdateManyWithoutConversationInput>
+  }
+
+  export type MessageScalarWhereInput = {
+    AND?: MessageScalarWhereInput | MessageScalarWhereInput[]
+    OR?: MessageScalarWhereInput[]
+    NOT?: MessageScalarWhereInput | MessageScalarWhereInput[]
+    id?: StringFilter<"Message"> | string
+    conversationId?: StringFilter<"Message"> | string
+    role?: StringFilter<"Message"> | string
+    content?: StringFilter<"Message"> | string
+    status?: EnumStatusFilter<"Message"> | $Enums.Status
+    evidenceState?: StringNullableFilter<"Message"> | string | null
+    modelId?: StringNullableFilter<"Message"> | string | null
+    inputTokens?: IntNullableFilter<"Message"> | number | null
+    outputTokens?: IntNullableFilter<"Message"> | number | null
+    costUsd?: DecimalNullableFilter<"Message"> | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFilter<"Message"> | Date | string
+  }
+
+  export type ConversationCreateWithoutMessagesInput = {
+    id?: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutConversationsInput
+  }
+
+  export type ConversationUncheckedCreateWithoutMessagesInput = {
+    id?: string
+    userId: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationCreateOrConnectWithoutMessagesInput = {
+    where: ConversationWhereUniqueInput
+    create: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type ResponseProvenanceCreateWithoutMessageInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    generation: GenerationCreateNestedOneWithoutProvenanceInput
+    source?: SourceCreateNestedOneWithoutProvenanceInput
+  }
+
+  export type ResponseProvenanceUncheckedCreateWithoutMessageInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+  }
+
+  export type ResponseProvenanceCreateOrConnectWithoutMessageInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    create: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput>
+  }
+
+  export type ResponseProvenanceCreateManyMessageInputEnvelope = {
+    data: ResponseProvenanceCreateManyMessageInput | ResponseProvenanceCreateManyMessageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ConversationUpsertWithoutMessagesInput = {
+    update: XOR<ConversationUpdateWithoutMessagesInput, ConversationUncheckedUpdateWithoutMessagesInput>
+    create: XOR<ConversationCreateWithoutMessagesInput, ConversationUncheckedCreateWithoutMessagesInput>
+    where?: ConversationWhereInput
+  }
+
+  export type ConversationUpdateToOneWithWhereWithoutMessagesInput = {
+    where?: ConversationWhereInput
+    data: XOR<ConversationUpdateWithoutMessagesInput, ConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type ConversationUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutConversationsNestedInput
+  }
+
+  export type ConversationUncheckedUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceUpsertWithWhereUniqueWithoutMessageInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    update: XOR<ResponseProvenanceUpdateWithoutMessageInput, ResponseProvenanceUncheckedUpdateWithoutMessageInput>
+    create: XOR<ResponseProvenanceCreateWithoutMessageInput, ResponseProvenanceUncheckedCreateWithoutMessageInput>
+  }
+
+  export type ResponseProvenanceUpdateWithWhereUniqueWithoutMessageInput = {
+    where: ResponseProvenanceWhereUniqueInput
+    data: XOR<ResponseProvenanceUpdateWithoutMessageInput, ResponseProvenanceUncheckedUpdateWithoutMessageInput>
+  }
+
+  export type ResponseProvenanceUpdateManyWithWhereWithoutMessageInput = {
+    where: ResponseProvenanceScalarWhereInput
+    data: XOR<ResponseProvenanceUpdateManyMutationInput, ResponseProvenanceUncheckedUpdateManyWithoutMessageInput>
   }
 
   export type UserCreateManyLevelSessionInput = {
@@ -12723,6 +22636,8 @@ export namespace Prisma {
     generations?: GenerationUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUpdateOneWithoutUserNestedInput
+    sources?: SourceUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLevelSessionInput = {
@@ -12743,6 +22658,8 @@ export namespace Prisma {
     generations?: GenerationUncheckedUpdateManyWithoutUserNestedInput
     consents?: ConsentRecordUncheckedUpdateManyWithoutUserNestedInput
     guardian?: GuardianConsentUncheckedUpdateOneWithoutUserNestedInput
+    sources?: SourceUncheckedUpdateManyWithoutOwnerNestedInput
+    conversations?: ConversationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutLevelSessionInput = {
@@ -12775,17 +22692,53 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     generatedContent: string
-    status: $Enums.Status
+    status?: $Enums.Status
+    modelId?: string | null
+    evidenceState?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
   }
 
   export type ConsentRecordCreateManyUserInput = {
     id?: string
+    anonymousId?: string | null
     document: $Enums.ConsentDocument
     version: string
     accepted: boolean
     acceptedAt?: Date | string
     ipHash?: string | null
     userAgent?: string | null
+  }
+
+  export type SourceCreateManyOwnerInput = {
+    id?: string
+    title: string
+    origin: $Enums.SourceOrigin
+    authorityClass?: $Enums.AuthorityClass
+    reviewStatus?: $Enums.ReviewStatus
+    reviewedBy?: string | null
+    reviewedAt?: Date | string | null
+    courseCode?: string | null
+    instructorName?: string | null
+    lectureTitle?: string | null
+    weekNumber?: number | null
+    academicSession?: string | null
+    r2Key: string
+    checksum: string
+    version?: number
+    supersededById?: string | null
+    indexedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ConversationCreateManyUserInput = {
+    id?: string
+    title?: string | null
+    courseCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type GenerationUpdateWithoutUserInput = {
@@ -12802,6 +22755,12 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceUpdateManyWithoutGenerationNestedInput
   }
 
   export type GenerationUncheckedUpdateWithoutUserInput = {
@@ -12818,6 +22777,12 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutGenerationNestedInput
   }
 
   export type GenerationUncheckedUpdateManyWithoutUserInput = {
@@ -12834,10 +22799,16 @@ export namespace Prisma {
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     generatedContent?: StringFieldUpdateOperationsInput | string
     status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
   }
 
   export type ConsentRecordUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
@@ -12848,6 +22819,7 @@ export namespace Prisma {
 
   export type ConsentRecordUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
@@ -12858,12 +22830,353 @@ export namespace Prisma {
 
   export type ConsentRecordUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
+    anonymousId?: NullableStringFieldUpdateOperationsInput | string | null
     document?: EnumConsentDocumentFieldUpdateOperationsInput | $Enums.ConsentDocument
     version?: StringFieldUpdateOperationsInput | string
     accepted?: BoolFieldUpdateOperationsInput | boolean
     acceptedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     ipHash?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SourceUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUpdateManyWithoutSourceNestedInput
+  }
+
+  export type SourceUncheckedUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutSourceNestedInput
+  }
+
+  export type SourceUncheckedUpdateManyWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    origin?: EnumSourceOriginFieldUpdateOperationsInput | $Enums.SourceOrigin
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    reviewStatus?: EnumReviewStatusFieldUpdateOperationsInput | $Enums.ReviewStatus
+    reviewedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    instructorName?: NullableStringFieldUpdateOperationsInput | string | null
+    lectureTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    weekNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    academicSession?: NullableStringFieldUpdateOperationsInput | string | null
+    r2Key?: StringFieldUpdateOperationsInput | string
+    checksum?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    supersededById?: NullableStringFieldUpdateOperationsInput | string | null
+    indexedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ConversationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: MessageUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type ConversationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    courseCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceCreateManyGenerationInput = {
+    id?: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceUpdateWithoutGenerationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    source?: SourceUpdateOneWithoutProvenanceNestedInput
+    message?: MessageUpdateOneWithoutProvenanceNestedInput
+  }
+
+  export type ResponseProvenanceUncheckedUpdateWithoutGenerationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutGenerationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ResponseProvenanceCreateManySourceInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+    messageId?: string | null
+  }
+
+  export type ResponseProvenanceUpdateWithoutSourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    generation?: GenerationUpdateOneRequiredWithoutProvenanceNestedInput
+    message?: MessageUpdateOneWithoutProvenanceNestedInput
+  }
+
+  export type ResponseProvenanceUncheckedUpdateWithoutSourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutSourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type MessageCreateManyConversationInput = {
+    id?: string
+    role: string
+    content: string
+    status?: $Enums.Status
+    evidenceState?: string | null
+    modelId?: string | null
+    inputTokens?: number | null
+    outputTokens?: number | null
+    costUsd?: Decimal | DecimalJsLike | number | string | null
+    createdAt?: Date | string
+  }
+
+  export type MessageUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUpdateManyWithoutMessageNestedInput
+  }
+
+  export type MessageUncheckedUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provenance?: ResponseProvenanceUncheckedUpdateManyWithoutMessageNestedInput
+  }
+
+  export type MessageUncheckedUpdateManyWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumStatusFieldUpdateOperationsInput | $Enums.Status
+    evidenceState?: NullableStringFieldUpdateOperationsInput | string | null
+    modelId?: NullableStringFieldUpdateOperationsInput | string | null
+    inputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    outputTokens?: NullableIntFieldUpdateOperationsInput | number | null
+    costUsd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceCreateManyMessageInput = {
+    id?: string
+    generationId: string
+    sectionPath?: string | null
+    claim: string
+    authorityClass: $Enums.AuthorityClass
+    sourceId?: string | null
+    chunkRef?: string | null
+    supportingQuote?: string | null
+    verification?: $Enums.VerificationStatus
+    overlapScore?: number | null
+    conflictGroupId?: string | null
+    userVisibleLabel: string
+    createdAt?: Date | string
+  }
+
+  export type ResponseProvenanceUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    generation?: GenerationUpdateOneRequiredWithoutProvenanceNestedInput
+    source?: SourceUpdateOneWithoutProvenanceNestedInput
+  }
+
+  export type ResponseProvenanceUncheckedUpdateWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResponseProvenanceUncheckedUpdateManyWithoutMessageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    generationId?: StringFieldUpdateOperationsInput | string
+    sectionPath?: NullableStringFieldUpdateOperationsInput | string | null
+    claim?: StringFieldUpdateOperationsInput | string
+    authorityClass?: EnumAuthorityClassFieldUpdateOperationsInput | $Enums.AuthorityClass
+    sourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    chunkRef?: NullableStringFieldUpdateOperationsInput | string | null
+    supportingQuote?: NullableStringFieldUpdateOperationsInput | string | null
+    verification?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    overlapScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    conflictGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    userVisibleLabel?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
