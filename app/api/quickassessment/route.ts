@@ -13,8 +13,8 @@ const TRACKS = ["letter", "essay", "assignment", "research-padi"] as const;
 type Track = (typeof TRACKS)[number];
 
 
-const LETTER_MODEL = process.env.QUICK_LETTER_MODEL!;
-const DOC_MODEL =   process.env._QUICK_DOC_MODEL!;
+const LETTER_MODEL = process.env.QUICK_LETTER_MODEL! ?? "claude-sonnet-4.6";
+const DOC_MODEL =   process.env._QUICK_DOC_MODEL! ?? "perplexity/sonar";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 const block = (v: unknown, max: number) =>
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   const salutation = line(body?.salutation, 120);
   const topic = line(body?.topic, 200);
 
-  // ---- Access gates ----
+
   const user = await db.user.findUnique({
     where: { clerkId: userId },
     select: { planTier: true, createdAt: true, guardianRequired: true },
@@ -63,12 +63,7 @@ export async function POST(request: Request) {
   }
 
   const isFree = true;
-  // if (isFree) {
-  //   const ageDays = (Date.now() - (user.createdAt?.getTime() ?? Date.now())) / 86_400_000;
-  //   if (ageDays > TRIAL_DAYS) return json({ error: "trial_expired" }, 403);
-  // }
-
-  // Atomic reservation: two parallel requests cannot both pass the limit.
+ 
   if (isFree) {
     const reserved = await db.user.updateMany({
       where: { clerkId: userId,  },
@@ -91,7 +86,7 @@ export async function POST(request: Request) {
       .catch((e) => console.error("Refund failed:", e));
   };
 
-  // ---- Prompts: user text goes in the user message, never in the system role ----
+
   const system = isLetter
     ? buildLetterSystemPrompt({
         senderName, receiverName, receiverPosition,

@@ -559,7 +559,7 @@ const handleGenerate = async () => {
       const data = await response.json().catch(() => ({}));
       switch (data?.error) {
         case "Unauthorized":
-          router.push("/sign-in");
+          router.push("/signin");
           return;
         case "profile_incomplete":
           router.push(data.redirect ?? "/onboarding");
