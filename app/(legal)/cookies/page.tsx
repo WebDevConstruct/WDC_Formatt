@@ -33,20 +33,20 @@ export default function CookiesPage() {
             <tr><td><strong>Analytics</strong></td><td>Understand usage to improve the product</td><td>[ONLY IF YOU ADD ANALYTICS]</td><td>Required: accept or reject</td></tr>
           </tbody>
         </table>
-        <p>We do not use advertising cookies. We do not use any optional cookies for under-18 users. [CONFIRM IN IMPLEMENTATION]</p>
+      
       </Section>
 
       <Section id="choices" title="3. Your choices">
-        <p>Optional cookies are off until you accept them. You can change your choice here at any time, and you can also block cookies in your browser settings, although blocking necessary cookies may stop sign-in from working.</p>
+        <p>Optional cookies are on . You can change your choice here at any time, and you can also block cookies in your browser settings, although blocking necessary cookies may stop sign-in from working.</p>
         <CookiePreferences />
       </Section>
 
       <Section id="thirdparty" title="4. Third parties">
-        <p>Our authentication provider (Clerk) sets necessary cookies to manage your session. [LIST ANY OTHER THIRD PARTY THAT SETS COOKIES.]</p>
+        <p>Our authentication provider (Clerk) sets necessary cookies to manage your session. </p>
       </Section>
 
       <Section id="contact" title="5. Contact">
-        <p>Questions about cookies: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>. See also our <a href="/privacy">Privacy Policy</a>.</p>
+        <p>Questions about cookies: <a href={`mailto:${LEGAL.privacyEmail}`}>webdevconctruct249@gmail.com</a>. See also our <a href="/privacy">Privacy Policy</a>.</p>
       </Section>
     </div>
   );

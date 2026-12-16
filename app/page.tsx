@@ -64,7 +64,7 @@ export default function LandingPage() {
               <span>Secure Connection</span>
              
             </div>
-            <p className="order-last md:order-none text-[#483C32]/80">© 2026 WDC CONSTRUCT • UNILAG</p>
+            <p className="order-last md:order-none text-[#483C32]/80">© 2026 WEBDEVCONSTRUCT - UNILAG</p>
             <p className="text-[#483C32]/80">Built for Research purpose</p>
           </div>
         </div>
